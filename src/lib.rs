@@ -41,5 +41,5 @@ pub mod store;
 pub mod tools;
 
 pub use server::McpServer;
-pub use store::{LoadedPhext, PhextStore, ScrollEntry, StoreError};
+pub use store::{LoadedPhext, PhextStore, StoreError, CoordinateInfo, Coordinate};
 pub use tools::PhextTools;

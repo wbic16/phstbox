@@ -1,117 +1,18 @@
 //! Phext Store - In-memory hashmap-based phext document management
 //!
 //! This module provides the core data structures for loading and navigating
-//! phext documents using a coordinate-indexed hashmap for efficient access.
+//! phext documents using libphext-rs for all phext operations.
 
 use std::collections::HashMap;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::RwLock;
-use std::cmp::Ordering;
 
+use libphext::phext;
 use thiserror::Error;
-use xxhash_rust::xxh3::xxh3_64;
 
-/// Phext delimiter constants (ASCII control codes)
-pub mod delimiters {
-    pub const SCROLL: char = '\x17';     // ETB - 2D
-    pub const SECTION: char = '\x18';    // CAN - 3D
-    pub const CHAPTER: char = '\x19';    // EM - 4D
-    pub const BOOK: char = '\x1A';       // SUB - 5D
-    pub const VOLUME: char = '\x1C';     // FS - 6D
-    pub const COLLECTION: char = '\x1D'; // GS - 7D
-    pub const SERIES: char = '\x1E';     // RS - 8D
-    pub const SHELF: char = '\x1F';      // US - 9D
-    pub const LIBRARY: char = '\x01';    // SOH - 10D
-}
-
-/// Phext coordinate structure (11 dimensions, but we use 9 for navigation)
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct Coordinate {
-    pub library: u8,
-    pub shelf: u8,
-    pub series: u8,
-    pub collection: u8,
-    pub volume: u8,
-    pub book: u8,
-    pub chapter: u8,
-    pub section: u8,
-    pub scroll: u8,
-}
-
-impl Coordinate {
-    pub fn origin() -> Self {
-        Self {
-            library: 1, shelf: 1, series: 1,
-            collection: 1, volume: 1, book: 1,
-            chapter: 1, section: 1, scroll: 1,
-        }
-    }
-    
-    /// Parse coordinate from string like "1.2.3/4.5.6/7.8.9"
-    pub fn parse(s: &str) -> Self {
-        let mut coord = Self::origin();
-        
-        let parts: Vec<&str> = s.split('/').collect();
-        if parts.len() >= 3 {
-            // Outer: library.shelf.series
-            let outer: Vec<&str> = parts[0].split('.').collect();
-            if outer.len() >= 3 {
-                coord.library = outer[0].parse().unwrap_or(1).max(1);
-                coord.shelf = outer[1].parse().unwrap_or(1).max(1);
-                coord.series = outer[2].parse().unwrap_or(1).max(1);
-            }
-            
-            // Middle: collection.volume.book
-            let middle: Vec<&str> = parts[1].split('.').collect();
-            if middle.len() >= 3 {
-                coord.collection = middle[0].parse().unwrap_or(1).max(1);
-                coord.volume = middle[1].parse().unwrap_or(1).max(1);
-                coord.book = middle[2].parse().unwrap_or(1).max(1);
-            }
-            
-            // Inner: chapter.section.scroll
-            let inner: Vec<&str> = parts[2].split('.').collect();
-            if inner.len() >= 3 {
-                coord.chapter = inner[0].parse().unwrap_or(1).max(1);
-                coord.section = inner[1].parse().unwrap_or(1).max(1);
-                coord.scroll = inner[2].parse().unwrap_or(1).max(1);
-            }
-        }
-        
-        coord
-    }
-    
-    /// Convert to string format
-    pub fn to_string(&self) -> String {
-        format!("{}.{}.{}/{}.{}.{}/{}.{}.{}",
-            self.library, self.shelf, self.series,
-            self.collection, self.volume, self.book,
-            self.chapter, self.section, self.scroll
-        )
-    }
-}
-
-impl Ord for Coordinate {
-    fn cmp(&self, other: &Self) -> Ordering {
-        // Compare from outer to inner dimensions
-        self.library.cmp(&other.library)
-            .then(self.shelf.cmp(&other.shelf))
-            .then(self.series.cmp(&other.series))
-            .then(self.collection.cmp(&other.collection))
-            .then(self.volume.cmp(&other.volume))
-            .then(self.book.cmp(&other.book))
-            .then(self.chapter.cmp(&other.chapter))
-            .then(self.section.cmp(&other.section))
-            .then(self.scroll.cmp(&other.scroll))
-    }
-}
-
-impl PartialOrd for Coordinate {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
+// Re-export the Coordinate type from libphext for external use
+pub use phext::Coordinate;
 
 /// Errors that can occur during phext store operations
 #[derive(Error, Debug)]
@@ -132,61 +33,30 @@ pub enum StoreError {
     CoordinateNotFound(String),
 }
 
-/// A scroll entry in the hashmap - contains content and metadata
-#[derive(Debug, Clone)]
-pub struct ScrollEntry {
-    pub content: String,
-    pub checksum: u64,
-    pub byte_offset: usize,
-    pub byte_length: usize,
-}
-
-impl ScrollEntry {
-    pub fn new(content: String, byte_offset: usize) -> Self {
-        let checksum = xxh3_64(content.as_bytes());
-        let byte_length = content.len();
-        Self {
-            content,
-            checksum,
-            byte_offset,
-            byte_length,
-        }
-    }
-    
-    pub fn empty() -> Self {
-        Self {
-            content: String::new(),
-            checksum: 0,
-            byte_offset: 0,
-            byte_length: 0,
-        }
-    }
-}
-
 /// A loaded phext document with coordinate-indexed hashmap
 #[derive(Debug)]
 pub struct LoadedPhext {
     /// Original file path (if loaded from disk)
     pub path: Option<PathBuf>,
     
-    /// Raw phext content
+    /// Raw phext content (cached for efficiency)
     pub raw: String,
     
-    /// Coordinate -> ScrollEntry hashmap for O(1) access
-    pub scrolls: HashMap<String, ScrollEntry>,
+    /// Coordinate -> String hashmap from libphext::phext::explode()
+    pub scrolls: HashMap<Coordinate, String>,
     
     /// Whether the document has been modified since load
     pub dirty: bool,
     
     /// File-level checksum
-    pub checksum: u64,
+    pub checksum: String,
 }
 
 impl LoadedPhext {
-    /// Create a new LoadedPhext from raw content
+    /// Create a new LoadedPhext from raw content using libphext
     pub fn from_content(content: String, path: Option<PathBuf>) -> Self {
-        let checksum = xxh3_64(content.as_bytes());
-        let scrolls = Self::build_hashmap(&content);
+        let checksum = phext::checksum(&content);
+        let scrolls = phext::explode(&content);
         
         Self {
             path,
@@ -197,515 +67,609 @@ impl LoadedPhext {
         }
     }
     
-    /// Build the coordinate hashmap from raw phext content
-    fn build_hashmap(content: &str) -> HashMap<String, ScrollEntry> {
-        let mut map = HashMap::new();
-        
-        // Parse phext using delimiter hierarchy
-        let mut coord = Coordinate::origin();
-        let mut current_scroll = String::new();
-        let mut byte_offset = 0;
-        
-        for ch in content.chars() {
-            match ch {
-                delimiters::LIBRARY => {
-                    // Save current scroll before moving
-                    if !current_scroll.is_empty() || map.is_empty() {
-                        let coord_str = coord.to_string();
-                        map.insert(coord_str, ScrollEntry::new(current_scroll.clone(), byte_offset));
-                        current_scroll.clear();
-                    }
-                    coord.library += 1;
-                    coord.shelf = 1;
-                    coord.series = 1;
-                    coord.collection = 1;
-                    coord.volume = 1;
-                    coord.book = 1;
-                    coord.chapter = 1;
-                    coord.section = 1;
-                    coord.scroll = 1;
-                    byte_offset = 0;
-                }
-                delimiters::SHELF => {
-                    if !current_scroll.is_empty() {
-                        let coord_str = coord.to_string();
-                        map.insert(coord_str, ScrollEntry::new(current_scroll.clone(), byte_offset));
-                        current_scroll.clear();
-                    }
-                    coord.shelf += 1;
-                    coord.series = 1;
-                    coord.collection = 1;
-                    coord.volume = 1;
-                    coord.book = 1;
-                    coord.chapter = 1;
-                    coord.section = 1;
-                    coord.scroll = 1;
-                }
-                delimiters::SERIES => {
-                    if !current_scroll.is_empty() {
-                        let coord_str = coord.to_string();
-                        map.insert(coord_str, ScrollEntry::new(current_scroll.clone(), byte_offset));
-                        current_scroll.clear();
-                    }
-                    coord.series += 1;
-                    coord.collection = 1;
-                    coord.volume = 1;
-                    coord.book = 1;
-                    coord.chapter = 1;
-                    coord.section = 1;
-                    coord.scroll = 1;
-                }
-                delimiters::COLLECTION => {
-                    if !current_scroll.is_empty() {
-                        let coord_str = coord.to_string();
-                        map.insert(coord_str, ScrollEntry::new(current_scroll.clone(), byte_offset));
-                        current_scroll.clear();
-                    }
-                    coord.collection += 1;
-                    coord.volume = 1;
-                    coord.book = 1;
-                    coord.chapter = 1;
-                    coord.section = 1;
-                    coord.scroll = 1;
-                }
-                delimiters::VOLUME => {
-                    if !current_scroll.is_empty() {
-                        let coord_str = coord.to_string();
-                        map.insert(coord_str, ScrollEntry::new(current_scroll.clone(), byte_offset));
-                        current_scroll.clear();
-                    }
-                    coord.volume += 1;
-                    coord.book = 1;
-                    coord.chapter = 1;
-                    coord.section = 1;
-                    coord.scroll = 1;
-                }
-                delimiters::BOOK => {
-                    if !current_scroll.is_empty() {
-                        let coord_str = coord.to_string();
-                        map.insert(coord_str, ScrollEntry::new(current_scroll.clone(), byte_offset));
-                        current_scroll.clear();
-                    }
-                    coord.book += 1;
-                    coord.chapter = 1;
-                    coord.section = 1;
-                    coord.scroll = 1;
-                }
-                delimiters::CHAPTER => {
-                    if !current_scroll.is_empty() {
-                        let coord_str = coord.to_string();
-                        map.insert(coord_str, ScrollEntry::new(current_scroll.clone(), byte_offset));
-                        current_scroll.clear();
-                    }
-                    coord.chapter += 1;
-                    coord.section = 1;
-                    coord.scroll = 1;
-                }
-                delimiters::SECTION => {
-                    if !current_scroll.is_empty() {
-                        let coord_str = coord.to_string();
-                        map.insert(coord_str, ScrollEntry::new(current_scroll.clone(), byte_offset));
-                        current_scroll.clear();
-                    }
-                    coord.section += 1;
-                    coord.scroll = 1;
-                }
-                delimiters::SCROLL => {
-                    if !current_scroll.is_empty() {
-                        let coord_str = coord.to_string();
-                        map.insert(coord_str, ScrollEntry::new(current_scroll.clone(), byte_offset));
-                        current_scroll.clear();
-                    }
-                    coord.scroll += 1;
-                }
-                _ => {
-                    current_scroll.push(ch);
-                }
-            }
-        }
-        
-        // Don't forget the last scroll
-        if !current_scroll.is_empty() || map.is_empty() {
-            let coord_str = coord.to_string();
-            map.insert(coord_str, ScrollEntry::new(current_scroll, byte_offset));
-        }
-        
-        // Ensure origin exists
-        let origin = "1.1.1/1.1.1/1.1.1".to_string();
-        if !map.contains_key(&origin) && map.is_empty() {
-            map.insert(origin, ScrollEntry::new(content.to_string(), 0));
-        }
-        
-        map
-    }
-    
-    /// Rebuild the raw content from the hashmap
+    /// Rebuild the raw content from the hashmap using libphext::implode
     pub fn rebuild_raw(&mut self) {
-        // Collect all coordinates and sort them
-        let mut coords: Vec<_> = self.scrolls.keys().cloned().collect();
-        coords.sort_by(|a, b| {
-            let ca = Coordinate::parse(a);
-            let cb = Coordinate::parse(b);
-            ca.cmp(&cb)
-        });
-        
-        // Rebuild with proper delimiters
-        let mut result = String::new();
-        let mut last_coord = Coordinate::origin();
-        let mut first = true;
-        
-        for coord_str in coords {
-            if let Some(entry) = self.scrolls.get(&coord_str) {
-                let coord = Coordinate::parse(&coord_str);
-                
-                if !first {
-                    // Insert delimiters based on which dimensions changed
-                    if coord.library != last_coord.library {
-                        result.push(delimiters::LIBRARY);
-                    } else if coord.shelf != last_coord.shelf {
-                        result.push(delimiters::SHELF);
-                    } else if coord.series != last_coord.series {
-                        result.push(delimiters::SERIES);
-                    } else if coord.collection != last_coord.collection {
-                        result.push(delimiters::COLLECTION);
-                    } else if coord.volume != last_coord.volume {
-                        result.push(delimiters::VOLUME);
-                    } else if coord.book != last_coord.book {
-                        result.push(delimiters::BOOK);
-                    } else if coord.chapter != last_coord.chapter {
-                        result.push(delimiters::CHAPTER);
-                    } else if coord.section != last_coord.section {
-                        result.push(delimiters::SECTION);
-                    } else if coord.scroll != last_coord.scroll {
-                        result.push(delimiters::SCROLL);
-                    }
-                }
-                
-                result.push_str(&entry.content);
-                last_coord = coord;
-                first = false;
-            }
-        }
-        
-        self.raw = result;
-        self.checksum = xxh3_64(self.raw.as_bytes());
+        self.raw = phext::implode(self.scrolls.clone());
+        self.checksum = phext::checksum(&self.raw);
+        self.dirty = false;
     }
     
-    /// Get scroll content at a coordinate
-    pub fn select(&self, coord: &str) -> Option<&ScrollEntry> {
-        // Try direct lookup first
-        if let Some(entry) = self.scrolls.get(coord) {
-            return Some(entry);
-        }
-        
-        // Try normalized coordinate
-        let normalized = Coordinate::parse(coord);
-        let coord_str = normalized.to_string();
-        self.scrolls.get(&coord_str)
+    /// Get the table of contents using libphext::textmap
+    pub fn textmap(&self) -> String {
+        phext::textmap(&self.raw)
     }
     
-    /// Insert/append content at a coordinate
-    pub fn insert(&mut self, coord: &str, content: &str) {
-        let normalized = Coordinate::parse(coord);
-        let coord_str = normalized.to_string();
-        
-        if let Some(entry) = self.scrolls.get_mut(&coord_str) {
-            // Append to existing
-            entry.content.push_str(content);
-            entry.checksum = xxh3_64(entry.content.as_bytes());
-            entry.byte_length = entry.content.len();
-        } else {
-            // Create new entry
-            self.scrolls.insert(coord_str, ScrollEntry::new(content.to_string(), 0));
-        }
-        
-        self.dirty = true;
+    /// Get scroll count
+    pub fn scroll_count(&self) -> usize {
+        self.scrolls.len()
     }
     
-    /// Update/replace content at a coordinate
-    pub fn update(&mut self, coord: &str, content: &str) {
-        let normalized = Coordinate::parse(coord);
-        let coord_str = normalized.to_string();
-        
-        self.scrolls.insert(coord_str, ScrollEntry::new(content.to_string(), 0));
-        self.dirty = true;
-    }
-    
-    /// Delete content at a coordinate
-    pub fn delete(&mut self, coord: &str) -> bool {
-        let normalized = Coordinate::parse(coord);
-        let coord_str = normalized.to_string();
-        
-        let existed = self.scrolls.remove(&coord_str).is_some();
-        if existed {
-            self.dirty = true;
-        }
-        existed
-    }
-    
-    /// Get table of contents - all coordinates with metadata
-    pub fn toc(&self) -> Vec<(String, usize, u64)> {
-        let mut result: Vec<_> = self.scrolls
-            .iter()
-            .map(|(coord, entry)| (coord.clone(), entry.byte_length, entry.checksum))
-            .collect();
-        
-        // Sort by coordinate
-        result.sort_by(|a, b| {
-            let ca = Coordinate::parse(&a.0);
-            let cb = Coordinate::parse(&b.0);
-            ca.cmp(&cb)
-        });
-        
-        result
-    }
-    
-    /// Get hierarchical checksum map (delta)
-    pub fn delta(&self) -> HashMap<String, u64> {
-        let mut result = HashMap::new();
-        
-        // Individual scroll checksums
-        for (coord, entry) in &self.scrolls {
-            result.insert(coord.clone(), entry.checksum);
-        }
-        
-        // File-level checksum
-        result.insert("__file__".to_string(), self.checksum);
-        
-        result
-    }
-    
-    /// Save to disk if path is set
-    pub fn save(&mut self) -> Result<(), StoreError> {
-        if let Some(path) = &self.path {
-            self.rebuild_raw();
-            fs::write(path, &self.raw)?;
-            self.dirty = false;
-        }
-        Ok(())
+    /// Get total byte size
+    pub fn byte_size(&self) -> usize {
+        self.raw.len()
     }
 }
 
-/// Thread-safe phext document store
+/// Thread-safe store for multiple loaded phext documents
 pub struct PhextStore {
     /// Named phext documents
-    documents: RwLock<HashMap<String, LoadedPhext>>,
+    phexts: RwLock<HashMap<String, LoadedPhext>>,
     
-    /// Default document name
+    /// Default phext name for operations
     default: RwLock<Option<String>>,
 }
 
 impl PhextStore {
     pub fn new() -> Self {
         Self {
-            documents: RwLock::new(HashMap::new()),
+            phexts: RwLock::new(HashMap::new()),
             default: RwLock::new(None),
         }
     }
     
-    /// Load a phext from file
-    pub fn load(&self, name: &str, path: &Path) -> Result<(), StoreError> {
+    /// Load a phext from a file path
+    pub fn load(&self, path: &str, name: Option<String>) -> Result<String, StoreError> {
         let content = fs::read_to_string(path)?;
-        let phext = LoadedPhext::from_content(content, Some(path.to_path_buf()));
+        let phext_name = name.unwrap_or_else(|| {
+            PathBuf::from(path)
+                .file_stem()
+                .map(|s| s.to_string_lossy().to_string())
+                .unwrap_or_else(|| "default".to_string())
+        });
         
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
-        docs.insert(name.to_string(), phext);
+        let loaded = LoadedPhext::from_content(content, Some(PathBuf::from(path)));
+        let scroll_count = loaded.scroll_count();
+        let byte_size = loaded.byte_size();
         
-        // Set as default if first load
-        let mut default = self.default.write().map_err(|_| StoreError::LockPoisoned)?;
-        if default.is_none() {
-            *default = Some(name.to_string());
+        {
+            let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+            phexts.insert(phext_name.clone(), loaded);
         }
         
-        Ok(())
-    }
-    
-    /// Load a phext from content string
-    pub fn load_content(&self, name: &str, content: String) -> Result<(), StoreError> {
-        let phext = LoadedPhext::from_content(content, None);
-        
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
-        docs.insert(name.to_string(), phext);
-        
-        let mut default = self.default.write().map_err(|_| StoreError::LockPoisoned)?;
-        if default.is_none() {
-            *default = Some(name.to_string());
-        }
-        
-        Ok(())
-    }
-    
-    /// Create an empty phext
-    pub fn create(&self, name: &str) -> Result<(), StoreError> {
-        let phext = LoadedPhext::from_content(String::new(), None);
-        
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
-        docs.insert(name.to_string(), phext);
-        
-        let mut default = self.default.write().map_err(|_| StoreError::LockPoisoned)?;
-        if default.is_none() {
-            *default = Some(name.to_string());
-        }
-        
-        Ok(())
-    }
-    
-    /// Unload a phext from memory
-    pub fn unload(&self, name: &str) -> Result<bool, StoreError> {
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
-        let existed = docs.remove(name).is_some();
-        
-        // Clear default if it was the unloaded document
-        if existed {
+        // Set as default if no default exists
+        {
             let mut default = self.default.write().map_err(|_| StoreError::LockPoisoned)?;
-            if default.as_ref() == Some(&name.to_string()) {
-                *default = docs.keys().next().cloned();
+            if default.is_none() {
+                *default = Some(phext_name.clone());
             }
         }
         
-        Ok(existed)
+        Ok(format!("Loaded '{}': {} scrolls, {} bytes", phext_name, scroll_count, byte_size))
     }
     
-    /// Set the default phext
-    pub fn set_default(&self, name: &str) -> Result<(), StoreError> {
-        let docs = self.documents.read().map_err(|_| StoreError::LockPoisoned)?;
-        if !docs.contains_key(name) {
+    /// Create a new empty phext in memory
+    pub fn create(&self, name: &str, initial_content: Option<String>) -> Result<String, StoreError> {
+        let content = initial_content.unwrap_or_default();
+        let loaded = LoadedPhext::from_content(content, None);
+        
+        {
+            let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+            phexts.insert(name.to_string(), loaded);
+        }
+        
+        // Set as default if no default exists
+        {
+            let mut default = self.default.write().map_err(|_| StoreError::LockPoisoned)?;
+            if default.is_none() {
+                *default = Some(name.to_string());
+            }
+        }
+        
+        Ok(format!("Created phext '{}'", name))
+    }
+    
+    /// Unload a phext from memory
+    pub fn unload(&self, name: &str) -> Result<String, StoreError> {
+        let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+        
+        if let Some(loaded) = phexts.get(name) {
+            // Save if dirty and has a path
+            if loaded.dirty {
+                if let Some(path) = &loaded.path {
+                    let raw = phext::implode(loaded.scrolls.clone());
+                    fs::write(path, &raw)?;
+                }
+            }
+        }
+        
+        phexts.remove(name)
+            .ok_or_else(|| StoreError::NotLoaded(name.to_string()))?;
+        
+        // Clear default if this was the default
+        {
+            let mut default = self.default.write().map_err(|_| StoreError::LockPoisoned)?;
+            if default.as_ref() == Some(&name.to_string()) {
+                *default = phexts.keys().next().cloned();
+            }
+        }
+        
+        Ok(format!("Unloaded '{}'", name))
+    }
+    
+    /// Save a phext to disk
+    pub fn save(&self, name: Option<&str>, path: Option<&str>) -> Result<String, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get_mut(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        // Rebuild raw if dirty
+        if loaded.dirty {
+            loaded.rebuild_raw();
+        }
+        
+        let save_path = path.map(PathBuf::from)
+            .or_else(|| loaded.path.clone())
+            .ok_or_else(|| StoreError::Io(std::io::Error::new(
+                std::io::ErrorKind::NotFound,
+                "No path specified and no original path"
+            )))?;
+        
+        fs::write(&save_path, &loaded.raw)?;
+        
+        // Update path if saving to new location
+        if path.is_some() {
+            loaded.path = Some(save_path.clone());
+        }
+        
+        Ok(format!("Saved {} bytes to {:?}", loaded.raw.len(), save_path))
+    }
+    
+    /// List all loaded phexts
+    pub fn list(&self) -> Result<Vec<String>, StoreError> {
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
+        Ok(phexts.keys().cloned().collect())
+    }
+    
+    /// Get status of a phext
+    pub fn status(&self, name: Option<&str>) -> Result<(String, usize, usize, bool, String), StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        Ok((
+            phext_name,
+            loaded.scroll_count(),
+            loaded.byte_size(),
+            loaded.dirty,
+            loaded.checksum.clone(),
+        ))
+    }
+    
+    /// Set the default phext for operations
+    pub fn set_default(&self, name: &str) -> Result<String, StoreError> {
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
+        
+        if !phexts.contains_key(name) {
             return Err(StoreError::NotLoaded(name.to_string()));
         }
         
         let mut default = self.default.write().map_err(|_| StoreError::LockPoisoned)?;
         *default = Some(name.to_string());
         
-        Ok(())
+        Ok(format!("Default set to '{}'", name))
     }
     
-    /// Get the default phext name
+    /// Get the current default phext name
     pub fn get_default(&self) -> Result<Option<String>, StoreError> {
         let default = self.default.read().map_err(|_| StoreError::LockPoisoned)?;
         Ok(default.clone())
     }
     
-    /// Resolve phext name (use default if None)
-    fn resolve_name(&self, name: Option<&str>) -> Result<String, StoreError> {
-        match name {
-            Some(n) => Ok(n.to_string()),
-            None => {
-                let default = self.default.read().map_err(|_| StoreError::LockPoisoned)?;
-                default.clone().ok_or_else(|| StoreError::NotLoaded("no default phext".to_string()))
+    // ========== SQ-Style CRUD Operations ==========
+    
+    /// SELECT - fetch content at a coordinate
+    pub fn select(&self, name: Option<&str>, coord_str: &str) -> Result<Option<String>, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let coordinate = phext::to_coordinate(coord_str);
+        Ok(loaded.scrolls.get(&coordinate).cloned())
+    }
+    
+    /// INSERT - append content to a coordinate
+    pub fn insert(&self, name: Option<&str>, coord_str: &str, content: &str) -> Result<String, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get_mut(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let coordinate = phext::to_coordinate(coord_str);
+        
+        let existing = loaded.scrolls.get(&coordinate).cloned().unwrap_or_default();
+        let new_content = format!("{}{}", existing, content);
+        let bytes_inserted = content.len();
+        
+        loaded.scrolls.insert(coordinate, new_content);
+        loaded.dirty = true;
+        
+        // Rebuild raw to keep it in sync
+        loaded.rebuild_raw();
+        
+        Ok(format!("Inserted {} bytes at {}", bytes_inserted, coord_str))
+    }
+    
+    /// UPDATE - replace content at a coordinate
+    pub fn update(&self, name: Option<&str>, coord_str: &str, content: &str) -> Result<String, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get_mut(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let coordinate = phext::to_coordinate(coord_str);
+        
+        loaded.scrolls.insert(coordinate, content.to_string());
+        loaded.dirty = true;
+        
+        // Rebuild raw to keep it in sync
+        loaded.rebuild_raw();
+        
+        Ok(format!("Updated {} bytes at {}", content.len(), coord_str))
+    }
+    
+    /// DELETE - remove content at a coordinate
+    pub fn delete(&self, name: Option<&str>, coord_str: &str) -> Result<String, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get_mut(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let coordinate = phext::to_coordinate(coord_str);
+        
+        let removed_bytes = loaded.scrolls.get(&coordinate)
+            .map(|s| s.len())
+            .unwrap_or(0);
+        
+        loaded.scrolls.remove(&coordinate);
+        loaded.dirty = true;
+        
+        // Rebuild raw to keep it in sync
+        loaded.rebuild_raw();
+        
+        Ok(format!("Removed {} bytes from {}", removed_bytes, coord_str))
+    }
+    
+    // ========== Bulk Operations ==========
+    
+    /// Bulk SELECT - fetch multiple coordinates
+    pub fn bulk_select(&self, name: Option<&str>, coords: &[String]) -> Result<HashMap<String, Option<String>>, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let mut results = HashMap::new();
+        for coord_str in coords {
+            let coordinate = phext::to_coordinate(coord_str);
+            results.insert(coord_str.clone(), loaded.scrolls.get(&coordinate).cloned());
+        }
+        
+        Ok(results)
+    }
+    
+    /// Bulk INSERT - insert at multiple coordinates
+    pub fn bulk_insert(&self, name: Option<&str>, entries: &[(String, String)]) -> Result<String, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get_mut(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let mut total_bytes = 0;
+        for (coord_str, content) in entries {
+            let coordinate = phext::to_coordinate(coord_str);
+            let existing = loaded.scrolls.get(&coordinate).cloned().unwrap_or_default();
+            let new_content = format!("{}{}", existing, content);
+            total_bytes += content.len();
+            loaded.scrolls.insert(coordinate, new_content);
+        }
+        
+        loaded.dirty = true;
+        loaded.rebuild_raw();
+        
+        Ok(format!("Bulk inserted {} bytes across {} coordinates", total_bytes, entries.len()))
+    }
+    
+    /// Bulk UPDATE - update multiple coordinates
+    pub fn bulk_update(&self, name: Option<&str>, entries: &[(String, String)]) -> Result<String, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get_mut(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let mut total_bytes = 0;
+        for (coord_str, content) in entries {
+            let coordinate = phext::to_coordinate(coord_str);
+            total_bytes += content.len();
+            loaded.scrolls.insert(coordinate, content.clone());
+        }
+        
+        loaded.dirty = true;
+        loaded.rebuild_raw();
+        
+        Ok(format!("Bulk updated {} bytes across {} coordinates", total_bytes, entries.len()))
+    }
+    
+    /// Bulk DELETE - delete multiple coordinates
+    pub fn bulk_delete(&self, name: Option<&str>, coords: &[String]) -> Result<String, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let mut phexts = self.phexts.write().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get_mut(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let mut deleted_count = 0;
+        for coord_str in coords {
+            let coordinate = phext::to_coordinate(coord_str);
+            if loaded.scrolls.remove(&coordinate).is_some() {
+                deleted_count += 1;
             }
         }
-    }
-    
-    /// Select content at coordinate
-    pub fn select(&self, phext: Option<&str>, coord: &str) -> Result<Option<ScrollEntry>, StoreError> {
-        let name = self.resolve_name(phext)?;
-        let docs = self.documents.read().map_err(|_| StoreError::LockPoisoned)?;
         
-        let doc = docs.get(&name).ok_or_else(|| StoreError::NotLoaded(name.clone()))?;
-        Ok(doc.select(coord).cloned())
-    }
-    
-    /// Insert content at coordinate
-    pub fn insert(&self, phext: Option<&str>, coord: &str, content: &str) -> Result<(), StoreError> {
-        let name = self.resolve_name(phext)?;
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
+        loaded.dirty = true;
+        loaded.rebuild_raw();
         
-        let doc = docs.get_mut(&name).ok_or_else(|| StoreError::NotLoaded(name.clone()))?;
-        doc.insert(coord, content);
-        Ok(())
+        Ok(format!("Deleted {} coordinates", deleted_count))
     }
     
-    /// Update content at coordinate
-    pub fn update(&self, phext: Option<&str>, coord: &str, content: &str) -> Result<(), StoreError> {
-        let name = self.resolve_name(phext)?;
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
+    // ========== Query Operations ==========
+    
+    /// Get table of contents using libphext::textmap
+    pub fn toc(&self, name: Option<&str>) -> Result<String, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
         
-        let doc = docs.get_mut(&name).ok_or_else(|| StoreError::NotLoaded(name.clone()))?;
-        doc.update(coord, content);
-        Ok(())
-    }
-    
-    /// Delete content at coordinate
-    pub fn delete(&self, phext: Option<&str>, coord: &str) -> Result<bool, StoreError> {
-        let name = self.resolve_name(phext)?;
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
+        let loaded = phexts.get(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
         
-        let doc = docs.get_mut(&name).ok_or_else(|| StoreError::NotLoaded(name.clone()))?;
-        Ok(doc.delete(coord))
+        Ok(loaded.textmap())
     }
     
-    /// Get table of contents
-    pub fn toc(&self, phext: Option<&str>) -> Result<Vec<(String, usize, u64)>, StoreError> {
-        let name = self.resolve_name(phext)?;
-        let docs = self.documents.read().map_err(|_| StoreError::LockPoisoned)?;
+    /// Get delta checksums for each scroll
+    pub fn delta(&self, name: Option<&str>) -> Result<HashMap<String, String>, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
         
-        let doc = docs.get(&name).ok_or_else(|| StoreError::NotLoaded(name.clone()))?;
-        Ok(doc.toc())
-    }
-    
-    /// Get checksums
-    pub fn delta(&self, phext: Option<&str>) -> Result<HashMap<String, u64>, StoreError> {
-        let name = self.resolve_name(phext)?;
-        let docs = self.documents.read().map_err(|_| StoreError::LockPoisoned)?;
+        let loaded = phexts.get(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
         
-        let doc = docs.get(&name).ok_or_else(|| StoreError::NotLoaded(name.clone()))?;
-        Ok(doc.delta())
-    }
-    
-    /// Get raw content
-    pub fn get(&self, phext: Option<&str>) -> Result<String, StoreError> {
-        let name = self.resolve_name(phext)?;
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
-        
-        let doc = docs.get_mut(&name).ok_or_else(|| StoreError::NotLoaded(name.clone()))?;
-        if doc.dirty {
-            doc.rebuild_raw();
-        }
-        Ok(doc.raw.clone())
-    }
-    
-    /// Save phext to disk
-    pub fn save(&self, phext: Option<&str>) -> Result<(), StoreError> {
-        let name = self.resolve_name(phext)?;
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
-        
-        let doc = docs.get_mut(&name).ok_or_else(|| StoreError::NotLoaded(name.clone()))?;
-        doc.save()
-    }
-    
-    /// Save phext to specific path
-    pub fn save_as(&self, phext: Option<&str>, path: &Path) -> Result<(), StoreError> {
-        let name = self.resolve_name(phext)?;
-        let mut docs = self.documents.write().map_err(|_| StoreError::LockPoisoned)?;
-        
-        let doc = docs.get_mut(&name).ok_or_else(|| StoreError::NotLoaded(name.clone()))?;
-        doc.rebuild_raw();
-        fs::write(path, &doc.raw)?;
-        doc.path = Some(path.to_path_buf());
-        doc.dirty = false;
-        Ok(())
-    }
-    
-    /// List loaded phexts
-    pub fn list(&self) -> Result<Vec<String>, StoreError> {
-        let docs = self.documents.read().map_err(|_| StoreError::LockPoisoned)?;
-        Ok(docs.keys().cloned().collect())
-    }
-    
-    /// Get memory status
-    pub fn status(&self) -> Result<HashMap<String, (usize, usize, bool)>, StoreError> {
-        let docs = self.documents.read().map_err(|_| StoreError::LockPoisoned)?;
-        
-        let mut result = HashMap::new();
-        for (name, doc) in docs.iter() {
-            result.insert(
-                name.clone(),
-                (doc.scrolls.len(), doc.raw.len(), doc.dirty)
-            );
+        let mut checksums = HashMap::new();
+        for (coord, content) in &loaded.scrolls {
+            checksums.insert(coord.to_string(), phext::checksum(content));
         }
         
-        Ok(result)
+        Ok(checksums)
     }
+    
+    /// Get complete raw phext content
+    pub fn get(&self, name: Option<&str>) -> Result<String, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        Ok(loaded.raw.clone())
+    }
+    
+    /// Search for content across all coordinates
+    pub fn search(&self, name: Option<&str>, query: &str, case_sensitive: bool) -> Result<Vec<(String, Vec<usize>)>, StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let mut results = Vec::new();
+        let search_query = if case_sensitive { query.to_string() } else { query.to_lowercase() };
+        
+        for (coord, content) in &loaded.scrolls {
+            let search_content = if case_sensitive { content.clone() } else { content.to_lowercase() };
+            
+            let positions: Vec<usize> = search_content
+                .match_indices(&search_query)
+                .map(|(pos, _)| pos)
+                .collect();
+            
+            if !positions.is_empty() {
+                results.push((coord.to_string(), positions));
+            }
+        }
+        
+        Ok(results)
+    }
+    
+    // ========== Navigation Operations ==========
+    
+    /// Navigate from a coordinate in a given direction
+    pub fn navigate(&self, name: Option<&str>, coord_str: &str, direction: &str, steps: usize) -> Result<(String, Option<String>), StoreError> {
+        let phext_name = self.resolve_name(name)?;
+        let phexts = self.phexts.read().map_err(|_| StoreError::LockPoisoned)?;
+        
+        let loaded = phexts.get(&phext_name)
+            .ok_or_else(|| StoreError::NotLoaded(phext_name.clone()))?;
+        
+        let mut coordinate = phext::to_coordinate(coord_str);
+        
+        for _ in 0..steps {
+            match direction.to_lowercase().as_str() {
+                // Scroll dimension (innermost)
+                "right" | "next_scroll" => coordinate.scroll_break(),
+                "left" | "prev_scroll" => {
+                    if coordinate.x.scroll > 1 {
+                        coordinate.x.scroll -= 1;
+                    }
+                }
+                
+                // Section dimension
+                "down" | "next_section" => coordinate.section_break(),
+                "up" | "prev_section" => {
+                    if coordinate.x.section > 1 {
+                        coordinate.x.section -= 1;
+                        coordinate.x.scroll = 1;
+                    }
+                }
+                
+                // Chapter dimension
+                "next_chapter" => coordinate.chapter_break(),
+                "prev_chapter" => {
+                    if coordinate.x.chapter > 1 {
+                        coordinate.x.chapter -= 1;
+                        coordinate.x.section = 1;
+                        coordinate.x.scroll = 1;
+                    }
+                }
+                
+                // Book dimension
+                "forward" | "next_book" => coordinate.book_break(),
+                "back" | "prev_book" => {
+                    if coordinate.y.book > 1 {
+                        coordinate.y.book -= 1;
+                        coordinate.x.chapter = 1;
+                        coordinate.x.section = 1;
+                        coordinate.x.scroll = 1;
+                    }
+                }
+                
+                // Volume dimension
+                "next_volume" => coordinate.volume_break(),
+                "prev_volume" => {
+                    if coordinate.y.volume > 1 {
+                        coordinate.y.volume -= 1;
+                        coordinate.y.book = 1;
+                        coordinate.x.chapter = 1;
+                        coordinate.x.section = 1;
+                        coordinate.x.scroll = 1;
+                    }
+                }
+                
+                // Collection dimension
+                "next_collection" => coordinate.collection_break(),
+                "prev_collection" => {
+                    if coordinate.y.collection > 1 {
+                        coordinate.y.collection -= 1;
+                        coordinate.y.volume = 1;
+                        coordinate.y.book = 1;
+                        coordinate.x.chapter = 1;
+                        coordinate.x.section = 1;
+                        coordinate.x.scroll = 1;
+                    }
+                }
+                
+                // Series dimension
+                "next_series" => coordinate.series_break(),
+                "prev_series" => {
+                    if coordinate.z.series > 1 {
+                        coordinate.z.series -= 1;
+                        coordinate.y.collection = 1;
+                        coordinate.y.volume = 1;
+                        coordinate.y.book = 1;
+                        coordinate.x.chapter = 1;
+                        coordinate.x.section = 1;
+                        coordinate.x.scroll = 1;
+                    }
+                }
+                
+                // Shelf dimension
+                "next_shelf" => coordinate.shelf_break(),
+                "prev_shelf" => {
+                    if coordinate.z.shelf > 1 {
+                        coordinate.z.shelf -= 1;
+                        coordinate.z.series = 1;
+                        coordinate.y.collection = 1;
+                        coordinate.y.volume = 1;
+                        coordinate.y.book = 1;
+                        coordinate.x.chapter = 1;
+                        coordinate.x.section = 1;
+                        coordinate.x.scroll = 1;
+                    }
+                }
+                
+                // Library dimension (outermost)
+                "next_library" => coordinate.library_break(),
+                "prev_library" => {
+                    if coordinate.z.library > 1 {
+                        coordinate.z.library -= 1;
+                        coordinate.z.shelf = 1;
+                        coordinate.z.series = 1;
+                        coordinate.y.collection = 1;
+                        coordinate.y.volume = 1;
+                        coordinate.y.book = 1;
+                        coordinate.x.chapter = 1;
+                        coordinate.x.section = 1;
+                        coordinate.x.scroll = 1;
+                    }
+                }
+                
+                _ => return Err(StoreError::InvalidCoordinate(format!("Unknown direction: {}", direction))),
+            }
+        }
+        
+        let new_coord_str = coordinate.to_string();
+        let content = loaded.scrolls.get(&coordinate).cloned();
+        
+        Ok((new_coord_str, content))
+    }
+    
+    /// Get detailed coordinate information
+    pub fn coord_info(&self, coord_str: &str) -> Result<CoordinateInfo, StoreError> {
+        let coordinate = phext::to_coordinate(coord_str);
+        
+        Ok(CoordinateInfo {
+            input: coord_str.to_string(),
+            normalized: coordinate.to_string(),
+            library: coordinate.z.library,
+            shelf: coordinate.z.shelf,
+            series: coordinate.z.series,
+            collection: coordinate.y.collection,
+            volume: coordinate.y.volume,
+            book: coordinate.y.book,
+            chapter: coordinate.x.chapter,
+            section: coordinate.x.section,
+            scroll: coordinate.x.scroll,
+            is_valid: coordinate.validate_coordinate(),
+        })
+    }
+    
+    // ========== Helpers ==========
+    
+    /// Resolve phext name, using default if not specified
+    fn resolve_name(&self, name: Option<&str>) -> Result<String, StoreError> {
+        if let Some(n) = name {
+            return Ok(n.to_string());
+        }
+        
+        let default = self.default.read().map_err(|_| StoreError::LockPoisoned)?;
+        default.clone().ok_or_else(|| StoreError::NotLoaded("No phext loaded and no default set".to_string()))
+    }
+}
+
+/// Coordinate information structure for coord_info results
+#[derive(Debug, Clone)]
+pub struct CoordinateInfo {
+    pub input: String,
+    pub normalized: String,
+    pub library: usize,
+    pub shelf: usize,
+    pub series: usize,
+    pub collection: usize,
+    pub volume: usize,
+    pub book: usize,
+    pub chapter: usize,
+    pub section: usize,
+    pub scroll: usize,
+    pub is_valid: bool,
 }
 
 impl Default for PhextStore {
@@ -717,82 +681,79 @@ impl Default for PhextStore {
 #[cfg(test)]
 mod tests {
     use super::*;
-    
+
     #[test]
-    fn test_coordinate_parse() {
-        let coord = Coordinate::parse("2.3.4/5.6.7/8.9.10");
-        assert_eq!(coord.library, 2);
-        assert_eq!(coord.shelf, 3);
-        assert_eq!(coord.series, 4);
-        assert_eq!(coord.collection, 5);
-        assert_eq!(coord.volume, 6);
-        assert_eq!(coord.book, 7);
-        assert_eq!(coord.chapter, 8);
-        assert_eq!(coord.section, 9);
-        assert_eq!(coord.scroll, 10);
-    }
-    
-    #[test]
-    fn test_coordinate_to_string() {
-        let coord = Coordinate {
-            library: 1, shelf: 2, series: 3,
-            collection: 4, volume: 5, book: 6,
-            chapter: 7, section: 8, scroll: 9,
-        };
-        assert_eq!(coord.to_string(), "1.2.3/4.5.6/7.8.9");
-    }
-    
-    #[test]
-    fn test_load_empty() {
+    fn test_create_and_select() {
         let store = PhextStore::new();
-        store.create("test").unwrap();
+        store.create("test", Some("Hello World".to_string())).unwrap();
         
-        let toc = store.toc(Some("test")).unwrap();
-        assert!(!toc.is_empty());
+        let content = store.select(Some("test"), "1.1.1/1.1.1/1.1.1").unwrap();
+        assert_eq!(content, Some("Hello World".to_string()));
     }
-    
+
     #[test]
-    fn test_insert_select() {
+    fn test_insert() {
         let store = PhextStore::new();
-        store.create("test").unwrap();
+        store.create("test", None).unwrap();
+        store.insert(Some("test"), "1.1.1/1.1.1/1.1.2", "Hello").unwrap();
         
-        store.insert(Some("test"), "1.1.1/1.1.1/1.1.1", "Hello, World!").unwrap();
-        
-        let entry = store.select(Some("test"), "1.1.1/1.1.1/1.1.1").unwrap();
-        assert!(entry.is_some());
-        assert!(entry.unwrap().content.contains("Hello, World!"));
+        let content = store.select(Some("test"), "1.1.1/1.1.1/1.1.2").unwrap();
+        assert_eq!(content, Some("Hello".to_string()));
     }
-    
+
     #[test]
     fn test_update() {
         let store = PhextStore::new();
-        store.create("test").unwrap();
+        store.create("test", Some("Original".to_string())).unwrap();
+        store.update(Some("test"), "1.1.1/1.1.1/1.1.1", "Updated").unwrap();
         
-        store.insert(Some("test"), "1.1.1/1.1.1/1.1.1", "First").unwrap();
-        store.update(Some("test"), "1.1.1/1.1.1/1.1.1", "Second").unwrap();
-        
-        let entry = store.select(Some("test"), "1.1.1/1.1.1/1.1.1").unwrap();
-        assert_eq!(entry.unwrap().content, "Second");
+        let content = store.select(Some("test"), "1.1.1/1.1.1/1.1.1").unwrap();
+        assert_eq!(content, Some("Updated".to_string()));
     }
-    
+
     #[test]
     fn test_delete() {
         let store = PhextStore::new();
-        store.create("test").unwrap();
+        store.create("test", Some("To Delete".to_string())).unwrap();
+        store.delete(Some("test"), "1.1.1/1.1.1/1.1.1").unwrap();
         
-        store.insert(Some("test"), "2.1.1/1.1.1/1.1.1", "Content").unwrap();
-        let deleted = store.delete(Some("test"), "2.1.1/1.1.1/1.1.1").unwrap();
-        assert!(deleted);
-        
-        let entry = store.select(Some("test"), "2.1.1/1.1.1/1.1.1").unwrap();
-        assert!(entry.is_none());
+        let content = store.select(Some("test"), "1.1.1/1.1.1/1.1.1").unwrap();
+        assert!(content.is_none());
     }
-    
+
     #[test]
-    fn test_parse_phext_with_delimiters() {
-        let content = "First scroll\x17Second scroll\x18Next section";
-        let phext = LoadedPhext::from_content(content.to_string(), None);
+    fn test_toc() {
+        let store = PhextStore::new();
+        // Create phext with multiple scrolls using delimiter
+        let content = "hello\x17from\x18beyond";
+        store.create("test", Some(content.to_string())).unwrap();
         
-        assert!(phext.scrolls.len() >= 2);
+        let toc = store.toc(Some("test")).unwrap();
+        assert!(toc.contains("1.1.1/1.1.1/1.1.1"));
+    }
+
+    #[test]
+    fn test_search() {
+        let store = PhextStore::new();
+        store.create("test", Some("Hello World\x17Hello Again".to_string())).unwrap();
+        
+        let results = store.search(Some("test"), "Hello", false).unwrap();
+        assert!(!results.is_empty());
+    }
+
+    #[test]
+    fn test_coord_info() {
+        let store = PhextStore::new();
+        let info = store.coord_info("1.2.3/4.5.6/7.8.9").unwrap();
+        
+        assert_eq!(info.library, 1);
+        assert_eq!(info.shelf, 2);
+        assert_eq!(info.series, 3);
+        assert_eq!(info.collection, 4);
+        assert_eq!(info.volume, 5);
+        assert_eq!(info.book, 6);
+        assert_eq!(info.chapter, 7);
+        assert_eq!(info.section, 8);
+        assert_eq!(info.scroll, 9);
     }
 }

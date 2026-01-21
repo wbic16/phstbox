@@ -3,13 +3,12 @@
 //! This module defines all the MCP tools that expose phext operations
 //! following the SQ database-style API.
 
-use std::path::PathBuf;
 use std::sync::Arc;
 
 use crate::server::rmcp::model::{CallToolResult, Content, Tool, ToolCall};
 use serde_json::{json, Value};
 
-use crate::store::{PhextStore, StoreError};
+use crate::store::PhextStore;
 
 /// Tool definitions for the MCP server
 pub struct PhextTools {
@@ -83,7 +82,7 @@ impl PhextTools {
     fn tool_create(&self) -> Tool {
         Tool {
             name: "phext_create".to_string(),
-            description: Some("Create a new empty phext in memory.".to_string()),
+            description: Some("Create a new phext in memory.".to_string()),
             input_schema: json!({
                 "type": "object",
                 "properties": {
@@ -125,7 +124,7 @@ impl PhextTools {
             input_schema: json!({
                 "type": "object",
                 "properties": {
-                    "name": {
+                    "phext": {
                         "type": "string",
                         "description": "Name of the phext (uses default if not specified)"
                     },
@@ -152,10 +151,15 @@ impl PhextTools {
     fn tool_status(&self) -> Tool {
         Tool {
             name: "phext_status".to_string(),
-            description: Some("Get memory status of loaded phexts (scroll count, size, dirty flag).".to_string()),
+            description: Some("Get status of a loaded phext including scroll count, byte size, and checksum.".to_string()),
             input_schema: json!({
                 "type": "object",
-                "properties": {}
+                "properties": {
+                    "phext": {
+                        "type": "string",
+                        "description": "Name of the phext (uses default if not specified)"
+                    }
+                }
             }),
         }
     }
@@ -177,18 +181,18 @@ impl PhextTools {
         }
     }
     
-    // ========== SQ-style CRUD Operations ==========
+    // ========== SQ-Style CRUD Tools ==========
     
     fn tool_select(&self) -> Tool {
         Tool {
             name: "phext_select".to_string(),
-            description: Some("SELECT: Fetch content at a specific coordinate. Returns the scroll text, checksum, and byte length.".to_string()),
+            description: Some("SELECT: Fetch content at a coordinate.".to_string()),
             input_schema: json!({
                 "type": "object",
                 "properties": {
                     "coordinate": {
                         "type": "string",
-                        "description": "Phext coordinate (e.g., '1.1.1/1.1.1/1.1.1' or '2.3.4/1.2.3/4.5.6')"
+                        "description": "Phext coordinate (e.g., '1.1.1/1.1.1/1.1.1')"
                     },
                     "phext": {
                         "type": "string",
@@ -378,7 +382,7 @@ impl PhextTools {
     fn tool_toc(&self) -> Tool {
         Tool {
             name: "phext_toc".to_string(),
-            description: Some("TOC: Get table of contents showing all coordinates with size and checksum.".to_string()),
+            description: Some("TOC: Get table of contents showing all coordinates with content previews.".to_string()),
             input_schema: json!({
                 "type": "object",
                 "properties": {
@@ -410,7 +414,7 @@ impl PhextTools {
     fn tool_get(&self) -> Tool {
         Tool {
             name: "phext_get".to_string(),
-            description: Some("GET: Retrieve the complete raw phext content.".to_string()),
+            description: Some("GET: Retrieve complete raw phext content.".to_string()),
             input_schema: json!({
                 "type": "object",
                 "properties": {
@@ -426,21 +430,21 @@ impl PhextTools {
     fn tool_search(&self) -> Tool {
         Tool {
             name: "phext_search".to_string(),
-            description: Some("Search for content across all coordinates. Returns matching coordinates.".to_string()),
+            description: Some("Search for content across all coordinates.".to_string()),
             input_schema: json!({
                 "type": "object",
                 "properties": {
                     "query": {
                         "type": "string",
-                        "description": "Search query (substring match)"
+                        "description": "Search query"
+                    },
+                    "case_sensitive": {
+                        "type": "boolean",
+                        "description": "Case-sensitive search (default: false)"
                     },
                     "phext": {
                         "type": "string",
                         "description": "Name of the phext (uses default if not specified)"
-                    },
-                    "case_sensitive": {
-                        "type": "boolean",
-                        "description": "Whether search is case-sensitive (default: false)"
                     }
                 },
                 "required": ["query"]
@@ -448,12 +452,10 @@ impl PhextTools {
         }
     }
     
-    // ========== Coordinate Utilities ==========
-    
     fn tool_navigate(&self) -> Tool {
         Tool {
             name: "phext_navigate".to_string(),
-            description: Some("Navigate from a coordinate in a direction (up/down/left/right/forward/back through dimensions).".to_string()),
+            description: Some("Navigate from a coordinate in a given direction.".to_string()),
             input_schema: json!({
                 "type": "object",
                 "properties": {
@@ -463,14 +465,27 @@ impl PhextTools {
                     },
                     "direction": {
                         "type": "string",
-                        "enum": ["up", "down", "left", "right", "forward", "back", 
-                                 "next_scroll", "prev_scroll", "next_section", "prev_section",
-                                 "next_chapter", "prev_chapter", "next_book", "prev_book"],
+                        "enum": [
+                            "right", "left", "up", "down", "forward", "back",
+                            "next_scroll", "prev_scroll",
+                            "next_section", "prev_section",
+                            "next_chapter", "prev_chapter",
+                            "next_book", "prev_book",
+                            "next_volume", "prev_volume",
+                            "next_collection", "prev_collection",
+                            "next_series", "prev_series",
+                            "next_shelf", "prev_shelf",
+                            "next_library", "prev_library"
+                        ],
                         "description": "Navigation direction"
                     },
                     "steps": {
                         "type": "integer",
                         "description": "Number of steps (default: 1)"
+                    },
+                    "phext": {
+                        "type": "string",
+                        "description": "Name of the phext (uses default if not specified)"
                     }
                 },
                 "required": ["from", "direction"]
@@ -481,7 +496,7 @@ impl PhextTools {
     fn tool_coord_info(&self) -> Tool {
         Tool {
             name: "phext_coord_info".to_string(),
-            description: Some("Get detailed information about a coordinate (parsed components, validity, dimension breakdown).".to_string()),
+            description: Some("Get detailed breakdown of a coordinate's components.".to_string()),
             input_schema: json!({
                 "type": "object",
                 "properties": {
@@ -495,40 +510,40 @@ impl PhextTools {
         }
     }
     
-    // ========== Tool Dispatch ==========
+    // ========== Tool Call Handler ==========
     
     pub async fn call(&self, call: &ToolCall) -> CallToolResult {
         let result = match call.name.as_str() {
             // Document management
-            "phext_load" => self.handle_load(&call.arguments).await,
-            "phext_create" => self.handle_create(&call.arguments).await,
-            "phext_unload" => self.handle_unload(&call.arguments).await,
-            "phext_save" => self.handle_save(&call.arguments).await,
-            "phext_list" => self.handle_list(&call.arguments).await,
-            "phext_status" => self.handle_status(&call.arguments).await,
-            "phext_set_default" => self.handle_set_default(&call.arguments).await,
+            "phext_load" => self.handle_load(&call.arguments),
+            "phext_create" => self.handle_create(&call.arguments),
+            "phext_unload" => self.handle_unload(&call.arguments),
+            "phext_save" => self.handle_save(&call.arguments),
+            "phext_list" => self.handle_list(&call.arguments),
+            "phext_status" => self.handle_status(&call.arguments),
+            "phext_set_default" => self.handle_set_default(&call.arguments),
             
             // CRUD
-            "phext_select" => self.handle_select(&call.arguments).await,
-            "phext_insert" => self.handle_insert(&call.arguments).await,
-            "phext_update" => self.handle_update(&call.arguments).await,
-            "phext_delete" => self.handle_delete(&call.arguments).await,
+            "phext_select" => self.handle_select(&call.arguments),
+            "phext_insert" => self.handle_insert(&call.arguments),
+            "phext_update" => self.handle_update(&call.arguments),
+            "phext_delete" => self.handle_delete(&call.arguments),
             
             // Bulk
-            "phext_bulk_select" => self.handle_bulk_select(&call.arguments).await,
-            "phext_bulk_insert" => self.handle_bulk_insert(&call.arguments).await,
-            "phext_bulk_update" => self.handle_bulk_update(&call.arguments).await,
-            "phext_bulk_delete" => self.handle_bulk_delete(&call.arguments).await,
+            "phext_bulk_select" => self.handle_bulk_select(&call.arguments),
+            "phext_bulk_insert" => self.handle_bulk_insert(&call.arguments),
+            "phext_bulk_update" => self.handle_bulk_update(&call.arguments),
+            "phext_bulk_delete" => self.handle_bulk_delete(&call.arguments),
             
             // Query
-            "phext_toc" => self.handle_toc(&call.arguments).await,
-            "phext_delta" => self.handle_delta(&call.arguments).await,
-            "phext_get" => self.handle_get(&call.arguments).await,
-            "phext_search" => self.handle_search(&call.arguments).await,
+            "phext_toc" => self.handle_toc(&call.arguments),
+            "phext_delta" => self.handle_delta(&call.arguments),
+            "phext_get" => self.handle_get(&call.arguments),
+            "phext_search" => self.handle_search(&call.arguments),
             
             // Navigation
-            "phext_navigate" => self.handle_navigate(&call.arguments).await,
-            "phext_coord_info" => self.handle_coord_info(&call.arguments).await,
+            "phext_navigate" => self.handle_navigate(&call.arguments),
+            "phext_coord_info" => self.handle_coord_info(&call.arguments),
             
             _ => Err(format!("Unknown tool: {}", call.name)),
         };
@@ -547,82 +562,72 @@ impl PhextTools {
     
     // ========== Handler Implementations ==========
     
-    async fn handle_load(&self, args: &Value) -> Result<String, String> {
+    fn handle_load(&self, args: &Value) -> Result<String, String> {
         let path = args.get("path")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'path' argument")?;
         
         let name = args.get("name")
             .and_then(|v| v.as_str())
-            .map(|s| s.to_string())
-            .unwrap_or_else(|| {
-                PathBuf::from(path)
-                    .file_stem()
-                    .map(|s| s.to_string_lossy().to_string())
-                    .unwrap_or_else(|| "default".to_string())
-            });
+            .map(|s| s.to_string());
         
-        self.store.load(&name, &PathBuf::from(path))
+        let result = self.store.load(path, name)
             .map_err(|e| e.to_string())?;
         
         Ok(json!({
             "success": true,
-            "name": name,
+            "message": result,
             "path": path
         }).to_string())
     }
     
-    async fn handle_create(&self, args: &Value) -> Result<String, String> {
+    fn handle_create(&self, args: &Value) -> Result<String, String> {
         let name = args.get("name")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'name' argument")?;
         
         let content = args.get("content")
             .and_then(|v| v.as_str())
-            .unwrap_or("");
+            .map(|s| s.to_string());
         
-        if content.is_empty() {
-            self.store.create(name).map_err(|e| e.to_string())?;
-        } else {
-            self.store.load_content(name, content.to_string())
-                .map_err(|e| e.to_string())?;
-        }
+        let result = self.store.create(name, content)
+            .map_err(|e| e.to_string())?;
         
         Ok(json!({
             "success": true,
+            "message": result,
             "name": name
         }).to_string())
     }
     
-    async fn handle_unload(&self, args: &Value) -> Result<String, String> {
+    fn handle_unload(&self, args: &Value) -> Result<String, String> {
         let name = args.get("name")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'name' argument")?;
         
-        let existed = self.store.unload(name).map_err(|e| e.to_string())?;
+        let result = self.store.unload(name)
+            .map_err(|e| e.to_string())?;
         
         Ok(json!({
             "success": true,
-            "unloaded": existed
+            "message": result
         }).to_string())
     }
     
-    async fn handle_save(&self, args: &Value) -> Result<String, String> {
-        let name = args.get("phext").or(args.get("name"))
-            .and_then(|v| v.as_str());
+    fn handle_save(&self, args: &Value) -> Result<String, String> {
+        let phext = args.get("phext").and_then(|v| v.as_str());
         let path = args.get("path").and_then(|v| v.as_str());
         
-        if let Some(p) = path {
-            self.store.save_as(name, &PathBuf::from(p))
-                .map_err(|e| e.to_string())?;
-        } else {
-            self.store.save(name).map_err(|e| e.to_string())?;
-        }
+        let result = self.store.save(phext, path)
+            .map_err(|e| e.to_string())?;
         
-        Ok(json!({ "success": true }).to_string())
+        Ok(json!({
+            "success": true,
+            "message": result
+        }).to_string())
     }
     
-    async fn handle_list(&self, _args: &Value) -> Result<String, String> {
+    fn handle_list(&self, _args: &Value) -> Result<String, String> {
         let list = self.store.list().map_err(|e| e.to_string())?;
         let default = self.store.get_default().map_err(|e| e.to_string())?;
         
@@ -632,45 +637,49 @@ impl PhextTools {
         }).to_string())
     }
     
-    async fn handle_status(&self, _args: &Value) -> Result<String, String> {
-        let status = self.store.status().map_err(|e| e.to_string())?;
+    fn handle_status(&self, args: &Value) -> Result<String, String> {
+        let phext = args.get("phext").and_then(|v| v.as_str());
         
-        let entries: Vec<_> = status.into_iter().map(|(name, (scrolls, bytes, dirty))| {
-            json!({
-                "name": name,
-                "scrolls": scrolls,
-                "bytes": bytes,
-                "dirty": dirty
-            })
-        }).collect();
+        let (name, scrolls, bytes, dirty, checksum) = self.store.status(phext)
+            .map_err(|e| e.to_string())?;
         
-        Ok(json!({ "status": entries }).to_string())
+        Ok(json!({
+            "name": name,
+            "scrolls": scrolls,
+            "bytes": bytes,
+            "dirty": dirty,
+            "checksum": checksum
+        }).to_string())
     }
     
-    async fn handle_set_default(&self, args: &Value) -> Result<String, String> {
+    fn handle_set_default(&self, args: &Value) -> Result<String, String> {
         let name = args.get("name")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'name' argument")?;
         
-        self.store.set_default(name).map_err(|e| e.to_string())?;
+        let result = self.store.set_default(name)
+            .map_err(|e| e.to_string())?;
         
-        Ok(json!({ "success": true, "default": name }).to_string())
+        Ok(json!({
+            "success": true,
+            "message": result
+        }).to_string())
     }
     
-    async fn handle_select(&self, args: &Value) -> Result<String, String> {
+    fn handle_select(&self, args: &Value) -> Result<String, String> {
         let coord = args.get("coordinate")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'coordinate' argument")?;
         let phext = args.get("phext").and_then(|v| v.as_str());
         
-        let entry = self.store.select(phext, coord).map_err(|e| e.to_string())?;
+        let content = self.store.select(phext, coord)
+            .map_err(|e| e.to_string())?;
         
-        match entry {
-            Some(e) => Ok(json!({
+        match content {
+            Some(text) => Ok(json!({
                 "coordinate": coord,
-                "content": e.content,
-                "checksum": format!("{:016x}", e.checksum),
-                "bytes": e.byte_length
+                "content": text,
+                "found": true
             }).to_string()),
             None => Ok(json!({
                 "coordinate": coord,
@@ -680,7 +689,7 @@ impl PhextTools {
         }
     }
     
-    async fn handle_insert(&self, args: &Value) -> Result<String, String> {
+    fn handle_insert(&self, args: &Value) -> Result<String, String> {
         let coord = args.get("coordinate")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'coordinate' argument")?;
@@ -689,16 +698,17 @@ impl PhextTools {
             .ok_or("Missing 'content' argument")?;
         let phext = args.get("phext").and_then(|v| v.as_str());
         
-        self.store.insert(phext, coord, content).map_err(|e| e.to_string())?;
+        let result = self.store.insert(phext, coord, content)
+            .map_err(|e| e.to_string())?;
         
         Ok(json!({
             "success": true,
-            "coordinate": coord,
-            "operation": "insert"
+            "message": result,
+            "coordinate": coord
         }).to_string())
     }
     
-    async fn handle_update(&self, args: &Value) -> Result<String, String> {
+    fn handle_update(&self, args: &Value) -> Result<String, String> {
         let coord = args.get("coordinate")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'coordinate' argument")?;
@@ -707,194 +717,182 @@ impl PhextTools {
             .ok_or("Missing 'content' argument")?;
         let phext = args.get("phext").and_then(|v| v.as_str());
         
-        self.store.update(phext, coord, content).map_err(|e| e.to_string())?;
+        let result = self.store.update(phext, coord, content)
+            .map_err(|e| e.to_string())?;
         
         Ok(json!({
             "success": true,
-            "coordinate": coord,
-            "operation": "update"
+            "message": result,
+            "coordinate": coord
         }).to_string())
     }
     
-    async fn handle_delete(&self, args: &Value) -> Result<String, String> {
+    fn handle_delete(&self, args: &Value) -> Result<String, String> {
         let coord = args.get("coordinate")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'coordinate' argument")?;
         let phext = args.get("phext").and_then(|v| v.as_str());
         
-        let deleted = self.store.delete(phext, coord).map_err(|e| e.to_string())?;
+        let result = self.store.delete(phext, coord)
+            .map_err(|e| e.to_string())?;
         
         Ok(json!({
             "success": true,
-            "coordinate": coord,
-            "deleted": deleted
+            "message": result,
+            "coordinate": coord
         }).to_string())
     }
     
-    async fn handle_bulk_select(&self, args: &Value) -> Result<String, String> {
-        let coords = args.get("coordinates")
+    fn handle_bulk_select(&self, args: &Value) -> Result<String, String> {
+        let coords: Vec<String> = args.get("coordinates")
             .and_then(|v| v.as_array())
-            .ok_or("Missing 'coordinates' argument")?;
+            .ok_or("Missing 'coordinates' argument")?
+            .iter()
+            .filter_map(|v| v.as_str().map(|s| s.to_string()))
+            .collect();
         let phext = args.get("phext").and_then(|v| v.as_str());
         
-        let mut results = vec![];
-        for coord in coords {
-            if let Some(c) = coord.as_str() {
-                let entry = self.store.select(phext, c).map_err(|e| e.to_string())?;
-                results.push(json!({
-                    "coordinate": c,
-                    "content": entry.map(|e| e.content),
-                }));
-            }
-        }
+        let results = self.store.bulk_select(phext, &coords)
+            .map_err(|e| e.to_string())?;
         
-        Ok(json!({ "results": results }).to_string())
-    }
-    
-    async fn handle_bulk_insert(&self, args: &Value) -> Result<String, String> {
-        let entries = args.get("entries")
-            .and_then(|v| v.as_array())
-            .ok_or("Missing 'entries' argument")?;
-        let phext = args.get("phext").and_then(|v| v.as_str());
-        
-        let mut count = 0;
-        for entry in entries {
-            if let (Some(coord), Some(content)) = (
-                entry.get("coordinate").and_then(|v| v.as_str()),
-                entry.get("content").and_then(|v| v.as_str())
-            ) {
-                self.store.insert(phext, coord, content).map_err(|e| e.to_string())?;
-                count += 1;
-            }
-        }
-        
-        Ok(json!({ "success": true, "inserted": count }).to_string())
-    }
-    
-    async fn handle_bulk_update(&self, args: &Value) -> Result<String, String> {
-        let entries = args.get("entries")
-            .and_then(|v| v.as_array())
-            .ok_or("Missing 'entries' argument")?;
-        let phext = args.get("phext").and_then(|v| v.as_str());
-        
-        let mut count = 0;
-        for entry in entries {
-            if let (Some(coord), Some(content)) = (
-                entry.get("coordinate").and_then(|v| v.as_str()),
-                entry.get("content").and_then(|v| v.as_str())
-            ) {
-                self.store.update(phext, coord, content).map_err(|e| e.to_string())?;
-                count += 1;
-            }
-        }
-        
-        Ok(json!({ "success": true, "updated": count }).to_string())
-    }
-    
-    async fn handle_bulk_delete(&self, args: &Value) -> Result<String, String> {
-        let coords = args.get("coordinates")
-            .and_then(|v| v.as_array())
-            .ok_or("Missing 'coordinates' argument")?;
-        let phext = args.get("phext").and_then(|v| v.as_str());
-        
-        let mut count = 0;
-        for coord in coords {
-            if let Some(c) = coord.as_str() {
-                if self.store.delete(phext, c).map_err(|e| e.to_string())? {
-                    count += 1;
-                }
-            }
-        }
-        
-        Ok(json!({ "success": true, "deleted": count }).to_string())
-    }
-    
-    async fn handle_toc(&self, args: &Value) -> Result<String, String> {
-        let phext = args.get("phext").and_then(|v| v.as_str());
-        let toc = self.store.toc(phext).map_err(|e| e.to_string())?;
-        
-        let entries: Vec<_> = toc.into_iter().map(|(coord, size, checksum)| {
-            json!({
-                "coordinate": coord,
-                "bytes": size,
-                "checksum": format!("{:016x}", checksum)
+        let entries: Vec<Value> = results.into_iter()
+            .map(|(coord, content)| {
+                json!({
+                    "coordinate": coord,
+                    "content": content,
+                    "found": content.is_some()
+                })
             })
-        }).collect();
-        
-        Ok(json!({
-            "count": entries.len(),
-            "entries": entries
-        }).to_string())
-    }
-    
-    async fn handle_delta(&self, args: &Value) -> Result<String, String> {
-        let phext = args.get("phext").and_then(|v| v.as_str());
-        let delta = self.store.delta(phext).map_err(|e| e.to_string())?;
-        
-        let checksums: std::collections::HashMap<String, String> = delta.into_iter()
-            .map(|(k, v)| (k, format!("{:016x}", v)))
             .collect();
         
-        Ok(json!({ "checksums": checksums }).to_string())
+        Ok(json!({ "results": entries }).to_string())
     }
     
-    async fn handle_get(&self, args: &Value) -> Result<String, String> {
+    fn handle_bulk_insert(&self, args: &Value) -> Result<String, String> {
+        let entries: Vec<(String, String)> = args.get("entries")
+            .and_then(|v| v.as_array())
+            .ok_or("Missing 'entries' argument")?
+            .iter()
+            .filter_map(|e| {
+                let coord = e.get("coordinate")?.as_str()?;
+                let content = e.get("content")?.as_str()?;
+                Some((coord.to_string(), content.to_string()))
+            })
+            .collect();
         let phext = args.get("phext").and_then(|v| v.as_str());
-        let content = self.store.get(phext).map_err(|e| e.to_string())?;
+        
+        let result = self.store.bulk_insert(phext, &entries)
+            .map_err(|e| e.to_string())?;
         
         Ok(json!({
-            "content": content,
-            "bytes": content.len()
+            "success": true,
+            "message": result
         }).to_string())
     }
     
-    async fn handle_search(&self, args: &Value) -> Result<String, String> {
+    fn handle_bulk_update(&self, args: &Value) -> Result<String, String> {
+        let entries: Vec<(String, String)> = args.get("entries")
+            .and_then(|v| v.as_array())
+            .ok_or("Missing 'entries' argument")?
+            .iter()
+            .filter_map(|e| {
+                let coord = e.get("coordinate")?.as_str()?;
+                let content = e.get("content")?.as_str()?;
+                Some((coord.to_string(), content.to_string()))
+            })
+            .collect();
+        let phext = args.get("phext").and_then(|v| v.as_str());
+        
+        let result = self.store.bulk_update(phext, &entries)
+            .map_err(|e| e.to_string())?;
+        
+        Ok(json!({
+            "success": true,
+            "message": result
+        }).to_string())
+    }
+    
+    fn handle_bulk_delete(&self, args: &Value) -> Result<String, String> {
+        let coords: Vec<String> = args.get("coordinates")
+            .and_then(|v| v.as_array())
+            .ok_or("Missing 'coordinates' argument")?
+            .iter()
+            .filter_map(|v| v.as_str().map(|s| s.to_string()))
+            .collect();
+        let phext = args.get("phext").and_then(|v| v.as_str());
+        
+        let result = self.store.bulk_delete(phext, &coords)
+            .map_err(|e| e.to_string())?;
+        
+        Ok(json!({
+            "success": true,
+            "message": result
+        }).to_string())
+    }
+    
+    fn handle_toc(&self, args: &Value) -> Result<String, String> {
+        let phext = args.get("phext").and_then(|v| v.as_str());
+        
+        let toc = self.store.toc(phext)
+            .map_err(|e| e.to_string())?;
+        
+        Ok(json!({
+            "toc": toc
+        }).to_string())
+    }
+    
+    fn handle_delta(&self, args: &Value) -> Result<String, String> {
+        let phext = args.get("phext").and_then(|v| v.as_str());
+        
+        let checksums = self.store.delta(phext)
+            .map_err(|e| e.to_string())?;
+        
+        Ok(json!({
+            "checksums": checksums
+        }).to_string())
+    }
+    
+    fn handle_get(&self, args: &Value) -> Result<String, String> {
+        let phext = args.get("phext").and_then(|v| v.as_str());
+        
+        let content = self.store.get(phext)
+            .map_err(|e| e.to_string())?;
+        
+        Ok(json!({
+            "content": content
+        }).to_string())
+    }
+    
+    fn handle_search(&self, args: &Value) -> Result<String, String> {
         let query = args.get("query")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'query' argument")?;
-        let phext = args.get("phext").and_then(|v| v.as_str());
         let case_sensitive = args.get("case_sensitive")
             .and_then(|v| v.as_bool())
             .unwrap_or(false);
+        let phext = args.get("phext").and_then(|v| v.as_str());
         
-        let toc = self.store.toc(phext).map_err(|e| e.to_string())?;
-        let mut matches = vec![];
+        let results = self.store.search(phext, query, case_sensitive)
+            .map_err(|e| e.to_string())?;
         
-        let search_query = if case_sensitive { query.to_string() } else { query.to_lowercase() };
-        
-        for (coord, _, _) in toc {
-            if let Some(entry) = self.store.select(phext, &coord).map_err(|e| e.to_string())? {
-                let content = if case_sensitive { 
-                    entry.content.clone() 
-                } else { 
-                    entry.content.to_lowercase() 
-                };
-                
-                if content.contains(&search_query) {
-                    // Find match positions
-                    let positions: Vec<usize> = content.match_indices(&search_query)
-                        .map(|(i, _)| i)
-                        .collect();
-                    
-                    matches.push(json!({
-                        "coordinate": coord,
-                        "matches": positions.len(),
-                        "positions": positions
-                    }));
-                }
-            }
-        }
+        let matches: Vec<Value> = results.into_iter()
+            .map(|(coord, positions)| {
+                json!({
+                    "coordinate": coord,
+                    "positions": positions,
+                    "match_count": positions.len()
+                })
+            })
+            .collect();
         
         Ok(json!({
             "query": query,
-            "total_matches": matches.len(),
-            "results": matches
+            "matches": matches,
+            "total_matches": matches.len()
         }).to_string())
     }
     
-    async fn handle_navigate(&self, args: &Value) -> Result<String, String> {
-        use libphext::phext::{self, Coordinate};
-        
+    fn handle_navigate(&self, args: &Value) -> Result<String, String> {
         let from = args.get("from")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'from' argument")?;
@@ -902,92 +900,50 @@ impl PhextTools {
             .and_then(|v| v.as_str())
             .ok_or("Missing 'direction' argument")?;
         let steps = args.get("steps")
-            .and_then(|v| v.as_i64())
-            .unwrap_or(1) as i32;
+            .and_then(|v| v.as_u64())
+            .unwrap_or(1) as usize;
+        let phext = args.get("phext").and_then(|v| v.as_str());
         
-        let mut coord = phext::to_coordinate(from);
-        
-        // Apply navigation based on direction
-        // Phext coordinate structure: LB.SF.SR/CO.VO.BK/CH.SE.SC
-        // (Library.Shelf.Series / Collection.Volume.Book / Chapter.Section.Scroll)
-        for _ in 0..steps.abs() {
-            let delta = if steps > 0 { 1i8 } else { -1i8 };
-            
-            match direction {
-                // Scroll-level (innermost)
-                "right" | "next_scroll" => {
-                    coord.scroll = (coord.scroll as i16 + delta as i16).max(1) as u8;
-                },
-                "left" | "prev_scroll" => {
-                    coord.scroll = (coord.scroll as i16 - delta as i16).max(1) as u8;
-                },
-                
-                // Section level
-                "down" | "next_section" => {
-                    coord.section = (coord.section as i16 + delta as i16).max(1) as u8;
-                },
-                "up" | "prev_section" => {
-                    coord.section = (coord.section as i16 - delta as i16).max(1) as u8;
-                },
-                
-                // Chapter level
-                "next_chapter" => {
-                    coord.chapter = (coord.chapter as i16 + delta as i16).max(1) as u8;
-                },
-                "prev_chapter" => {
-                    coord.chapter = (coord.chapter as i16 - delta as i16).max(1) as u8;
-                },
-                
-                // Book level
-                "forward" | "next_book" => {
-                    coord.book = (coord.book as i16 + delta as i16).max(1) as u8;
-                },
-                "back" | "prev_book" => {
-                    coord.book = (coord.book as i16 - delta as i16).max(1) as u8;
-                },
-                
-                _ => return Err(format!("Unknown direction: {}", direction)),
-            }
-        }
-        
-        let result = phext::to_coordinate_string(&coord);
+        let (new_coord, content) = self.store.navigate(phext, from, direction, steps)
+            .map_err(|e| e.to_string())?;
         
         Ok(json!({
             "from": from,
+            "to": new_coord,
             "direction": direction,
             "steps": steps,
-            "result": result
+            "content": content
         }).to_string())
     }
     
-    async fn handle_coord_info(&self, args: &Value) -> Result<String, String> {
-        use libphext::phext;
-        
-        let coord_str = args.get("coordinate")
+    fn handle_coord_info(&self, args: &Value) -> Result<String, String> {
+        let coord = args.get("coordinate")
             .and_then(|v| v.as_str())
             .ok_or("Missing 'coordinate' argument")?;
         
-        let coord = phext::to_coordinate(coord_str);
-        let normalized = phext::to_coordinate_string(&coord);
+        let info = self.store.coord_info(coord)
+            .map_err(|e| e.to_string())?;
         
         Ok(json!({
-            "input": coord_str,
-            "normalized": normalized,
+            "input": info.input,
+            "normalized": info.normalized,
+            "is_valid": info.is_valid,
             "components": {
-                "library": coord.library,
-                "shelf": coord.shelf,
-                "series": coord.series,
-                "collection": coord.collection,
-                "volume": coord.volume,
-                "book": coord.book,
-                "chapter": coord.chapter,
-                "section": coord.section,
-                "scroll": coord.scroll
-            },
-            "dimensions": {
-                "outer": format!("{}.{}.{}", coord.library, coord.shelf, coord.series),
-                "middle": format!("{}.{}.{}", coord.collection, coord.volume, coord.book),
-                "inner": format!("{}.{}.{}", coord.chapter, coord.section, coord.scroll)
+                "outer": {
+                    "library": info.library,
+                    "shelf": info.shelf,
+                    "series": info.series
+                },
+                "middle": {
+                    "collection": info.collection,
+                    "volume": info.volume,
+                    "book": info.book
+                },
+                "inner": {
+                    "chapter": info.chapter,
+                    "section": info.section,
+                    "scroll": info.scroll
+                }
             }
         }).to_string())
     }
