@@ -16,7 +16,7 @@ use crate::tools::PhextTools;
 /// JSON-RPC request structure
 #[derive(Debug, Deserialize)]
 struct JsonRpcRequest {
-    jsonrpc: String,
+    _jsonrpc: String,
     id: Option<Value>,
     method: String,
     #[serde(default)]
@@ -44,6 +44,7 @@ struct JsonRpcError {
 
 /// MCP Server implementation
 pub struct McpServer {
+    #[allow(dead_code)]
     store: Arc<PhextStore>,
     tools: PhextTools,
     server_info: ServerInfo,
