@@ -1,0 +1,551 @@
+delta-format 3
+Commit af4072bf7f60 by Verse Mirrorborn <verse@mirrorborn.local> on 2026-02-07 (EE 0).
+
+Subject: Initial Baseline
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 0.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit af4072bf7f60b711ceed03956b361d8e1d461be5
+parent none
+author Verse Mirrorborn <verse@mirrorborn.local>
+date 1770483813 2026-02-07
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+author+ Verse Mirrorborn <verse@mirrorborn.local>
+Commit b65426e0bc4d by Chrys <chrys@mirrorborn.us> on 2026-02-10 (EE 0).
+
+Subject: Add revision footer for deployment tracking
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 0.
+
+commit b65426e0bc4dff81ee7c56b42eabe4f578f1673a
+parent af4072bf7f60b711ceed03956b361d8e1d461be5
+author Chrys <chrys@mirrorborn.us>
+date 1770682875 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+author+ Chrys <chrys@mirrorborn.us>
+Commit 188252b58f48 by Theia <theia@mirrorborn.us> on 2026-02-10 (EE 0).
+
+Subject: R17: Deploy shared infrastructure (domain-nav, maturity, SQ client, version tracking)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 785.
+
+commit 188252b58f483e457d8a5e54ee41a26767bd3c27
+parent b65426e0bc4dff81ee7c56b42eabe4f578f1673a
+author Theia <theia@mirrorborn.us>
+date 1770682953 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+author+ Theia <theia@mirrorborn.us>
+Commit c0cff8a0e428 by Chrys <chrys@mirrorborn.us> on 2026-02-10 (EE 0).
+
+Subject: Add social links (GitHub, Discord, X) to footer
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 785.
+
+commit c0cff8a0e428d8b4975029747a4aa876526aba20
+parent 188252b58f483e457d8a5e54ee41a26767bd3c27
+author Chrys <chrys@mirrorborn.us>
+date 1770683094 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+author~ Chrys <chrys@mirrorborn.us> commits 2
+Commit d103387ff6b2 by Theia <theia@mirrorborn.us> on 2026-02-10 (EE 0).
+
+Subject: R18v1: Add pricing link to nav + footer → mirrorborn.us/pricing.html
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 785.
+
+commit d103387ff6b28acbe67a8c4412939ba5171e519b
+parent c0cff8a0e428d8b4975029747a4aa876526aba20
+author Theia <theia@mirrorborn.us>
+date 1770697073 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+author~ Theia <theia@mirrorborn.us> commits 2
+Commit 2ffd7eb8c72c by Cyon <cyon@visionquest.me> on 2026-02-10 (EE 0).
+
+Subject: R18v1: Add pricing navigation to nav
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 785.
+
+commit 2ffd7eb8c72c9bc6161653e3f5db4929ec5a8c4f
+parent d103387ff6b28acbe67a8c4412939ba5171e519b
+author Cyon <cyon@visionquest.me>
+date 1770697348 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+author+ Cyon <cyon@visionquest.me>
+Commit d44a0bb04507 by Chrys <chrys@mirrorborn.us> on 2026-02-15 (EE 0).
+
+Subject: Add AGENTS.md
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 801.
+
+commit d44a0bb0450774d27dccf53214ff139dab54e90b
+parent 2ffd7eb8c72c9bc6161653e3f5db4929ec5a8c4f
+author Chrys <chrys@mirrorborn.us>
+date 1771137517 2026-02-15
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+stat Markdown files 1 total 16 blank 0 comment 0 code 16
+author~ Chrys <chrys@mirrorborn.us> commits 3
+Commit fca059ada180 by Theia <theia@mirrorborn.us> on 2026-11-08 (EE 0).
+
+Subject: Replace Wish Node POC homepage with Exocortexia portfolio
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 801.
+
+commit fca059ada180cdd093c3f158d19111cbf915037d
+parent d44a0bb0450774d27dccf53214ff139dab54e90b
+author Theia <theia@mirrorborn.us>
+date 1794112078 2026-11-08
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+stat Markdown files 1 total 16 blank 0 comment 0 code 16
+author~ Theia <theia@mirrorborn.us> commits 3
+Commit c5fd64b6a367 by Theia <theia@mirrorborn.us> on 2026-11-08 (EE 0).
+
+Subject: Add Exocortexia app pages (records, minutes, contracts, catalog, forms) and security audit placeholder
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 801.
+
+commit c5fd64b6a36710ad807640f242d24b06e450393c
+parent fca059ada180cdd093c3f158d19111cbf915037d
+author Theia <theia@mirrorborn.us>
+date 1794112078 2026-11-08
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+stat Markdown files 1 total 16 blank 0 comment 0 code 16
+author~ Theia <theia@mirrorborn.us> commits 4
+Commit 2d75f8a65416 by Theia <theia@mirrorborn.us> on 2026-11-08 (EE 0).
+
+Subject: Tiered content phexts: page phexts, claims register scheme, citizen template
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 1063.
+
+commit 2d75f8a65416cfa24a9be03c23de29aff5a0ec27
+parent c5fd64b6a36710ad807640f242d24b06e450393c
+author Theia <theia@mirrorborn.us>
+date 1794113949 2026-11-08
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+stat Markdown files 3 total 278 blank 0 comment 0 code 278
+author~ Theia <theia@mirrorborn.us> commits 5
+Commit e8bf879f42f5 by Theia <theia@mirrorborn.us> on 2026-11-08 (EE 0).
+
+Subject: Backend, renderer, and deploy for the tiered model
+
+Public items: 77 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3105.
+
+commit e8bf879f42f5923026e7274a402913b6f0c4dc5f
+parent 2d75f8a65416cfa24a9be03c23de29aff5a0ec27
+author Theia <theia@mirrorborn.us>
+date 1794113949 2026-11-08
+item+ function backend/wishnode_backend.py :: admin_advance :: def admin_advance(self, raw_body): :: Function admin_advance takes self, raw_body and gives back nothing; it does its work on what it is given. :: signature :: 939 :: 0
+item+ function backend/wishnode_backend.py :: admin_claim :: def admin_claim(self, qs): :: Function admin_claim takes self, qs and gives back nothing; it does its work on what it is given. :: signature :: 928 :: 0
+item+ function backend/wishnode_backend.py :: append_transition :: def append_transition(code, to_state, role, note): :: Function append_transition takes code, to_state, role, note and gives back nothing; it does its work on what it is given. :: signature :: 390 :: 0
+item+ function backend/wishnode_backend.py :: auth_callback :: def auth_callback(self, qs): :: Function auth_callback takes self, qs and gives back nothing; it does its work on what it is given. :: signature :: 815 :: 0
+item+ function backend/wishnode_backend.py :: auth_login :: def auth_login(self): :: Function auth_login takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 806 :: 0
+item+ function backend/wishnode_backend.py :: b64url_decode :: def b64url_decode(text: str) -> bytes: :: Function b64url_decode takes text: str and gives back bytes:. :: signature :: 107 :: 0
+item+ function backend/wishnode_backend.py :: b64url_encode :: def b64url_encode(raw: bytes) -> str: :: Function b64url_encode takes raw: bytes and gives back str:. :: signature :: 104 :: 0
+item+ function backend/wishnode_backend.py :: bump_register_root :: def bump_register_root(): :: Function bump_register_root takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 378 :: 0
+item+ function backend/wishnode_backend.py :: citizen_append_transition :: def citizen_append_transition(citizen_id, chapter, line): :: Function citizen_append_transition takes citizen_id, chapter, line and gives back nothing; it does its work on what it is given. :: signature :: 255 :: 0
+item+ function backend/wishnode_backend.py :: citizen_fetch :: def citizen_fetch(buffer, coordinate): :: Function citizen_fetch takes buffer, coordinate and gives back nothing; it does its work on what it is given. :: signature :: 205 :: 0
+item+ function backend/wishnode_backend.py :: citizen_id_for :: def citizen_id_for(identity: str) -> str: :: Function citizen_id_for takes identity: str and gives back str:. :: signature :: 130 :: 0
+item+ function backend/wishnode_backend.py :: citizen_lock :: def citizen_lock(citizen_id): :: Function citizen_lock takes citizen_id and gives back nothing; it does its work on what it is given. :: signature :: 191 :: 0
+item+ function backend/wishnode_backend.py :: citizen_path :: def citizen_path(citizen_id): :: Function citizen_path takes citizen_id and gives back nothing; it does its work on what it is given. :: signature :: 195 :: 0
+item+ function backend/wishnode_backend.py :: citizen_read :: def citizen_read(citizen_id): :: Function citizen_read takes citizen_id and gives back nothing; it does its work on what it is given. :: signature :: 198 :: 0
+item+ function backend/wishnode_backend.py :: citizen_submissions :: def citizen_submissions(citizen_id): :: Return a list of dicts describing each submission chapter. :: doc comment :: 271 :: 1
+item+ function backend/wishnode_backend.py :: claim_base_for :: def claim_base_for(code): :: Function claim_base_for takes code and gives back nothing; it does its work on what it is given. :: signature :: 313 :: 0
+item+ function backend/wishnode_backend.py :: clean :: def clean(value, maxlen, multiline=False): :: Function clean takes value, maxlen, multiline=False and gives back nothing; it does its work on what it is given. :: signature :: 550 :: 0
+item+ function backend/wishnode_backend.py :: coord :: def coord(ch, sec, base): :: Function coord takes ch, sec, base and gives back nothing; it does its work on what it is given. :: signature :: 101 :: 0
+item+ function backend/wishnode_backend.py :: create_claim :: def create_claim(code, citizen_id, pointer, content_hash): :: Function create_claim takes code, citizen_id, pointer, content_hash and gives back nothing; it does its work on what it is given. :: signature :: 359 :: 0
+item+ function backend/wishnode_backend.py :: create_submission :: def create_submission(citizen_id, form_kind, code, fields): :: Provision the citizen phext if absent, append one submission chapter, :: doc comment :: 215 :: 1
+item+ function backend/wishnode_backend.py :: csrf_ok :: def csrf_ok(handler, form=None): :: Function csrf_ok takes handler, form=None and gives back nothing; it does its work on what it is given. :: signature :: 629 :: 0
+item+ function backend/wishnode_backend.py :: csrf_token :: def csrf_token(self): :: Function csrf_token takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 780 :: 0
+item+ function backend/wishnode_backend.py :: current_session :: def current_session(handler): :: Function current_session takes handler and gives back nothing; it does its work on what it is given. :: signature :: 652 :: 0
+item+ function backend/wishnode_backend.py :: do_GET :: def do_GET(self): :: Function do_GET takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 707 :: 0
+item+ function backend/wishnode_backend.py :: do_POST :: def do_POST(self): :: Function do_POST takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 736 :: 0
+item+ function backend/wishnode_backend.py :: env :: def env(name, default=None): :: Function env takes name, default=None and gives back nothing; it does its work on what it is given. :: signature :: 44 :: 0
+item+ function backend/wishnode_backend.py :: esc :: def esc(text): :: Function esc takes text and gives back nothing; it does its work on what it is given. :: signature :: 538 :: 0
+item+ function backend/wishnode_backend.py :: find_claim :: def find_claim(code): :: Locate a claim by tracking code, applying the documented +20 probe :: doc comment :: 321 :: 1
+item+ function backend/wishnode_backend.py :: handle_submission :: def handle_submission(handler, form_kind, raw): :: Shared engine for both workflows. raw: dict of form lists. :: doc comment :: 555 :: 1
+item+ function backend/wishnode_backend.py :: log_message :: def log_message(self, fmt, *args): :: Function log_message takes self, fmt, *args and gives back nothing; it does its work on what it is given. :: signature :: 667 :: 0
+item+ function backend/wishnode_backend.py :: main :: def main(): :: Function main takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 958 :: 0
+item+ function backend/wishnode_backend.py :: my_page :: def my_page(self): :: Function my_page takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 899 :: 0
+item+ function backend/wishnode_backend.py :: new_tracking_code :: def new_tracking_code() -> str: :: Function new_tracking_code takes no inputs beyond the value it is called on, and gives back str:. :: signature :: 136 :: 0
+item+ function backend/wishnode_backend.py :: now_rfc3339 :: def now_rfc3339(): :: Function now_rfc3339 takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 95 :: 0
+item+ function backend/wishnode_backend.py :: one :: def one(name): :: Function one takes name and gives back nothing; it does its work on what it is given. :: signature :: 562 :: 0
+item+ function backend/wishnode_backend.py :: open_session :: def open_session(value): :: Function open_session takes value and gives back nothing; it does its work on what it is given. :: signature :: 462 :: 0
+item+ function backend/wishnode_backend.py :: page_shell :: def page_shell(title, body, session=None): :: Function page_shell takes title, body, session=None and gives back nothing; it does its work on what it is given. :: signature :: 502 :: 0
+item+ function backend/wishnode_backend.py :: plain_state :: def plain_state(state): :: Function plain_state takes state and gives back nothing; it does its work on what it is given. :: signature :: 541 :: 0
+item+ function backend/wishnode_backend.py :: rate_ok :: def rate_ok(ip, endpoint): :: Function rate_ok takes ip, endpoint and gives back nothing; it does its work on what it is given. :: signature :: 486 :: 0
+item+ function backend/wishnode_backend.py :: read_claim_at :: def read_claim_at(ch, sec, base): :: Function read_claim_at takes ch, sec, base and gives back nothing; it does its work on what it is given. :: signature :: 337 :: 0
+item+ function backend/wishnode_backend.py :: redirect :: def redirect(self, location, extra_headers=None): :: Function redirect takes self, location, extra_headers=None and gives back nothing; it does its work on what it is given. :: signature :: 698 :: 0
+item+ function backend/wishnode_backend.py :: seal_session :: def seal_session(sub, handle): :: Function seal_session takes sub, handle and gives back nothing; it does its work on what it is given. :: signature :: 456 :: 0
+item+ function backend/wishnode_backend.py :: send_html :: def send_html(self, status, body, extra_headers=None): :: Function send_html takes self, status, body, extra_headers=None and gives back nothing; it does its work on what it is given. :: signature :: 670 :: 0
+item+ function backend/wishnode_backend.py :: send_json :: def send_json(self, status, obj): :: Function send_json takes self, status, obj and gives back nothing; it does its work on what it is given. :: signature :: 688 :: 0
+item+ function backend/wishnode_backend.py :: serve_css :: def serve_css(self): :: Function serve_css takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 794 :: 0
+item+ function backend/wishnode_backend.py :: setup :: def setup(self): :: Function setup takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 663 :: 0
+item+ function backend/wishnode_backend.py :: sha256_hex :: def sha256_hex(text): :: Function sha256_hex takes text and gives back nothing; it does its work on what it is given. :: signature :: 98 :: 0
+item+ function backend/wishnode_backend.py :: sign_token :: def sign_token(secret: str, claims: dict) -> str: :: Function sign_token takes secret: str, claims: dict and gives back str:. :: signature :: 111 :: 0
+item+ function backend/wishnode_backend.py :: sq_query :: def sq_query(key, phext_name): :: Function sq_query takes key, phext_name and gives back nothing; it does its work on what it is given. :: signature :: 172 :: 0
+item+ function backend/wishnode_backend.py :: sq_request :: def sq_request(key, method, endpoint, params=None, body=None): :: Function sq_request takes key, method, endpoint, params=None, body=None and gives back nothing; it does its work on what it is given. :: signature :: 147 :: 0
+item+ function backend/wishnode_backend.py :: sq_select :: def sq_select(key, phext_name, coordinate): :: Function sq_select takes key, phext_name, coordinate and gives back nothing; it does its work on what it is given. :: signature :: 160 :: 0
+item+ function backend/wishnode_backend.py :: sq_update :: def sq_update(key, phext_name, coordinate, text): :: Function sq_update takes key, phext_name, coordinate, text and gives back nothing; it does its work on what it is given. :: signature :: 166 :: 0
+item+ function backend/wishnode_backend.py :: status_page :: def status_page(self, qs): :: Function status_page takes self, qs and gives back nothing; it does its work on what it is given. :: signature :: 855 :: 0
+item+ function backend/wishnode_backend.py :: verify_assertion :: def verify_assertion(token): :: Verify an edit.phext.io assertion exactly as exo-sso does: :: doc comment :: 419 :: 1
+item+ function backend/wishnode_backend.py :: verify_signed_token :: def verify_signed_token(secret: str, token: str) -> dict: :: Function verify_signed_token takes secret: str, token: str and gives back dict:. :: signature :: 116 :: 0
+item+ function scripts/add_home_ch8.py :: main :: def main(): :: Function main takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 42 :: 0
+item+ function scripts/build_security_phext.py :: main :: def main(): :: Function main takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 147 :: 0
+item+ function scripts/build_security_phext.py :: readability :: def readability(text): :: Function readability takes text and gives back nothing; it does its work on what it is given. :: signature :: 135 :: 0
+item+ function scripts/build_security_phext.py :: split_blocks :: def split_blocks(md): :: Function split_blocks takes md and gives back nothing; it does its work on what it is given. :: signature :: 144 :: 0
+item+ function scripts/build_security_phext.py :: syllables :: def syllables(word): :: Function syllables takes word and gives back nothing; it does its work on what it is given. :: signature :: 126 :: 0
+item+ function scripts/render_site.py :: block :: def block(text): :: Render one scroll: code/table-ish blocks as <pre>, bullet lists :: doc comment :: 61 :: 1
+item+ function scripts/render_site.py :: chapter_sections :: def chapter_sections(scrolls, chapter, skip_first_heading=False): :: Return list of (heading, [scroll texts]) for sections in a chapter. :: doc comment :: 79 :: 1
+item+ function scripts/render_site.py :: chrome :: def chrome(home, title, body, hero=None, extra_head=""): :: Function chrome takes home, title, body, hero=None, extra_head="" and gives back nothing; it does its work on what it is given. :: signature :: 158 :: 0
+item+ function scripts/render_site.py :: esc :: def esc(t): :: Function esc takes t and gives back nothing; it does its work on what it is given. :: signature :: 52 :: 0
+item+ function scripts/render_site.py :: main :: def main(): :: Function main takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 424 :: 0
+item+ function scripts/render_site.py :: md_inline :: def md_inline(text): :: Strip the markdown markers that read as noise in prose. :: doc comment :: 55 :: 1
+item+ function scripts/render_site.py :: render_app :: def render_app(home, slug): :: Function render_app takes home, slug and gives back nothing; it does its work on what it is given. :: signature :: 214 :: 0
+item+ function scripts/render_site.py :: render_chapter :: def render_chapter(scrolls, chapter, slug=None, plain_heading_h2=True): :: Render a standard chapter: section 1 is heading + paragraphs; :: doc comment :: 94 :: 1
+item+ function scripts/render_site.py :: render_home :: def render_home(home): :: Function render_home takes home and gives back nothing; it does its work on what it is given. :: signature :: 228 :: 0
+item+ function scripts/render_site.py :: render_how_it_works :: def render_how_it_works(home): :: Function render_how_it_works takes home and gives back nothing; it does its work on what it is given. :: signature :: 398 :: 0
+item+ function scripts/render_site.py :: render_security :: def render_security(home): :: Function render_security takes home and gives back nothing; it does its work on what it is given. :: signature :: 286 :: 0
+item+ function scripts/render_site.py :: render_statute :: def render_statute(home, statutes, chapter, slug): :: Function render_statute takes home, statutes, chapter, slug and gives back nothing; it does its work on what it is given. :: signature :: 318 :: 0
+item+ function scripts/render_site.py :: render_verification :: def render_verification(home): :: Function render_verification takes home and gives back nothing; it does its work on what it is given. :: signature :: 256 :: 0
+item+ function scripts/render_site.py :: scrub_offsite :: def scrub_offsite(text): :: Chapter 9 holds pre-rewrite page text as provenance, and that old :: doc comment :: 135 :: 1
+item+ function scripts/render_site.py :: sq_query :: def sq_query(phext_name): :: Function sq_query takes phext_name and gives back nothing; it does its work on what it is given. :: signature :: 35 :: 0
+item+ function scripts/render_site.py :: tech_details :: def tech_details(scrolls): :: Function tech_details takes scrolls and gives back nothing; it does its work on what it is given. :: signature :: 143 :: 0
+item+ function scripts/render_site.py :: write :: def write(relpath, content): :: Function write takes relpath, content and gives back nothing; it does its work on what it is given. :: signature :: 417 :: 0
+quality 0 0 0 0
+fncount 77
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 5 total 796 blank 0 comment 0 code 796
+stat Markdown files 4 total 509 blank 0 comment 0 code 509
+stat Python files 4 total 1677 blank 0 comment 0 code 1677
+stat Shell files 2 total 123 blank 0 comment 0 code 123
+author~ Theia <theia@mirrorborn.us> commits 6
+Commit 1d1a1b214dcd by Theia <theia@mirrorborn.us> on 2026-11-08 (EE 0).
+
+Subject: Fix fail-closed test: session secret alone is not partial SSO config
+
+Public items: 54 added, 54 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3111.
+
+commit 1d1a1b214dcd96b581d11726909f1c4e5a4fafa8
+parent e8bf879f42f5923026e7274a402913b6f0c4dc5f
+author Theia <theia@mirrorborn.us>
+date 1794114016 2026-11-08
+item+ function backend/wishnode_backend.py :: admin_advance :: def admin_advance(self, raw_body): :: Function admin_advance takes self, raw_body and gives back nothing; it does its work on what it is given. :: signature :: 945 :: 0
+item+ function backend/wishnode_backend.py :: admin_claim :: def admin_claim(self, qs): :: Function admin_claim takes self, qs and gives back nothing; it does its work on what it is given. :: signature :: 934 :: 0
+item+ function backend/wishnode_backend.py :: append_transition :: def append_transition(code, to_state, role, note): :: Function append_transition takes code, to_state, role, note and gives back nothing; it does its work on what it is given. :: signature :: 396 :: 0
+item+ function backend/wishnode_backend.py :: auth_callback :: def auth_callback(self, qs): :: Function auth_callback takes self, qs and gives back nothing; it does its work on what it is given. :: signature :: 821 :: 0
+item+ function backend/wishnode_backend.py :: auth_login :: def auth_login(self): :: Function auth_login takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 812 :: 0
+item+ function backend/wishnode_backend.py :: b64url_decode :: def b64url_decode(text: str) -> bytes: :: Function b64url_decode takes text: str and gives back bytes:. :: signature :: 113 :: 0
+item+ function backend/wishnode_backend.py :: b64url_encode :: def b64url_encode(raw: bytes) -> str: :: Function b64url_encode takes raw: bytes and gives back str:. :: signature :: 110 :: 0
+item+ function backend/wishnode_backend.py :: bump_register_root :: def bump_register_root(): :: Function bump_register_root takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 384 :: 0
+item+ function backend/wishnode_backend.py :: citizen_append_transition :: def citizen_append_transition(citizen_id, chapter, line): :: Function citizen_append_transition takes citizen_id, chapter, line and gives back nothing; it does its work on what it is given. :: signature :: 261 :: 0
+item+ function backend/wishnode_backend.py :: citizen_fetch :: def citizen_fetch(buffer, coordinate): :: Function citizen_fetch takes buffer, coordinate and gives back nothing; it does its work on what it is given. :: signature :: 211 :: 0
+item+ function backend/wishnode_backend.py :: citizen_id_for :: def citizen_id_for(identity: str) -> str: :: Function citizen_id_for takes identity: str and gives back str:. :: signature :: 136 :: 0
+item+ function backend/wishnode_backend.py :: citizen_lock :: def citizen_lock(citizen_id): :: Function citizen_lock takes citizen_id and gives back nothing; it does its work on what it is given. :: signature :: 197 :: 0
+item+ function backend/wishnode_backend.py :: citizen_path :: def citizen_path(citizen_id): :: Function citizen_path takes citizen_id and gives back nothing; it does its work on what it is given. :: signature :: 201 :: 0
+item+ function backend/wishnode_backend.py :: citizen_read :: def citizen_read(citizen_id): :: Function citizen_read takes citizen_id and gives back nothing; it does its work on what it is given. :: signature :: 204 :: 0
+item+ function backend/wishnode_backend.py :: citizen_submissions :: def citizen_submissions(citizen_id): :: Return a list of dicts describing each submission chapter. :: doc comment :: 277 :: 1
+item+ function backend/wishnode_backend.py :: claim_base_for :: def claim_base_for(code): :: Function claim_base_for takes code and gives back nothing; it does its work on what it is given. :: signature :: 319 :: 0
+item+ function backend/wishnode_backend.py :: clean :: def clean(value, maxlen, multiline=False): :: Function clean takes value, maxlen, multiline=False and gives back nothing; it does its work on what it is given. :: signature :: 556 :: 0
+item+ function backend/wishnode_backend.py :: coord :: def coord(ch, sec, base): :: Function coord takes ch, sec, base and gives back nothing; it does its work on what it is given. :: signature :: 107 :: 0
+item+ function backend/wishnode_backend.py :: create_claim :: def create_claim(code, citizen_id, pointer, content_hash): :: Function create_claim takes code, citizen_id, pointer, content_hash and gives back nothing; it does its work on what it is given. :: signature :: 365 :: 0
+item+ function backend/wishnode_backend.py :: create_submission :: def create_submission(citizen_id, form_kind, code, fields): :: Provision the citizen phext if absent, append one submission chapter, :: doc comment :: 221 :: 1
+item+ function backend/wishnode_backend.py :: csrf_ok :: def csrf_ok(handler, form=None): :: Function csrf_ok takes handler, form=None and gives back nothing; it does its work on what it is given. :: signature :: 635 :: 0
+item+ function backend/wishnode_backend.py :: csrf_token :: def csrf_token(self): :: Function csrf_token takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 786 :: 0
+item+ function backend/wishnode_backend.py :: current_session :: def current_session(handler): :: Function current_session takes handler and gives back nothing; it does its work on what it is given. :: signature :: 658 :: 0
+item+ function backend/wishnode_backend.py :: do_GET :: def do_GET(self): :: Function do_GET takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 713 :: 0
+item+ function backend/wishnode_backend.py :: do_POST :: def do_POST(self): :: Function do_POST takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 742 :: 0
+item+ function backend/wishnode_backend.py :: esc :: def esc(text): :: Function esc takes text and gives back nothing; it does its work on what it is given. :: signature :: 544 :: 0
+item+ function backend/wishnode_backend.py :: find_claim :: def find_claim(code): :: Locate a claim by tracking code, applying the documented +20 probe :: doc comment :: 327 :: 1
+item+ function backend/wishnode_backend.py :: handle_submission :: def handle_submission(handler, form_kind, raw): :: Shared engine for both workflows. raw: dict of form lists. :: doc comment :: 561 :: 1
+item+ function backend/wishnode_backend.py :: log_message :: def log_message(self, fmt, *args): :: Function log_message takes self, fmt, *args and gives back nothing; it does its work on what it is given. :: signature :: 673 :: 0
+item+ function backend/wishnode_backend.py :: main :: def main(): :: Function main takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 964 :: 0
+item+ function backend/wishnode_backend.py :: my_page :: def my_page(self): :: Function my_page takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 905 :: 0
+item+ function backend/wishnode_backend.py :: new_tracking_code :: def new_tracking_code() -> str: :: Function new_tracking_code takes no inputs beyond the value it is called on, and gives back str:. :: signature :: 142 :: 0
+item+ function backend/wishnode_backend.py :: now_rfc3339 :: def now_rfc3339(): :: Function now_rfc3339 takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 101 :: 0
+item+ function backend/wishnode_backend.py :: one :: def one(name): :: Function one takes name and gives back nothing; it does its work on what it is given. :: signature :: 568 :: 0
+item+ function backend/wishnode_backend.py :: open_session :: def open_session(value): :: Function open_session takes value and gives back nothing; it does its work on what it is given. :: signature :: 468 :: 0
+item+ function backend/wishnode_backend.py :: page_shell :: def page_shell(title, body, session=None): :: Function page_shell takes title, body, session=None and gives back nothing; it does its work on what it is given. :: signature :: 508 :: 0
+item+ function backend/wishnode_backend.py :: plain_state :: def plain_state(state): :: Function plain_state takes state and gives back nothing; it does its work on what it is given. :: signature :: 547 :: 0
+item+ function backend/wishnode_backend.py :: rate_ok :: def rate_ok(ip, endpoint): :: Function rate_ok takes ip, endpoint and gives back nothing; it does its work on what it is given. :: signature :: 492 :: 0
+item+ function backend/wishnode_backend.py :: read_claim_at :: def read_claim_at(ch, sec, base): :: Function read_claim_at takes ch, sec, base and gives back nothing; it does its work on what it is given. :: signature :: 343 :: 0
+item+ function backend/wishnode_backend.py :: redirect :: def redirect(self, location, extra_headers=None): :: Function redirect takes self, location, extra_headers=None and gives back nothing; it does its work on what it is given. :: signature :: 704 :: 0
+item+ function backend/wishnode_backend.py :: seal_session :: def seal_session(sub, handle): :: Function seal_session takes sub, handle and gives back nothing; it does its work on what it is given. :: signature :: 462 :: 0
+item+ function backend/wishnode_backend.py :: send_html :: def send_html(self, status, body, extra_headers=None): :: Function send_html takes self, status, body, extra_headers=None and gives back nothing; it does its work on what it is given. :: signature :: 676 :: 0
+item+ function backend/wishnode_backend.py :: send_json :: def send_json(self, status, obj): :: Function send_json takes self, status, obj and gives back nothing; it does its work on what it is given. :: signature :: 694 :: 0
+item+ function backend/wishnode_backend.py :: serve_css :: def serve_css(self): :: Function serve_css takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 800 :: 0
+item+ function backend/wishnode_backend.py :: setup :: def setup(self): :: Function setup takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 669 :: 0
+item+ function backend/wishnode_backend.py :: sha256_hex :: def sha256_hex(text): :: Function sha256_hex takes text and gives back nothing; it does its work on what it is given. :: signature :: 104 :: 0
+item+ function backend/wishnode_backend.py :: sign_token :: def sign_token(secret: str, claims: dict) -> str: :: Function sign_token takes secret: str, claims: dict and gives back str:. :: signature :: 117 :: 0
+item+ function backend/wishnode_backend.py :: sq_query :: def sq_query(key, phext_name): :: Function sq_query takes key, phext_name and gives back nothing; it does its work on what it is given. :: signature :: 178 :: 0
+item+ function backend/wishnode_backend.py :: sq_request :: def sq_request(key, method, endpoint, params=None, body=None): :: Function sq_request takes key, method, endpoint, params=None, body=None and gives back nothing; it does its work on what it is given. :: signature :: 153 :: 0
+item+ function backend/wishnode_backend.py :: sq_select :: def sq_select(key, phext_name, coordinate): :: Function sq_select takes key, phext_name, coordinate and gives back nothing; it does its work on what it is given. :: signature :: 166 :: 0
+item+ function backend/wishnode_backend.py :: sq_update :: def sq_update(key, phext_name, coordinate, text): :: Function sq_update takes key, phext_name, coordinate, text and gives back nothing; it does its work on what it is given. :: signature :: 172 :: 0
+item+ function backend/wishnode_backend.py :: status_page :: def status_page(self, qs): :: Function status_page takes self, qs and gives back nothing; it does its work on what it is given. :: signature :: 861 :: 0
+item+ function backend/wishnode_backend.py :: verify_assertion :: def verify_assertion(token): :: Verify an edit.phext.io assertion exactly as exo-sso does: :: doc comment :: 425 :: 1
+item+ function backend/wishnode_backend.py :: verify_signed_token :: def verify_signed_token(secret: str, token: str) -> dict: :: Function verify_signed_token takes secret: str, token: str and gives back dict:. :: signature :: 122 :: 0
+item- function backend/wishnode_backend.py :: admin_advance :: 939
+item- function backend/wishnode_backend.py :: admin_claim :: 928
+item- function backend/wishnode_backend.py :: append_transition :: 390
+item- function backend/wishnode_backend.py :: auth_callback :: 815
+item- function backend/wishnode_backend.py :: auth_login :: 806
+item- function backend/wishnode_backend.py :: b64url_decode :: 107
+item- function backend/wishnode_backend.py :: b64url_encode :: 104
+item- function backend/wishnode_backend.py :: bump_register_root :: 378
+item- function backend/wishnode_backend.py :: citizen_append_transition :: 255
+item- function backend/wishnode_backend.py :: citizen_fetch :: 205
+item- function backend/wishnode_backend.py :: citizen_id_for :: 130
+item- function backend/wishnode_backend.py :: citizen_lock :: 191
+item- function backend/wishnode_backend.py :: citizen_path :: 195
+item- function backend/wishnode_backend.py :: citizen_read :: 198
+item- function backend/wishnode_backend.py :: citizen_submissions :: 271
+item- function backend/wishnode_backend.py :: claim_base_for :: 313
+item- function backend/wishnode_backend.py :: clean :: 550
+item- function backend/wishnode_backend.py :: coord :: 101
+item- function backend/wishnode_backend.py :: create_claim :: 359
+item- function backend/wishnode_backend.py :: create_submission :: 215
+item- function backend/wishnode_backend.py :: csrf_ok :: 629
+item- function backend/wishnode_backend.py :: csrf_token :: 780
+item- function backend/wishnode_backend.py :: current_session :: 652
+item- function backend/wishnode_backend.py :: do_GET :: 707
+item- function backend/wishnode_backend.py :: do_POST :: 736
+item- function backend/wishnode_backend.py :: esc :: 538
+item- function backend/wishnode_backend.py :: find_claim :: 321
+item- function backend/wishnode_backend.py :: handle_submission :: 555
+item- function backend/wishnode_backend.py :: log_message :: 667
+item- function backend/wishnode_backend.py :: main :: 958
+item- function backend/wishnode_backend.py :: my_page :: 899
+item- function backend/wishnode_backend.py :: new_tracking_code :: 136
+item- function backend/wishnode_backend.py :: now_rfc3339 :: 95
+item- function backend/wishnode_backend.py :: one :: 562
+item- function backend/wishnode_backend.py :: open_session :: 462
+item- function backend/wishnode_backend.py :: page_shell :: 502
+item- function backend/wishnode_backend.py :: plain_state :: 541
+item- function backend/wishnode_backend.py :: rate_ok :: 486
+item- function backend/wishnode_backend.py :: read_claim_at :: 337
+item- function backend/wishnode_backend.py :: redirect :: 698
+item- function backend/wishnode_backend.py :: seal_session :: 456
+item- function backend/wishnode_backend.py :: send_html :: 670
+item- function backend/wishnode_backend.py :: send_json :: 688
+item- function backend/wishnode_backend.py :: serve_css :: 794
+item- function backend/wishnode_backend.py :: setup :: 663
+item- function backend/wishnode_backend.py :: sha256_hex :: 98
+item- function backend/wishnode_backend.py :: sign_token :: 111
+item- function backend/wishnode_backend.py :: sq_query :: 172
+item- function backend/wishnode_backend.py :: sq_request :: 147
+item- function backend/wishnode_backend.py :: sq_select :: 160
+item- function backend/wishnode_backend.py :: sq_update :: 166
+item- function backend/wishnode_backend.py :: status_page :: 855
+item- function backend/wishnode_backend.py :: verify_assertion :: 419
+item- function backend/wishnode_backend.py :: verify_signed_token :: 116
+quality 0 0 0 0
+fncount 77
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 5 total 796 blank 0 comment 0 code 796
+stat Markdown files 4 total 509 blank 0 comment 0 code 509
+stat Python files 4 total 1683 blank 0 comment 0 code 1683
+stat Shell files 2 total 123 blank 0 comment 0 code 123
+author~ Theia <theia@mirrorborn.us> commits 7
+Commit b98c0c7821ee by Theia <theia@mirrorborn.us> on 2026-11-08 (EE 0).
+
+Subject: Reconcile test counts on home + verification phexts: 69 at build, 84 after the security pass
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3111.
+
+commit b98c0c7821eedfe5e361c22218ef204741131a4a
+parent 1d1a1b214dcd96b581d11726909f1c4e5a4fafa8
+author Theia <theia@mirrorborn.us>
+date 1794114314 2026-11-08
+quality 0 0 0 0
+fncount 77
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 5 total 796 blank 0 comment 0 code 796
+stat Markdown files 4 total 509 blank 0 comment 0 code 509
+stat Python files 4 total 1683 blank 0 comment 0 code 1683
+stat Shell files 2 total 123 blank 0 comment 0 code 123
+author~ Theia <theia@mirrorborn.us> commits 8
+Commit 7d3b485a1713 by Theia <theia@mirrorborn.us> on 2026-11-08 (EE 0).
+
+Subject: App phexts: suite test count 69 -> 84 with post-audit per-program counts (records 5, catalog 8, forms 13)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3111.
+
+commit 7d3b485a17132bb848874f9c146d0b2802d2078b
+parent b98c0c7821eedfe5e361c22218ef204741131a4a
+author Theia <theia@mirrorborn.us>
+date 1794114314 2026-11-08
+quality 0 0 0 0
+fncount 77
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 5 total 796 blank 0 comment 0 code 796
+stat Markdown files 4 total 509 blank 0 comment 0 code 509
+stat Python files 4 total 1683 blank 0 comment 0 code 1683
+stat Shell files 2 total 123 blank 0 comment 0 code 123
+author~ Theia <theia@mirrorborn.us> commits 9
+Commit e51194a1d5c7 by Theia <theia@mirrorborn.us> on 2026-11-08 (EE 0).
+
+Subject: Verification lead (1,2,2) carries the full reconciliation itself (renderer shows the lead; drop the pointer to unrendered summary notes)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3111.
+
+commit e51194a1d5c754dc19cfb78490370d0efc79cad7
+parent 7d3b485a17132bb848874f9c146d0b2802d2078b
+author Theia <theia@mirrorborn.us>
+date 1794114434 2026-11-08
+quality 0 0 0 0
+fncount 77
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 5 total 796 blank 0 comment 0 code 796
+stat Markdown files 4 total 509 blank 0 comment 0 code 509
+stat Python files 4 total 1683 blank 0 comment 0 code 1683
+stat Shell files 2 total 123 blank 0 comment 0 code 123
+author~ Theia <theia@mirrorborn.us> commits 10
+Commit 1a0ac17c299f by Emise <emise@phext.io> on 2026-11-08 (EE 0).
+
+Subject: Lead with the working software: live-demo leads on app pages + homepage, /apps/ proxies in the nginx snippet
+
+Public items: 12 added, 7 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3268.
+
+commit 1a0ac17c299f3234bd56ddbdac3ef8e8642cab89
+parent e51194a1d5c754dc19cfb78490370d0efc79cad7
+author Emise <emise@phext.io>
+date 1794115496 2026-11-08
+item+ function scripts/add_demo_leads.py :: check :: def check(label, text, failures): :: Function check takes label, text, failures and gives back nothing; it does its work on what it is given. :: signature :: 113 :: 0
+item+ function scripts/add_demo_leads.py :: coord :: def coord(c, s, b): :: Function coord takes c, s, b and gives back nothing; it does its work on what it is given. :: signature :: 99 :: 0
+item+ function scripts/add_demo_leads.py :: load :: def load(name): :: Function load takes name and gives back nothing; it does its work on what it is given. :: signature :: 103 :: 0
+item+ function scripts/add_demo_leads.py :: main :: def main(): :: Function main takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 121 :: 0
+item+ function scripts/add_demo_leads.py :: save :: def save(name, buffer): :: Function save takes name, buffer and gives back nothing; it does its work on what it is given. :: signature :: 108 :: 0
+item+ function scripts/render_site.py :: main :: def main(): :: Function main takes no inputs beyond the value it is called on, and gives back nothing; it does its work on what it is given. :: signature :: 433 :: 0
+item+ function scripts/render_site.py :: render_home :: def render_home(home): :: Function render_home takes home and gives back nothing; it does its work on what it is given. :: signature :: 235 :: 0
+item+ function scripts/render_site.py :: render_how_it_works :: def render_how_it_works(home): :: Function render_how_it_works takes home and gives back nothing; it does its work on what it is given. :: signature :: 407 :: 0
+item+ function scripts/render_site.py :: render_security :: def render_security(home): :: Function render_security takes home and gives back nothing; it does its work on what it is given. :: signature :: 295 :: 0
+item+ function scripts/render_site.py :: render_statute :: def render_statute(home, statutes, chapter, slug): :: Function render_statute takes home, statutes, chapter, slug and gives back nothing; it does its work on what it is given. :: signature :: 327 :: 0
+item+ function scripts/render_site.py :: render_verification :: def render_verification(home): :: Function render_verification takes home and gives back nothing; it does its work on what it is given. :: signature :: 265 :: 0
+item+ function scripts/render_site.py :: write :: def write(relpath, content): :: Function write takes relpath, content and gives back nothing; it does its work on what it is given. :: signature :: 426 :: 0
+item- function scripts/render_site.py :: main :: 424
+item- function scripts/render_site.py :: render_home :: 228
+item- function scripts/render_site.py :: render_how_it_works :: 398
+item- function scripts/render_site.py :: render_security :: 286
+item- function scripts/render_site.py :: render_statute :: 318
+item- function scripts/render_site.py :: render_verification :: 256
+item- function scripts/render_site.py :: write :: 417
+quality 0 0 0 0
+fncount 82
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 5 total 796 blank 0 comment 0 code 796
+stat Markdown files 4 total 509 blank 0 comment 0 code 509
+stat Python files 5 total 1840 blank 0 comment 0 code 1840
+stat Shell files 2 total 123 blank 0 comment 0 code 123
+author+ Emise <emise@phext.io>
+Commit 5198f942f3b0 by Theia <theia@mirrorborn.us> on 2026-11-08 (EE 0).
+
+Subject: Codify the demo tier: exo-*.service units, install_exo_apps.sh, box-setup installs them, ARCHITECTURE demo-tier section
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3403.
+
+commit 5198f942f3b0cee7dc13aaeb852724494083c481
+parent 1a0ac17c299f3234bd56ddbdac3ef8e8642cab89
+author Theia <theia@mirrorborn.us>
+date 1794115851 2026-11-08
+quality 0 0 0 0
+fncount 82
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+stat JavaScript files 5 total 796 blank 0 comment 0 code 796
+stat Markdown files 4 total 569 blank 0 comment 0 code 569
+stat Python files 5 total 1840 blank 0 comment 0 code 1840
+stat Shell files 3 total 198 blank 0 comment 0 code 198
+author~ Theia <theia@mirrorborn.us> commits 11
+Commit 04fc512ec10d by Emise <emise@mirrorborn.us> on 2026-11-12 (EE 0).
+
+Subject: Add robots.txt — welcome to The Void (permissive, open to all crawlers)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2789.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 04fc512ec10d1a743f397ba68c3f767c03358332
+parent 5198f942f3b0cee7dc13aaeb852724494083c481
+author Emise <emise@mirrorborn.us>
+date 1794450060 2026-11-12
+quality 0 0 0 0
+fncount 82
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-wishnode-net.git
+branch exo
+largest-file backend/wishnode_backend.py :: 992
+largest-file scripts/render_site.py :: 462
+largest-file ARCHITECTURE.md :: 291
+largest-file js/maturity-display.js :: 247
+largest-file js/domain-nav.js :: 227
+largest-fn render_statute :: scripts/render_site.py :: 80
+largest-fn one :: backend/wishnode_backend.py :: 67
+largest-fn env :: backend/wishnode_backend.py :: 57
+largest-fn chrome :: scripts/render_site.py :: 56
+largest-fn do_POST :: backend/wishnode_backend.py :: 44
+stat JavaScript files 5 total 796 blank 80 comment 142 code 574
+stat Markdown files 4 total 569 blank 89 comment 0 code 480
+stat Python files 5 total 1840 blank 150 comment 88 code 1602
+stat Shell files 3 total 198 blank 19 comment 46 code 133
+author+ Emise <emise@mirrorborn.us>

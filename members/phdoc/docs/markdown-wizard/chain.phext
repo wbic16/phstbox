@@ -1,0 +1,1216 @@
+delta-format 3
+Commit eb0cca5fbdc0 by Will Bickford <wbic16@gmail.com> on 2026-11-16 (EE 0).
+
+Subject: Initial commit
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 0.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit eb0cca5fbdc099d8a507652c27b2e253e1c5e1bd
+parent none
+author Will Bickford <wbic16@gmail.com>
+date 1794802808 2026-11-16
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+author+ Will Bickford <wbic16@gmail.com>
+Commit 7d26fbb41fab by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: markdown-wizard: md.phext.io — a zip of markdown is the document
+
+Public items: 68 added, 0 removed, 0 changed. Dependencies: pulldown-cmark [dependencies] added at 0.12; sha2 [dependencies] added at 0.10; tempfile [dev-dependencies] added at 3; zip [dependencies] added at 2. Code lines after this commit: 2904.
+
+commit 7d26fbb41fabd2c68419d59952aba05fedec8642
+parent eb0cca5fbdc099d8a507652c27b2e253e1c5e1bd
+author Theia <theia@mirrorborn.us>
+date 1794803878 2026-11-16
+dep+ Cargo.toml :: pulldown-cmark [dependencies] :: 0.12
+dep+ Cargo.toml :: sha2 [dependencies] :: 0.10
+dep+ Cargo.toml :: tempfile [dev-dependencies] :: 3
+dep+ Cargo.toml :: zip [dependencies] :: 2
+depmeta Cargo.toml :: Rust (cargo) :: MIT :: 45
+item+ const src/bundle.rs :: MAX_FILES :: pub const MAX_FILES: usize = 2000; :: Entry-count cap. :: doc comment :: 23 :: 1
+item+ const src/bundle.rs :: MAX_FILE_BYTES :: pub const MAX_FILE_BYTES: u64 = 16 * 1024 * 1024; :: Per-file extracted cap. :: doc comment :: 19 :: 1
+item+ const src/bundle.rs :: MAX_TOTAL_BYTES :: pub const MAX_TOTAL_BYTES: u64 = 64 * 1024 * 1024; :: Whole-bundle extracted cap (zip-bomb guard). :: doc comment :: 21 :: 1
+item+ const src/bundle.rs :: MAX_ZIP_BYTES :: pub const MAX_ZIP_BYTES: usize = 16 * 1024 * 1024; :: Upload cap: the whole zip, as sent. Matches the nginx `client_max_body_size 16M` in deploy/. :: doc comment :: 17 :: 1
+item+ const src/bundle.rs :: RESERVED_SLUGS :: pub const RESERVED_SLUGS: &[&str] = &[ "api", "b", "about", "new", "edit", "admin", "feed", "feed.xml", "rss", "rss.xml", "sitemap.xml", "robots.txt", "favicon.ico", "favicon.svg", "healthz", "static", "assets", "index", "index.html", ]; :: Names that would collide with this service's own routes or files, now or plausibly later. :: doc comment :: 266 :: 1
+item+ function src/bundle.rs :: BundleFile::text :: pub fn text(&self) -> Option<&str> { :: The file's text, when it is valid UTF-8 (markdown must be). :: doc comment :: 38 :: 1
+item+ function src/bundle.rs :: ParsedBundle::file :: pub fn file(&self, path: &str) -> Option<&BundleFile> { :: Function ParsedBundle::file takes &self, path: &str and gives back Option<&BundleFile>. :: signature :: 53 :: 0
+item+ function src/bundle.rs :: bundle_title :: pub fn bundle_title(parsed: &ParsedBundle, slug: &str) -> String { :: The bundle's title, from the bundle alone: the root index's first line (its incipit), else the slug. No app-side document structure exists to ask instead. :: doc comment :: 232 :: 1
+item+ function src/bundle.rs :: constant_time_eq :: pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool { :: Constant-time equality for key hashes, so a wrong-key probe learns nothing from timing. :: doc comment :: 286 :: 1
+item+ function src/bundle.rs :: incipit :: pub fn incipit(text: &str) -> Option<String> { :: A file's incipit: its first heading if it opens with one, else its first non-empty line, lightly stripped of markdown furniture. The sidebar, the tracklist, prev/next links, and feeds all name a file by its incipit — a file's display title derives from its own first line, never from a name it was required to have. :: doc comment :: 173 :: 1
+item+ function src/bundle.rs :: is_markdown_path :: pub fn is_markdown_path(path: &str) -> bool { :: Function is_markdown_path takes path: &str and gives back bool. :: signature :: 58 :: 0
+item+ function src/bundle.rs :: is_root_index :: pub fn is_root_index(path: &str) -> bool { :: Is this the bundle's root self-description file? :: doc comment :: 201 :: 1
+item+ function src/bundle.rs :: is_vault_path :: pub fn is_vault_path(path: &str) -> bool { :: The vault is the bundle's memory: `vault/` holds what was put away. Vault paths are never served, listed, or fed — the vault is private by structure, like a draft. :: doc comment :: 196 :: 1
+item+ function src/bundle.rs :: markdown_stem :: pub fn markdown_stem(path: &str) -> Option<String> { :: Strip the markdown extension from a path (`docs/guide.md` → `docs/guide`), or return None when the path is not markdown. :: doc comment :: 65 :: 1
+item+ function src/bundle.rs :: new_edit_key :: pub fn new_edit_key() -> std::io::Result<String> { :: A fresh edit key: 32 bytes from the kernel's random source, hex. (phext-lattice draws on `getrandom` for the same job; reading /dev/urandom is the std-only equivalent on the hosts this runs on.) :: doc comment :: 300 :: 1
+item+ function src/bundle.rs :: ordered_files :: pub fn ordered_files(parsed: &ParsedBundle) -> Vec<&BundleFile> { :: Bundle order — the order the sidebar, the tracklist, and prev/next all walk: the root index first (index.md ahead of README.md when a bundle somehow holds both), then every other file by path. Vault files are excluded; they are not part of the published order. :: doc comment :: 209 :: 1
+item+ function src/bundle.rs :: parse_bundle :: pub fn parse_bundle(zip_bytes: Vec<u8>) -> Result<ParsedBundle, String> { :: Parse and validate a bundle zip. Errors are plain-language strings the publish API returns verbatim. :: doc comment :: 99 :: 1
+item+ function src/bundle.rs :: sha256_hex :: pub fn sha256_hex(bytes: &[u8]) -> String { :: SHA-256 hex of a byte string — edit keys are stored only as this. :: doc comment :: 273 :: 1
+item+ function src/bundle.rs :: valid_bundle_path :: pub fn valid_bundle_path(path: &str) -> bool { :: Path hygiene for one zip entry name. A path is an address, and an address must stay inside the bundle: no absolute paths, no `..`, no backslashes, no empty or `.` segments, no control characters. :: doc comment :: 79 :: 1
+item+ function src/bundle.rs :: valid_slug :: pub fn valid_slug(slug: &str) -> bool { :: Slugs are the bundle's public name: `md.phext.io/b/<slug>/`. Lowercase letters, digits, and hyphens; 1–64 chars; must start and end with a letter or digit. :: doc comment :: 246 :: 1
+item+ struct src/bundle.rs :: BundleFile :: pub struct BundleFile { :: One file inside a bundle, extracted and held in memory. Readers hold the whole bundle behind an `Arc` (see store.rs), so a file is just bytes plus its address. :: doc comment :: 29 :: 1
+item+ struct src/bundle.rs :: ParsedBundle :: pub struct ParsedBundle { :: A fully parsed bundle: the archive bytes as published, plus every file extracted. Parsing is the publish gate — holo-phext's rule that a transaction is applied iff every entry verifies, restated for zips: a bundle is stored iff every entry parses within caps. :: doc comment :: 47 :: 1
+item+ const src/http.rs :: CONTENT_SECURITY_POLICY :: pub const CONTENT_SECURITY_POLICY: &str = concat!( "default-src 'self'; ", :: The lattice CSP, with the one documented `img-src` deviation. :: doc comment :: 51 :: 1
+item+ const src/http.rs :: HSTS_VALUE :: pub const HSTS_VALUE: &str = "max-age=31536000"; :: One year, matching `deploy/nginx-md.phext.io.conf`. No `includeSubDomains`: this host is `md.phext.io`, and a future sibling name should not be pinned by accident. (Same reasoning as the lattice's HSTS note for edit.phext.io.) :: doc comment :: 48 :: 1
+item+ const src/http.rs :: HTML :: pub const HTML: &str = "text/html; charset=utf-8"; :: A fixed value named HTML, set to "text/html; charset=utf-8". :: signature :: 20 :: 0
+item+ const src/http.rs :: JSON :: pub const JSON: &str = "application/json; charset=utf-8"; :: A fixed value named JSON, set to "application/json; charset=utf-8". :: signature :: 22 :: 0
+item+ const src/http.rs :: TEXT :: pub const TEXT: &str = "text/plain; charset=utf-8"; :: A fixed value named TEXT, set to "text/plain; charset=utf-8". :: signature :: 21 :: 0
+item+ enum src/http.rs :: CacheClass :: pub enum CacheClass { :: How a response may be cached — the lattice's three classes. :: doc comment :: 26 :: 1
+item+ function src/http.rs :: forwarded_https :: pub fn forwarded_https(headers: &HashMap<String, String>) -> bool { :: True when the proxy says the browser connection is HTTPS — the lattice's `forwarded_https`, verbatim in shape. :: doc comment :: 67 :: 1
+item+ function src/http.rs :: html_escape :: pub fn html_escape(s: &str) -> String { :: HTML-escape text for interpolation into the page templates. :: doc comment :: 303 :: 1
+item+ function src/http.rs :: json_escape :: pub fn json_escape(s: &str) -> String { :: Minimal JSON string escaping for the hand-formatted API responses (the lattice formats JSON with serde; this service's responses are small and fixed-shape, so they are formatted directly). :: doc comment :: 286 :: 1
+item+ function src/http.rs :: parse_request :: pub fn parse_request( reader: &mut BufReader<TcpStream>, ) -> Option<(String, String, HashMap<String, String>)> { :: Parse a request line and headers — the lattice's `parse_request` shape: method, raw target, and a lower-cased header map. :: doc comment :: 142 :: 1
+item+ function src/http.rs :: percent_decode :: pub fn percent_decode(s: &str) -> String { :: Percent-decode a URL path segment string. `+` is left alone (it is a literal plus in a path, not a space). Invalid sequences pass through unchanged; the caller's path rules reject anything odd. :: doc comment :: 338 :: 1
+item+ function src/http.rs :: read_body :: pub fn read_body( reader: &mut BufReader<TcpStream>, headers: &HashMap<String, String>, cap: usize, ) -> Option<Vec<u8>> { :: Read a request body as bytes, up to `cap`. Returns `None` when the declared length exceeds the cap (the caller answers 413). The lattice reads bodies as lossy text; bundles are binary, so this service reads bytes — same Content-Length discipline. :: doc comment :: 176 :: 1
+item+ function src/http.rs :: response_bytes :: pub fn response_bytes( status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, extra_headers: &str, ) -> Vec<u8> { :: Build a full response — the lattice's `response_bytes`: ETag and 304 handling for the cacheable classes, security headers on everything, `Connection: close`. :: doc comment :: 199 :: 1
+item+ function src/http.rs :: send_redirect :: pub fn send_redirect(stream: &mut TcpStream, location: &str, req_headers: &HashMap<String, String>) { :: Function send_redirect takes stream: &mut TcpStream, location: &str, req_headers: &HashMap<String, String> and gives back nothing; it does its work on what it is given. :: signature :: 268 :: 0
+item+ function src/http.rs :: send_response :: pub fn send_response( stream: &mut TcpStream, status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, ) { :: Function send_response takes stream: &mut TcpStream, status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, and gives back nothing; it does its work on what it is given. :: signature :: 241 :: 0
+item+ function src/http.rs :: send_response_extra :: pub fn send_response_extra( stream: &mut TcpStream, status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, extra_headers: &str, ) { :: Function send_response_extra takes stream: &mut TcpStream, status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, extra_headers: &str, and gives back nothing; it does its work on what it is given. :: signature :: 253 :: 0
+item+ function src/http.rs :: status_text :: pub fn status_text(status: u16) -> &'static str { :: The lattice's status-text table, extended with the codes this service uses (409, 415, 422). :: doc comment :: 95 :: 1
+item+ function src/http.rs :: strong_etag :: pub fn strong_etag(body: &[u8]) -> String { :: A strong ETag: the quoted SHA-256 hex of the body (the lattice's `strong_etag`, which hashes with SHA-256 the same way). :: doc comment :: 120 :: 1
+item+ function src/http.rs :: xml_escape :: pub fn xml_escape(s: &str) -> String { :: XML-escape text for the RSS feed (same five characters as HTML, without the apostrophe form XML parsers also accept). :: doc comment :: 320 :: 1
+item+ command src/main.rs :: --dir :: command "--dir" :: A command named --dir. The program runs it when the user types this word on the command line. :: signature :: 54 :: 0
+item+ command src/main.rs :: --help :: command "--help" :: A command named --help. The program runs it when the user types this word on the command line. :: signature :: 72 :: 0
+item+ command src/main.rs :: --host :: command "--host" :: A command named --host. The program runs it when the user types this word on the command line. :: signature :: 66 :: 0
+item+ command src/main.rs :: --port :: command "--port" :: A command named --port. The program runs it when the user types this word on the command line. :: signature :: 60 :: 0
+item+ entry-point src/main.rs :: main :: fn main() { :: The entry point: the program starts here. It reads the command line and runs the command the user named. :: signature :: 86 :: 0
+item+ const src/render.rs :: QUIET_LINE :: pub const QUIET_LINE: &str = "Flat files are a fine start. When you want \ addresses in eleven dimensions, try <a href=\"https://edit.phext.io\">edit.phext.io</a>."; :: The quiet suggestion — it lives in exactly two places: the editor's footer and the bundle index page's footer. :: doc comment :: 249 :: 1
+item+ const src/render.rs :: SITE_CSS :: pub const SITE_CSS: &str = r#" :root { :: The shared stylesheet: quiet, editorial, paper and ink with one deep-indigo accent. System serif for display and body, system sans for the small chrome, mono for addresses. No webfonts, no requests — the page is the whole of it. :: doc comment :: 147 :: 1
+item+ function src/render.rs :: first_heading :: pub fn first_heading(md: &str) -> Option<String> { :: The first `# heading` of a markdown text, for page titles. :: doc comment :: 117 :: 1
+item+ function src/render.rs :: index_page :: pub fn index_page(bundle: &Bundle, base: &str) -> String { :: The bundle index: `/b/<slug>/`. A tracklist under the bundle's own self-description — the site is generated from the bundle alone. :: doc comment :: 278 :: 1
+item+ function src/render.rs :: not_found_page :: pub fn not_found_page(what: &str) -> String { :: The 404 page, in the same quiet dress. :: doc comment :: 412 :: 1
+item+ function src/render.rs :: reading_page :: pub fn reading_page(bundle: &Bundle, file: &BundleFile) -> String { :: One file's reading view: `/b/<slug>/<path>` (extension dropped). A printed page: title, rule, body, neighbours, colophon. :: doc comment :: 347 :: 1
+item+ function src/render.rs :: render_markdown :: pub fn render_markdown(md: &str) -> String { :: Render markdown to an HTML fragment. :: doc comment :: 62 :: 1
+item+ function src/render.rs :: version_line :: pub fn version_line(bundle: &Bundle) -> String { :: `Version 3 · (Your Version) · updated 15 November 2026`, plus the release's change line when one was given. :: doc comment :: 254 :: 1
+item+ function src/rss.rs :: feed_xml :: pub fn feed_xml(bundle: &Bundle, base: &str) -> String { :: The bundle's feed. `base` is the site's public origin with no trailing slash (e.g. `https://md.phext.io`); item links are built from it so feed readers land on real addresses. :: doc comment :: 63 :: 1
+item+ function src/rss.rs :: long_date :: pub fn long_date(unix: u64) -> String { :: Format a Unix timestamp as a long human date: `15 November 2026`. :: doc comment :: 36 :: 1
+item+ function src/rss.rs :: rfc822 :: pub fn rfc822(unix: u64) -> String { :: Format a Unix timestamp as an RFC 822 date in GMT: `Sat, 15 Nov 2026 22:20:00 GMT`. :: doc comment :: 17 :: 1
+item+ enum src/store.rs :: PublishError :: pub enum PublishError { :: A named choice named PublishError. It is one of: Invalid; WrongKey; NoPrevious; Io. :: signature :: 83 :: 0
+item+ enum src/store.rs :: PublishOutcome :: pub enum PublishOutcome { :: A named choice named PublishOutcome. It is one of: Created; Replaced. :: signature :: 76 :: 0
+item+ function src/store.rs :: Store::open :: pub fn open(dir: PathBuf) -> std::io::Result<Store> { :: Open the store at `dir`, loading every committed bundle. Unparseable or torn directories are skipped with a note on stderr — an uncommitted state is not a state. :: doc comment :: 132 :: 1
+item+ function src/store.rs :: clean_changed_line :: pub fn clean_changed_line(s: &str) -> Option<String> { :: Sanitize a "what changed?" line: one line, printable, capped. :: doc comment :: 113 :: 1
+item+ function src/store.rs :: count :: pub fn count(&self) -> usize { :: Function count takes no inputs beyond the value it is called on, and gives back usize. :: signature :: 161 :: 0
+item+ function src/store.rs :: get :: pub fn get(&self, slug: &str) -> Option<Arc<Bundle>> { :: Function get takes &self, slug: &str and gives back Option<Arc<Bundle>>. :: signature :: 157 :: 0
+item+ function src/store.rs :: has_previous :: pub fn has_previous(&self, slug: &str) -> bool { :: Whether a previous published version survives for this slug. :: doc comment :: 166 :: 1
+item+ function src/store.rs :: publish :: pub fn publish( &self, slug: &str, zip_bytes: Vec<u8>, supplied_key: Option<&str>, changed: Option<String>, ) -> Result<PublishOutcome, PublishError> { :: Publish a bundle. `supplied_key` is required iff the slug already exists. The whole operation is: verify in memory, check the key, preserve the current as previous, stage + sync + rename + sync, swap the Arc. :: doc comment :: 174 :: 1
+item+ function src/store.rs :: restore :: pub fn restore(&self, slug: &str, supplied_key: Option<&str>) -> Result<Arc<Bundle>, PublishError> { :: Restore the previous published version — the reversibility that replaces confirmation. Runs the same commit path with the previous bytes and the previous meta (its own version, date, and change line come back with it), after preserving the current state into `prev/`, so a restore is itself reversible. :: doc comment :: 220 :: 1
+item+ struct src/store.rs :: Bundle :: pub struct Bundle { :: One published bundle, immutable once built. Readers clone the `Arc` and drop the lock immediately — the snapshot pattern. :: doc comment :: 57 :: 1
+item+ struct src/store.rs :: Store :: pub struct Store { :: A data shape named Store. The scanner did not read its fields. :: signature :: 71 :: 0
+quality 13 1 0 0
+fncount 93
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 237 blank 0 comment 0 code 237
+stat Rust files 7 total 2386 blank 0 comment 0 code 2386
+stat Shell files 2 total 250 blank 0 comment 0 code 250
+stat TOML files 1 total 31 blank 0 comment 0 code 31
+author+ Theia <theia@mirrorborn.us>
+Commit 8feb3fa6b396 by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: Dark mode: your choice wins, else the OS, else light
+
+Public items: 7 added, 6 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2986.
+
+commit 8feb3fa6b396ba7bd9f2f76eb73f75cc1f2d3a4f
+parent 7d26fbb41fabd2c68419d59952aba05fedec8642
+author Theia <theia@mirrorborn.us>
+date 1794804800 2026-11-16
+item+ const src/render.rs :: QUIET_LINE :: pub const QUIET_LINE: &str = "Flat files are a fine start. When you want \ addresses in eleven dimensions, try <a href=\"https://edit.phext.io\">edit.phext.io</a>."; :: The quiet suggestion — it lives in exactly two places: the editor's footer and the bundle index page's footer. :: doc comment :: 294 :: 1
+item+ const src/render.rs :: SITE_CSS :: pub const SITE_CSS: &str = r#" :root { :: The shared stylesheet: quiet, editorial, paper and ink with one deep-indigo accent. System serif for display and body, system sans for the small chrome, mono for addresses. No webfonts, no requests — the page is the whole of it. Dark is the same printed page at night: same serif, the one accent lifted, paper gone deep and warm, ink gone soft. :: doc comment :: 164 :: 1
+item+ const src/render.rs :: THEME_SNIPPET :: pub const THEME_SNIPPET: &str = r#"(function () { :: Theme resolution, run before first paint on every published page — the same snippet the editor carries in its head. The reader's stored choice ("mdwiz.theme", set by the editor's toggle on this origin) wins; otherwise the OS preference; otherwise light. The stylesheet below also carries a no-JS fallback keyed on the media query alone. :: doc comment :: 149 :: 1
+item+ function src/render.rs :: index_page :: pub fn index_page(bundle: &Bundle, base: &str) -> String { :: The bundle index: `/b/<slug>/`. A tracklist under the bundle's own self-description — the site is generated from the bundle alone. :: doc comment :: 324 :: 1
+item+ function src/render.rs :: not_found_page :: pub fn not_found_page(what: &str) -> String { :: The 404 page, in the same quiet dress. :: doc comment :: 458 :: 1
+item+ function src/render.rs :: reading_page :: pub fn reading_page(bundle: &Bundle, file: &BundleFile) -> String { :: One file's reading view: `/b/<slug>/<path>` (extension dropped). A printed page: title, rule, body, neighbours, colophon. :: doc comment :: 393 :: 1
+item+ function src/render.rs :: version_line :: pub fn version_line(bundle: &Bundle) -> String { :: `Version 3 · (Your Version) · updated 15 November 2026`, plus the release's change line when one was given. :: doc comment :: 299 :: 1
+item- const src/render.rs :: QUIET_LINE :: 249
+item- const src/render.rs :: SITE_CSS :: 147
+item- function src/render.rs :: index_page :: 278
+item- function src/render.rs :: not_found_page :: 412
+item- function src/render.rs :: reading_page :: 347
+item- function src/render.rs :: version_line :: 254
+quality 14 1 0 0
+fncount 94
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 248 blank 0 comment 0 code 248
+stat Rust files 7 total 2446 blank 0 comment 0 code 2446
+stat Shell files 2 total 261 blank 0 comment 0 code 261
+stat TOML files 1 total 31 blank 0 comment 0 code 31
+author~ Theia <theia@mirrorborn.us> commits 2
+Commit d1d6aec9bc06 by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: Four dropped features, restored: sidebar filter, file count, link insertion, per-file feed dates
+
+Public items: 16 added, 14 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3276.
+
+commit d1d6aec9bc06769756f67350836659ad19cb67d9
+parent 8feb3fa6b396ba7bd9f2f76eb73f75cc1f2d3a4f
+author Theia <theia@mirrorborn.us>
+date 1794805345 2026-11-16
+item+ function src/rss.rs :: feed_xml :: pub fn feed_xml(bundle: &Bundle, base: &str) -> String { :: The bundle's feed. `base` is the site's public origin with no trailing slash (e.g. `https://md.phext.io`); item links are built from it so feed readers land on real addresses. :: doc comment :: 67 :: 1
+item+ function src/rss.rs :: long_date :: pub fn long_date(unix: u64) -> String { :: Format a Unix timestamp as a long human date: `15 November 2026`. :: doc comment :: 40 :: 1
+item+ function src/rss.rs :: rfc822 :: pub fn rfc822(unix: u64) -> String { :: Format a Unix timestamp as an RFC 822 date in GMT: `Sat, 15 Nov 2026 22:20:00 GMT`. :: doc comment :: 21 :: 1
+item- function src/rss.rs :: feed_xml :: 63
+item- function src/rss.rs :: long_date :: 36
+item- function src/rss.rs :: rfc822 :: 17
+item+ enum src/store.rs :: PublishError :: pub enum PublishError { :: A named choice named PublishError. It is one of: Invalid; WrongKey; NoPrevious; Io. :: signature :: 113 :: 0
+item+ enum src/store.rs :: PublishOutcome :: pub enum PublishOutcome { :: A named choice named PublishOutcome. It is one of: Created; Replaced. :: signature :: 105 :: 0
+item+ function src/store.rs :: Bundle::stamps_of :: pub fn stamps_of(&self, path: &str) -> (u64, u64) { :: One file's (first published, last changed) stamps. Files with no stamps of their own — anything published before per-file stamps existed — fall back to the bundle's stamp: as far as the record knows, they were born and last changed when the bundle was. :: doc comment :: 92 :: 1
+item+ function src/store.rs :: Store::open :: pub fn open(dir: PathBuf) -> std::io::Result<Store> { :: Open the store at `dir`, loading every committed bundle. Unparseable or torn directories are skipped with a note on stderr — an uncommitted state is not a state. :: doc comment :: 162 :: 1
+item+ function src/store.rs :: clean_changed_line :: pub fn clean_changed_line(s: &str) -> Option<String> { :: Sanitize a "what changed?" line: one line, printable, capped. :: doc comment :: 143 :: 1
+item+ function src/store.rs :: count :: pub fn count(&self) -> usize { :: Function count takes no inputs beyond the value it is called on, and gives back usize. :: signature :: 191 :: 0
+item+ function src/store.rs :: get :: pub fn get(&self, slug: &str) -> Option<Arc<Bundle>> { :: Function get takes &self, slug: &str and gives back Option<Arc<Bundle>>. :: signature :: 187 :: 0
+item+ function src/store.rs :: has_previous :: pub fn has_previous(&self, slug: &str) -> bool { :: Whether a previous published version survives for this slug. :: doc comment :: 196 :: 1
+item+ function src/store.rs :: publish :: pub fn publish( &self, slug: &str, zip_bytes: Vec<u8>, supplied_key: Option<&str>, changed: Option<String>, ) -> Result<PublishOutcome, PublishError> { :: Publish a bundle. `supplied_key` is required iff the slug already exists. The whole operation is: verify in memory, check the key, preserve the current as previous, stage + sync + rename + sync, swap the Arc. :: doc comment :: 204 :: 1
+item+ function src/store.rs :: restore :: pub fn restore(&self, slug: &str, supplied_key: Option<&str>) -> Result<Arc<Bundle>, PublishError> { :: Restore the previous published version — the reversibility that replaces confirmation. Runs the same commit path with the previous bytes and the previous meta (its own version, date, and change line come back with it), after preserving the current state into `prev/`, so a restore is itself reversible. :: doc comment :: 276 :: 1
+item+ struct src/store.rs :: Bundle :: pub struct Bundle { :: One published bundle, immutable once built. Readers clone the `Arc` and drop the lock immediately — the snapshot pattern. :: doc comment :: 68 :: 1
+item+ struct src/store.rs :: FileStamps :: pub struct FileStamps { :: When one file was first published, and when its content last changed. A bundle's feed dates each item by its own file's `last_changed`, so re-releasing a bundle for one file's sake does not re-date the rest. :: doc comment :: 61 :: 1
+item+ struct src/store.rs :: Store :: pub struct Store { :: A data shape named Store. The scanner did not read its fields. :: signature :: 100 :: 0
+item- enum src/store.rs :: PublishError :: 83
+item- enum src/store.rs :: PublishOutcome :: 76
+item- function src/store.rs :: Store::open :: 132
+item- function src/store.rs :: clean_changed_line :: 113
+item- function src/store.rs :: count :: 161
+item- function src/store.rs :: get :: 157
+item- function src/store.rs :: has_previous :: 166
+item- function src/store.rs :: publish :: 174
+item- function src/store.rs :: restore :: 220
+item- struct src/store.rs :: Bundle :: 57
+item- struct src/store.rs :: Store :: 71
+quality 17 1 0 0
+fncount 102
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 258 blank 0 comment 0 code 258
+stat Rust files 7 total 2726 blank 0 comment 0 code 2726
+stat Shell files 2 total 261 blank 0 comment 0 code 261
+stat TOML files 1 total 31 blank 0 comment 0 code 31
+author~ Theia <theia@mirrorborn.us> commits 3
+Commit c6ef2737ac9f by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: MCP agent integration: POST /mcp, six bundle tools, server-side working copies
+
+Public items: 48 added, 28 removed, 0 changed. Dependencies: serde_json [dependencies] added at 1; serde_json [dev-dependencies] added at 1. Code lines after this commit: 5102.
+
+commit c6ef2737ac9f67274b878e800f7382a17218e1e7
+parent d1d6aec9bc06769756f67350836659ad19cb67d9
+author Theia <theia@mirrorborn.us>
+date 1794805250 2026-11-16
+dep+ Cargo.toml :: serde_json [dependencies] :: 1
+dep+ Cargo.toml :: serde_json [dev-dependencies] :: 1
+depmeta Cargo.toml :: Rust (cargo) :: MIT :: 51
+item+ const src/bundle.rs :: RESERVED_SLUGS :: pub const RESERVED_SLUGS: &[&str] = &[ "api", "b", "about", "new", "edit", "admin", "feed", "feed.xml", "rss", "rss.xml", "sitemap.xml", "robots.txt", "favicon.ico", "favicon.svg", "healthz", "static", "assets", "index", "index.html", ]; :: Names that would collide with this service's own routes or files, now or plausibly later. :: doc comment :: 305 :: 1
+item+ function src/bundle.rs :: build_zip :: pub fn build_zip(files: &[BundleFile]) -> Result<Vec<u8>, String> { :: Serialize files back into a bundle archive — the inverse of parse_bundle, used for working copies (work.rs). Entries are stored, never deflated, in path order, so the bytes are deterministic for a given file set: the same discipline the editor's hand-rolled writer keeps. :: doc comment :: 184 :: 1
+item+ function src/bundle.rs :: bundle_title :: pub fn bundle_title(parsed: &ParsedBundle, slug: &str) -> String { :: The bundle's title, from the bundle alone: the root index's first line (its incipit), else the slug. No app-side document structure exists to ask instead. :: doc comment :: 271 :: 1
+item+ function src/bundle.rs :: constant_time_eq :: pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool { :: Constant-time equality for key hashes, so a wrong-key probe learns nothing from timing. :: doc comment :: 325 :: 1
+item+ function src/bundle.rs :: incipit :: pub fn incipit(text: &str) -> Option<String> { :: A file's incipit: its first heading if it opens with one, else its first non-empty line, lightly stripped of markdown furniture. The sidebar, the tracklist, prev/next links, and feeds all name a file by its incipit — a file's display title derives from its own first line, never from a name it was required to have. :: doc comment :: 212 :: 1
+item+ function src/bundle.rs :: is_root_index :: pub fn is_root_index(path: &str) -> bool { :: Is this the bundle's root self-description file? :: doc comment :: 240 :: 1
+item+ function src/bundle.rs :: is_vault_path :: pub fn is_vault_path(path: &str) -> bool { :: The vault is the bundle's memory: `vault/` holds what was put away. Vault paths are never served, listed, or fed — the vault is private by structure, like a draft. :: doc comment :: 235 :: 1
+item+ function src/bundle.rs :: new_edit_key :: pub fn new_edit_key() -> std::io::Result<String> { :: A fresh edit key: 32 bytes from the kernel's random source, hex. (phext-lattice draws on `getrandom` for the same job; reading /dev/urandom is the std-only equivalent on the hosts this runs on.) :: doc comment :: 339 :: 1
+item+ function src/bundle.rs :: ordered_files :: pub fn ordered_files(parsed: &ParsedBundle) -> Vec<&BundleFile> { :: Bundle order — the order the sidebar, the tracklist, and prev/next all walk: the root index first (index.md ahead of README.md when a bundle somehow holds both), then every other file by path. Vault files are excluded; they are not part of the published order. :: doc comment :: 248 :: 1
+item+ function src/bundle.rs :: parse_working :: pub fn parse_working(zip_bytes: Vec<u8>) -> Result<ParsedBundle, String> { :: Parse a working-copy archive (see work.rs): the same hygiene and caps as a published bundle, but a draft may legitimately hold no markdown yet — the publish gate, not the draft, enforces that. :: doc comment :: 106 :: 1
+item+ function src/bundle.rs :: sha256_hex :: pub fn sha256_hex(bytes: &[u8]) -> String { :: SHA-256 hex of a byte string — edit keys are stored only as this. :: doc comment :: 312 :: 1
+item+ function src/bundle.rs :: valid_slug :: pub fn valid_slug(slug: &str) -> bool { :: Slugs are the bundle's public name: `md.phext.io/b/<slug>/`. Lowercase letters, digits, and hyphens; 1–64 chars; must start and end with a letter or digit. :: doc comment :: 285 :: 1
+item- const src/bundle.rs :: RESERVED_SLUGS :: 266
+item- function src/bundle.rs :: bundle_title :: 232
+item- function src/bundle.rs :: constant_time_eq :: 286
+item- function src/bundle.rs :: incipit :: 173
+item- function src/bundle.rs :: is_root_index :: 201
+item- function src/bundle.rs :: is_vault_path :: 196
+item- function src/bundle.rs :: new_edit_key :: 300
+item- function src/bundle.rs :: ordered_files :: 209
+item- function src/bundle.rs :: sha256_hex :: 273
+item- function src/bundle.rs :: valid_slug :: 246
+item+ command src/main.rs :: --dir :: command "--dir" :: A command named --dir. The program runs it when the user types this word on the command line. :: signature :: 57 :: 0
+item+ command src/main.rs :: --help :: command "--help" :: A command named --help. The program runs it when the user types this word on the command line. :: signature :: 75 :: 0
+item+ command src/main.rs :: --host :: command "--host" :: A command named --host. The program runs it when the user types this word on the command line. :: signature :: 69 :: 0
+item+ command src/main.rs :: --port :: command "--port" :: A command named --port. The program runs it when the user types this word on the command line. :: signature :: 63 :: 0
+item+ entry-point src/main.rs :: main :: fn main() { :: The entry point: the program starts here. It reads the command line and runs the command the user named. :: signature :: 89 :: 0
+item- command src/main.rs :: --dir :: 54
+item- command src/main.rs :: --help :: 72
+item- command src/main.rs :: --host :: 66
+item- command src/main.rs :: --port :: 60
+item- entry-point src/main.rs :: main :: 86
+item+ function src/mcp.rs :: handle_mcp :: pub fn handle_mcp( stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, method: &str, headers: &HashMap<String, String>, store: &Arc<Store>, work: &Arc<WorkStore>, ) { :: Function handle_mcp takes stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, method: &str, headers: &HashMap<String, String>, store: &Arc<Store>, work: &Arc<WorkStore>, and gives back nothing; it does its work on what it is given. :: signature :: 58 :: 0
+item+ enum src/store.rs :: PublishError :: pub enum PublishError { :: A named choice named PublishError. It is one of: Invalid; WrongKey; NoPrevious; Io. :: signature :: 114 :: 0
+item+ enum src/store.rs :: PublishOutcome :: pub enum PublishOutcome { :: A named choice named PublishOutcome. It is one of: Created; Replaced. :: signature :: 106 :: 0
+item+ function src/store.rs :: Bundle::stamps_of :: pub fn stamps_of(&self, path: &str) -> (u64, u64) { :: One file's (first published, last changed) stamps. Files with no stamps of their own — anything published before per-file stamps existed — fall back to the bundle's stamp: as far as the record knows, they were born and last changed when the bundle was. :: doc comment :: 93 :: 1
+item+ function src/store.rs :: Store::open :: pub fn open(dir: PathBuf) -> std::io::Result<Store> { :: Open the store at `dir`, loading every committed bundle. Unparseable or torn directories are skipped with a note on stderr — an uncommitted state is not a state. :: doc comment :: 163 :: 1
+item+ function src/store.rs :: clean_changed_line :: pub fn clean_changed_line(s: &str) -> Option<String> { :: Sanitize a "what changed?" line: one line, printable, capped. :: doc comment :: 144 :: 1
+item+ function src/store.rs :: count :: pub fn count(&self) -> usize { :: Function count takes no inputs beyond the value it is called on, and gives back usize. :: signature :: 201 :: 0
+item+ function src/store.rs :: get :: pub fn get(&self, slug: &str) -> Option<Arc<Bundle>> { :: Function get takes &self, slug: &str and gives back Option<Arc<Bundle>>. :: signature :: 188 :: 0
+item+ function src/store.rs :: has_previous :: pub fn has_previous(&self, slug: &str) -> bool { :: Whether a previous published version survives for this slug. :: doc comment :: 206 :: 1
+item+ function src/store.rs :: list :: pub fn list(&self) -> Vec<Arc<Bundle>> { :: Every published bundle, ordered by slug — the MCP `list_bundles` surface. :: doc comment :: 194 :: 1
+item+ function src/store.rs :: publish :: pub fn publish( &self, slug: &str, zip_bytes: Vec<u8>, supplied_key: Option<&str>, changed: Option<String>, ) -> Result<PublishOutcome, PublishError> { :: Publish a bundle. `supplied_key` is required iff the slug already exists. The whole operation is: verify in memory, check the key, preserve the current as previous, stage + sync + rename + sync, swap the Arc. :: doc comment :: 214 :: 1
+item+ function src/store.rs :: publish_with_issued_key :: pub fn publish_with_issued_key( &self, slug: &str, zip_bytes: Vec<u8>, key_sha256: String, changed: Option<String>, ) -> Result<Arc<Bundle>, PublishError> { :: First publish with a caller-issued edit key. The MCP working copy mints the slug's key when the draft is opened — the draft needs a credential before any publish exists — and that same key must open the bundle it becomes, so this path takes the key's hash from the caller instead of minting one. Only valid while the slug is unpublished; the web path (`publish`) mints its own key and is unchanged. Everything else — the in-memory gate, the commit sequence — is shared. :: doc comment :: 289 :: 1
+item+ function src/store.rs :: restore :: pub fn restore(&self, slug: &str, supplied_key: Option<&str>) -> Result<Arc<Bundle>, PublishError> { :: Restore the previous published version — the reversibility that replaces confirmation. Runs the same commit path with the previous bytes and the previous meta (its own version, date, and change line come back with it), after preserving the current state into `prev/`, so a restore is itself reversible. :: doc comment :: 334 :: 1
+item+ struct src/store.rs :: Bundle :: pub struct Bundle { :: One published bundle, immutable once built. Readers clone the `Arc` and drop the lock immediately — the snapshot pattern. :: doc comment :: 69 :: 1
+item+ struct src/store.rs :: FileStamps :: pub struct FileStamps { :: When one file was first published, and when its content last changed. A bundle's feed dates each item by its own file's `last_changed`, so re-releasing a bundle for one file's sake does not re-date the rest. :: doc comment :: 62 :: 1
+item+ struct src/store.rs :: Store :: pub struct Store { :: A data shape named Store. The scanner did not read its fields. :: signature :: 101 :: 0
+item- enum src/store.rs :: PublishError :: 113
+item- enum src/store.rs :: PublishOutcome :: 105
+item- function src/store.rs :: Bundle::stamps_of :: 92
+item- function src/store.rs :: Store::open :: 162
+item- function src/store.rs :: clean_changed_line :: 143
+item- function src/store.rs :: count :: 191
+item- function src/store.rs :: get :: 187
+item- function src/store.rs :: has_previous :: 196
+item- function src/store.rs :: publish :: 204
+item- function src/store.rs :: restore :: 276
+item- struct src/store.rs :: Bundle :: 68
+item- struct src/store.rs :: FileStamps :: 61
+item- struct src/store.rs :: Store :: 100
+item+ enum src/work.rs :: WorkError :: pub enum WorkError { :: A named choice named WorkError. It is one of: WrongKey; NoWorkingCopy; Invalid; Stale; Io. :: signature :: 73 :: 0
+item+ function src/work.rs :: WorkStore::open :: pub fn open(dir: PathBuf) -> std::io::Result<WorkStore> { :: Open the working-copy store at `dir`, loading every persisted draft. Unparseable work directories are skipped with a note — an uncommitted draft is not a draft. :: doc comment :: 164 :: 1
+item+ function src/work.rs :: WorkingCopy::file :: pub fn file(&self, path: &str) -> Option<&BundleFile> { :: Function WorkingCopy::file takes &self, path: &str and gives back Option<&BundleFile>. :: signature :: 58 :: 0
+item+ function src/work.rs :: diverged :: pub fn diverged(store: &Store, slug: &str, copy: &WorkingCopy) -> bool { :: Does this draft differ from what's published? The three-state word (Drafting / Current / Diverged) rests on this comparison. :: doc comment :: 129 :: 1
+item+ function src/work.rs :: get :: pub fn get(&self, slug: &str) -> Option<Arc<Mutex<WorkingCopy>>> { :: Function get takes &self, slug: &str and gives back Option<Arc<Mutex<WorkingCopy>>>. :: signature :: 194 :: 0
+item+ function src/work.rs :: open_or_seed :: pub fn open_or_seed( &self, store: &Store, slug: &str, supplied_key: Option<&str>, ) -> Result<OpenedCopy, WorkError> { :: Open the working copy for `slug`, seeding or minting it when none exists yet. Seeding from a published bundle requires the bundle's edit key; minting for a fresh slug issues the key. An existing copy always requires its key. :: doc comment :: 202 :: 1
+item+ function src/work.rs :: publish :: pub fn publish( &self, store: &Store, slug: &str, supplied_key: Option<&str>, changed: Option<String>, ) -> Result<PublishedInfo, WorkError> { :: Commit the slug's working copy through the store's own publish path — the same gate and the same atomic swap as a web release. Refuses when the published bundle has moved past the draft's base version. :: doc comment :: 330 :: 1
+item+ function src/work.rs :: total_bytes :: pub fn total_bytes(&self) -> u64 { :: Function total_bytes takes no inputs beyond the value it is called on, and gives back u64. :: signature :: 68 :: 0
+item+ function src/work.rs :: verify :: pub fn verify(&self, supplied_key: Option<&str>) -> bool { :: Function verify takes &self, supplied_key: Option<&str> and gives back bool. :: signature :: 62 :: 0
+item+ function src/work.rs :: write_file :: pub fn write_file( &self, store: &Store, slug: &str, path: &str, content: &[u8], supplied_key: Option<&str>, ) -> Result<WriteInfo, WorkError> { :: Create or replace one file in the slug's working copy, opening the copy first when needed, and persist the draft before returning — a write that answered is a write that survives a restart. :: doc comment :: 269 :: 1
+item+ struct src/work.rs :: OpenedCopy :: pub struct OpenedCopy { :: The result of opening a working copy. :: doc comment :: 113 :: 1
+item+ struct src/work.rs :: PublishedInfo :: pub struct PublishedInfo { :: A data shape named PublishedInfo. Its fields are: pub version: u64; pub published_at: u64; pub files: Vec<String>. :: signature :: 149 :: 0
+item+ struct src/work.rs :: WorkStore :: pub struct WorkStore { :: A data shape named WorkStore. The scanner did not read its fields. :: signature :: 155 :: 0
+item+ struct src/work.rs :: WorkingCopy :: pub struct WorkingCopy { :: One slug's draft: a mutable file set behind a lock, with the version it was seeded from and the hash of its only credential. :: doc comment :: 48 :: 1
+item+ struct src/work.rs :: WriteInfo :: pub struct WriteInfo { :: A data shape named WriteInfo. Its fields are: pub files: usize; pub base_version: u64; pub diverged: bool; pub minted_key: Option<String>. :: signature :: 120 :: 0
+quality 20 2 0 0
+fncount 151
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 352 blank 0 comment 0 code 352
+stat Rust files 10 total 4420 blank 0 comment 0 code 4420
+stat Shell files 2 total 294 blank 0 comment 0 code 294
+stat TOML files 1 total 36 blank 0 comment 0 code 36
+author~ Theia <theia@mirrorborn.us> commits 4
+Commit ea69aa5fce18 by Theia <theia@aletheia-core> on 2026-11-16 (EE 0).
+
+Subject: The keeper arrives: the Pencil Puffball in the brand block, beside each bundle's title, and as the favicon
+
+Public items: 10 added, 10 removed, 0 changed. Dependencies did not change. Code lines after this commit: 5167.
+
+commit ea69aa5fce18055daee155d3b6149f0652cf7859
+parent c6ef2737ac9f67274b878e800f7382a17218e1e7
+author Theia <theia@aletheia-core>
+date 1794805871 2026-11-16
+item+ command src/main.rs :: --dir :: command "--dir" :: A command named --dir. The program runs it when the user types this word on the command line. :: signature :: 64 :: 0
+item+ command src/main.rs :: --help :: command "--help" :: A command named --help. The program runs it when the user types this word on the command line. :: signature :: 82 :: 0
+item+ command src/main.rs :: --host :: command "--host" :: A command named --host. The program runs it when the user types this word on the command line. :: signature :: 76 :: 0
+item+ command src/main.rs :: --port :: command "--port" :: A command named --port. The program runs it when the user types this word on the command line. :: signature :: 70 :: 0
+item+ entry-point src/main.rs :: main :: fn main() { :: The entry point: the program starts here. It reads the command line and runs the command the user named. :: signature :: 96 :: 0
+item- command src/main.rs :: --dir :: 57
+item- command src/main.rs :: --help :: 75
+item- command src/main.rs :: --host :: 69
+item- command src/main.rs :: --port :: 63
+item- entry-point src/main.rs :: main :: 89
+item+ const src/render.rs :: QUIET_LINE :: pub const QUIET_LINE: &str = "Flat files are a fine start. When you want \ addresses in eleven dimensions, try <a href=\"https://edit.phext.io\">edit.phext.io</a>."; :: The quiet suggestion — it lives in exactly two places: the editor's footer and the bundle index page's footer. :: doc comment :: 299 :: 1
+item+ function src/render.rs :: index_page :: pub fn index_page(bundle: &Bundle, base: &str) -> String { :: The bundle index: `/b/<slug>/`. A tracklist under the bundle's own self-description — the site is generated from the bundle alone. :: doc comment :: 329 :: 1
+item+ function src/render.rs :: not_found_page :: pub fn not_found_page(what: &str) -> String { :: The 404 page, in the same quiet dress. :: doc comment :: 463 :: 1
+item+ function src/render.rs :: reading_page :: pub fn reading_page(bundle: &Bundle, file: &BundleFile) -> String { :: One file's reading view: `/b/<slug>/<path>` (extension dropped). A printed page: title, rule, body, neighbours, colophon. :: doc comment :: 398 :: 1
+item+ function src/render.rs :: version_line :: pub fn version_line(bundle: &Bundle) -> String { :: `Version 3 · (Your Version) · updated 15 November 2026`, plus the release's change line when one was given. :: doc comment :: 304 :: 1
+item- const src/render.rs :: QUIET_LINE :: 294
+item- function src/render.rs :: index_page :: 324
+item- function src/render.rs :: not_found_page :: 458
+item- function src/render.rs :: reading_page :: 393
+item- function src/render.rs :: version_line :: 299
+quality 21 2 0 0
+fncount 152
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 357 blank 0 comment 0 code 357
+stat Rust files 10 total 4464 blank 0 comment 0 code 4464
+stat Shell files 2 total 310 blank 0 comment 0 code 310
+stat TOML files 1 total 36 blank 0 comment 0 code 36
+author+ Theia <theia@aletheia-core>
+Commit 0f03d9322a15 by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: Integrate page: ways to use it — LLM (MCP), WordPress, own hosting, the edit.phext.io vault
+
+Public items: 10 added, 9 removed, 0 changed. Dependencies did not change. Code lines after this commit: 5353.
+
+commit 0f03d9322a151c305419b012b31960081c599c7d
+parent ea69aa5fce18055daee155d3b6149f0652cf7859
+author Theia <theia@mirrorborn.us>
+date 1794805760 2026-11-16
+item+ const src/render.rs :: QUIET_LINE :: pub const QUIET_LINE: &str = "Flat files are a fine start. When you want \ addresses in eleven dimensions, try <a href=\"https://edit.phext.io\">edit.phext.io</a>."; :: The quiet suggestion — it lives in exactly two places: the editor's footer and the bundle index page's footer. :: doc comment :: 318 :: 1
+item+ const src/render.rs :: SITE_CSS :: pub const SITE_CSS: &str = r#" :root { :: The shared stylesheet: quiet, editorial, paper and ink with one deep-indigo accent. System serif for display and body, system sans for the small chrome, mono for addresses. No webfonts, no requests — the page is the whole of it. Dark is the same printed page at night: same serif, the one accent lifted, paper gone deep and warm, ink gone soft. :: doc comment :: 170 :: 1
+item+ const src/render.rs :: THEME_SNIPPET :: pub const THEME_SNIPPET: &str = r#"(function () { :: Theme resolution, run before first paint on every published page — the same snippet the editor carries in its head. The reader's stored choice ("mdwiz.theme", set by the editor's toggle on this origin) wins; otherwise the OS preference; otherwise light. The stylesheet below also carries a no-JS fallback keyed on the media query alone. :: doc comment :: 155 :: 1
+item+ function src/render.rs :: first_heading :: pub fn first_heading(md: &str) -> Option<String> { :: The first `# heading` of a markdown text, for page titles. :: doc comment :: 123 :: 1
+item+ function src/render.rs :: index_page :: pub fn index_page(bundle: &Bundle, base: &str) -> String { :: The bundle index: `/b/<slug>/`. A tracklist under the bundle's own self-description — the site is generated from the bundle alone. :: doc comment :: 348 :: 1
+item+ function src/render.rs :: integrate_page :: pub fn integrate_page() -> String { :: The ways-to-use-it page: `/integrate`. A new writer meets the editor first; this page answers the next question — where a bundle can go. Four doors, in order: the reader's own LLM over MCP, their WordPress, their own hosting, and the edit.phext.io vault for drafts that should travel with them. It closes with one sentence of kin for tluf.org. It is kept by the Pencil Puffball, worn once as a round badge in the opening — inside the hairline ring, the artwork's cream ground reads deliberately in both themes. :: doc comment :: 503 :: 1
+item+ function src/render.rs :: not_found_page :: pub fn not_found_page(what: &str) -> String { :: The 404 page, in the same quiet dress. :: doc comment :: 559 :: 1
+item+ function src/render.rs :: reading_page :: pub fn reading_page(bundle: &Bundle, file: &BundleFile) -> String { :: One file's reading view: `/b/<slug>/<path>` (extension dropped). A printed page: title, rule, body, neighbours, colophon. :: doc comment :: 418 :: 1
+item+ function src/render.rs :: render_markdown :: pub fn render_markdown(md: &str) -> String { :: Render markdown to an HTML fragment. :: doc comment :: 68 :: 1
+item+ function src/render.rs :: version_line :: pub fn version_line(bundle: &Bundle) -> String { :: `Version 3 · (Your Version) · updated 15 November 2026`, plus the release's change line when one was given. :: doc comment :: 323 :: 1
+item- const src/render.rs :: QUIET_LINE :: 299
+item- const src/render.rs :: SITE_CSS :: 164
+item- const src/render.rs :: THEME_SNIPPET :: 149
+item- function src/render.rs :: first_heading :: 117
+item- function src/render.rs :: index_page :: 329
+item- function src/render.rs :: not_found_page :: 463
+item- function src/render.rs :: reading_page :: 398
+item- function src/render.rs :: render_markdown :: 62
+item- function src/render.rs :: version_line :: 304
+quality 23 2 0 0
+fncount 155
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 374 blank 0 comment 0 code 374
+stat Rust files 10 total 4621 blank 0 comment 0 code 4621
+stat Shell files 2 total 322 blank 0 comment 0 code 322
+stat TOML files 1 total 36 blank 0 comment 0 code 36
+author~ Theia <theia@mirrorborn.us> commits 5
+Commit 69c1b4c0a5a4 by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: WordPress: every release also posts to a self-hosted WordPress site
+
+Public items: 27 added, 5 removed, 0 changed. Dependencies: ureq [dependencies] added at 2. Code lines after this commit: 7166.
+
+commit 69c1b4c0a5a4558e4119ad22e90bb0f44adc69a6
+parent 0f03d9322a151c305419b012b31960081c599c7d
+author Theia <theia@mirrorborn.us>
+date 1794806000 2026-11-16
+dep+ Cargo.toml :: ureq [dependencies] :: 2
+depmeta Cargo.toml :: Rust (cargo) :: MIT :: 107
+item+ command src/main.rs :: --dir :: command "--dir" :: A command named --dir. The program runs it when the user types this word on the command line. :: signature :: 69 :: 0
+item+ command src/main.rs :: --help :: command "--help" :: A command named --help. The program runs it when the user types this word on the command line. :: signature :: 87 :: 0
+item+ command src/main.rs :: --host :: command "--host" :: A command named --host. The program runs it when the user types this word on the command line. :: signature :: 81 :: 0
+item+ command src/main.rs :: --port :: command "--port" :: A command named --port. The program runs it when the user types this word on the command line. :: signature :: 75 :: 0
+item+ entry-point src/main.rs :: main :: fn main() { :: The entry point: the program starts here. It reads the command line and runs the command the user named. :: signature :: 101 :: 0
+item- command src/main.rs :: --dir :: 64
+item- command src/main.rs :: --help :: 82
+item- command src/main.rs :: --host :: 76
+item- command src/main.rs :: --port :: 70
+item- entry-point src/main.rs :: main :: 96
+item+ enum src/wordpress.rs :: FileOutcome :: pub enum FileOutcome { :: A named choice named FileOutcome. It is one of: Created; Updated; Failed. :: signature :: 60 :: 0
+item+ function src/wordpress.rs :: SyncReport::to_json :: pub fn to_json(&self) -> String { :: Function SyncReport::to_json takes no inputs beyond the value it is called on, and gives back String. :: signature :: 87 :: 0
+item+ function src/wordpress.rs :: WpStore::new :: pub fn new(dir: PathBuf) -> WpStore { :: Function WpStore::new takes dir: PathBuf and gives back WpStore. :: signature :: 146 :: 0
+item+ function src/wordpress.rs :: base64_encode :: pub fn base64_encode(bytes: &[u8]) -> String { :: Function base64_encode takes bytes: &[u8] and gives back String. :: signature :: 827 :: 0
+item+ function src/wordpress.rs :: clean_site_url :: pub fn clean_site_url(raw: &str) -> Result<String, String> { :: Normalize and vet a site address the owner typed. Returns the address to store (no trailing slash) or the plain-language reason it cannot be used. Plain HTTP is accepted only for a site on this machine — an application password must not cross the network in the clear. :: doc comment :: 401 :: 1
+item+ function src/wordpress.rs :: clean_user :: pub fn clean_user(raw: &str) -> Result<String, String> { :: Function clean_user takes raw: &str and gives back Result<String, String>. :: signature :: 444 :: 0
+item+ function src/wordpress.rs :: clear :: pub fn clear(&self, slug: &str) -> std::io::Result<()> { :: Forget the connection and the bookkeeping both. The posts on WordPress are untouched — disconnecting is a local act. :: doc comment :: 200 :: 1
+item+ function src/wordpress.rs :: json_string_field :: pub fn json_string_field(body: &str, key: &str) -> Option<String> { :: One string field from a flat JSON object — the shape of the settings request body the editor sends. Same scanner; the body is an object, so its fields are top-level by construction. :: doc comment :: 821 :: 1
+item+ function src/wordpress.rs :: load_settings :: pub fn load_settings(&self, slug: &str) -> Option<WpSettings> { :: Function load_settings takes &self, slug: &str and gives back Option<WpSettings>. :: signature :: 156 :: 0
+item+ function src/wordpress.rs :: load_state :: pub fn load_state(&self, slug: &str) -> WpState { :: Function load_state takes &self, slug: &str and gives back WpState. :: signature :: 214 :: 0
+item+ function src/wordpress.rs :: publishable_markdown :: pub fn publishable_markdown(bundle: &Bundle) -> Vec<(String, String, String)> { :: The files a publish sends to WordPress: the bundle's markdown, in bundle order, the vault excluded (bundle order already excludes it). Carried files (images and the like) are not posts. :: doc comment :: 457 :: 1
+item+ function src/wordpress.rs :: save_settings :: pub fn save_settings(&self, slug: &str, settings: &WpSettings) -> std::io::Result<()> { :: Function save_settings takes &self, slug: &str, settings: &WpSettings and gives back std::io::Result<()>. :: signature :: 187 :: 0
+item+ function src/wordpress.rs :: save_state :: pub fn save_state(&self, slug: &str, state: &WpState) -> std::io::Result<()> { :: Function save_state takes &self, slug: &str, state: &WpState and gives back std::io::Result<()>. :: signature :: 276 :: 0
+item+ function src/wordpress.rs :: sync_bundle :: pub fn sync_bundle(wp: &WpStore, bundle: &Bundle, settings: &WpSettings) -> SyncReport { :: Sync a bundle to its WordPress site, if one is connected. Returns the report, which is also persisted with the state. The mapping is saved after every file WordPress answers for, so a crash mid-sync cannot make the next run create a duplicate of a post this run already created. :: doc comment :: 495 :: 1
+item+ function src/wordpress.rs :: top_level_string :: pub fn top_level_string(json: &str, key: &str) -> Option<String> { :: A top-level string field, unescaped. :: doc comment :: 807 :: 1
+item+ function src/wordpress.rs :: top_level_u64 :: pub fn top_level_u64(json: &str, key: &str) -> Option<u64> { :: A top-level unsigned-integer field. :: doc comment :: 813 :: 1
+item+ function src/wordpress.rs :: wp_slug_for :: pub fn wp_slug_for(path: &str) -> String { :: `essays/one.md` -> `essays-one`: the whole stem, dashes for slashes, so two files in different folders never collide on a WordPress slug. :: doc comment :: 475 :: 1
+item+ struct src/wordpress.rs :: FileResult :: pub struct FileResult { :: A data shape named FileResult. Its fields are: pub path: String; pub outcome: FileOutcome; pub post_id: Option<u64>; pub link: Option<String>. :: signature :: 67 :: 0
+item+ struct src/wordpress.rs :: SyncReport :: pub struct SyncReport { :: One sync run, recorded with the bundle. :: doc comment :: 77 :: 1
+item+ struct src/wordpress.rs :: WpSettings :: pub struct WpSettings { :: The per-bundle WordPress connection. `password` is the site user's application password; it exists in memory and in the settings file, and nowhere else. :: doc comment :: 53 :: 1
+item+ struct src/wordpress.rs :: WpState :: pub struct WpState { :: The bundle's sync bookkeeping: the path -> post ID mapping, and the last run's report. :: doc comment :: 133 :: 1
+item+ struct src/wordpress.rs :: WpStore :: pub struct WpStore { :: Persistence for the per-bundle WordPress files, under the same data directory the store owns. Writes follow the store's durability shape: stage beside the home, sync, rename. :: doc comment :: 141 :: 1
+quality 29 3 0 0
+fncount 216
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 429 blank 0 comment 0 code 429
+stat Rust files 12 total 6375 blank 0 comment 0 code 6375
+stat Shell files 2 total 322 blank 0 comment 0 code 322
+stat TOML files 1 total 40 blank 0 comment 0 code 40
+author~ Theia <theia@mirrorborn.us> commits 6
+Commit d214eea8ba08 by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: MCP publishes push to WordPress too: the sync hook rides publish_bundle
+
+Public items: 6 added, 5 removed, 0 changed. Dependencies did not change. Code lines after this commit: 7347.
+
+commit d214eea8ba08cfd8db37965312452533e7265b5d
+parent 69c1b4c0a5a4558e4119ad22e90bb0f44adc69a6
+author Theia <theia@mirrorborn.us>
+date 1794806551 2026-11-16
+item+ function src/mcp.rs :: handle_mcp :: pub fn handle_mcp( stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, method: &str, headers: &HashMap<String, String>, store: &Arc<Store>, work: &Arc<WorkStore>, wp: &Arc<WpStore>, ) { :: Function handle_mcp takes stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, method: &str, headers: &HashMap<String, String>, store: &Arc<Store>, work: &Arc<WorkStore>, wp: &Arc<WpStore>, and gives back nothing; it does its work on what it is given. :: signature :: 62 :: 0
+item- function src/mcp.rs :: handle_mcp :: 58
+item+ function src/wordpress.rs :: base64_encode :: pub fn base64_encode(bytes: &[u8]) -> String { :: Function base64_encode takes bytes: &[u8] and gives back String. :: signature :: 839 :: 0
+item+ function src/wordpress.rs :: json_string_field :: pub fn json_string_field(body: &str, key: &str) -> Option<String> { :: One string field from a flat JSON object — the shape of the settings request body the editor sends. Same scanner; the body is an object, so its fields are top-level by construction. :: doc comment :: 833 :: 1
+item+ function src/wordpress.rs :: sync_if_configured :: pub fn sync_if_configured(wp: &WpStore, bundle: &Bundle) -> Option<SyncReport> { :: The push that rides a publish — the web release, an MCP publish, and a restore all ride the same hook. A restore is a publish of the older state: it changes what is published, and WordPress follows the published state — the bundle is the source of truth either way. Runs only when a connection is saved for the bundle, and never fails the publish it rides: the sync records its own failures per file. :: doc comment :: 547 :: 1
+item+ function src/wordpress.rs :: top_level_string :: pub fn top_level_string(json: &str, key: &str) -> Option<String> { :: A top-level string field, unescaped. :: doc comment :: 819 :: 1
+item+ function src/wordpress.rs :: top_level_u64 :: pub fn top_level_u64(json: &str, key: &str) -> Option<u64> { :: A top-level unsigned-integer field. :: doc comment :: 825 :: 1
+item- function src/wordpress.rs :: base64_encode :: 827
+item- function src/wordpress.rs :: json_string_field :: 821
+item- function src/wordpress.rs :: top_level_string :: 807
+item- function src/wordpress.rs :: top_level_u64 :: 813
+quality 30 3 0 0
+fncount 219
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 429 blank 0 comment 0 code 429
+stat Rust files 12 total 6556 blank 0 comment 0 code 6556
+stat Shell files 2 total 322 blank 0 comment 0 code 322
+stat TOML files 1 total 40 blank 0 comment 0 code 40
+author~ Theia <theia@mirrorborn.us> commits 7
+Commit 52d6c55bb616 by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: Outputs: pre-rendered HTML, publish-time PDFs, and the bundle as a static site
+
+Public items: 31 added, 26 removed, 0 changed. Dependencies: zip [dev-dependencies] added at 2. Code lines after this commit: 8401.
+
+commit 52d6c55bb6168ffba17eafb05bcfe252345d7a49
+parent d214eea8ba08cfd8db37965312452533e7265b5d
+author Theia <theia@mirrorborn.us>
+date 1794806548 2026-11-16
+dep+ Cargo.toml :: zip [dev-dependencies] :: 2
+item+ command src/main.rs :: --dir :: command "--dir" :: A command named --dir. The program runs it when the user types this word on the command line. :: signature :: 70 :: 0
+item+ command src/main.rs :: --help :: command "--help" :: A command named --help. The program runs it when the user types this word on the command line. :: signature :: 88 :: 0
+item+ command src/main.rs :: --host :: command "--host" :: A command named --host. The program runs it when the user types this word on the command line. :: signature :: 82 :: 0
+item+ command src/main.rs :: --port :: command "--port" :: A command named --port. The program runs it when the user types this word on the command line. :: signature :: 76 :: 0
+item+ entry-point src/main.rs :: main :: fn main() { :: The entry point: the program starts here. It reads the command line and runs the command the user named. :: signature :: 102 :: 0
+item- command src/main.rs :: --dir :: 69
+item- command src/main.rs :: --help :: 87
+item- command src/main.rs :: --host :: 81
+item- command src/main.rs :: --port :: 75
+item- entry-point src/main.rs :: main :: 101
+item+ const src/outputs.rs :: CANONICAL_BASE :: pub const CANONICAL_BASE: &str = "https://md.phext.io"; :: The site's canonical public origin. The exported feed is generated against it, so the feed inside a downloaded site stays a valid feed whose items point at the live bundle (a feed reader needs absolute addresses; a downloaded tree has none of its own to give). :: doc comment :: 62 :: 1
+item+ function src/outputs.rs :: generate :: pub fn generate(data_dir: &Path, bundle: &Bundle) -> Result<(), String> { :: Build (or rebuild) the derived outputs for one committed bundle and swap them into `<data>/<slug>/site/`. Filesystem failures are the caller's to log; a missing Chromium is not a failure — it is the degraded state (the bundle simply has no PDFs). :: doc comment :: 127 :: 1
+item+ function src/outputs.rs :: outputs_incomplete :: pub fn outputs_incomplete(data_dir: &Path, bundle: &Bundle) -> bool { :: Whether a bundle's on-disk outputs are missing or visibly incomplete: no site tree at all, or a Chromium is available now but the tree holds no PDF for a bundle that has markdown — the mark of a publish made while no Chromium existed. Store::open regenerates the outputs of any bundle this names. :: doc comment :: 79 :: 1
+item+ const src/render.rs :: QUIET_LINE :: pub const QUIET_LINE: &str = "Flat files are a fine start. When you want \ addresses in eleven dimensions, try <a href=\"https://edit.phext.io\">edit.phext.io</a>."; :: The quiet suggestion — it lives in exactly two places: the editor's footer and the bundle index page's footer. :: doc comment :: 327 :: 1
+item+ function src/render.rs :: index_page :: pub fn index_page(bundle: &Bundle, base: &str) -> String { :: The bundle index: `/b/<slug>/`. A tracklist under the bundle's own self-description — the site is generated from the bundle alone. :: doc comment :: 357 :: 1
+item+ function src/render.rs :: integrate_page :: pub fn integrate_page() -> String { :: The ways-to-use-it page: `/integrate`. A new writer meets the editor first; this page answers the next question — where a bundle can go. Four doors, in order: the reader's own LLM over MCP, their WordPress, their own hosting, and the edit.phext.io vault for drafts that should travel with them. It closes with one sentence of kin for tluf.org. It is kept by the Pencil Puffball, worn once as a round badge in the opening — inside the hairline ring, the artwork's cream ground reads deliberately in both themes. :: doc comment :: 515 :: 1
+item+ function src/render.rs :: not_found_page :: pub fn not_found_page(what: &str) -> String { :: The 404 page, in the same quiet dress. :: doc comment :: 594 :: 1
+item+ function src/render.rs :: pdf_unavailable_page :: pub fn pdf_unavailable_page(bundle: &Bundle, file: &BundleFile) -> String { :: The PDF address, when this server has no Chromium to print with: a page that says so plainly, in the same quiet dress, and points at the page itself — which is whole, and always was the primary form. :: doc comment :: 574 :: 1
+item+ function src/render.rs :: reading_page :: pub fn reading_page(bundle: &Bundle, file: &BundleFile) -> String { :: One file's reading view: `/b/<slug>/<path>` (extension dropped). A printed page: title, rule, body, neighbours, colophon. :: doc comment :: 430 :: 1
+item+ function src/render.rs :: version_line :: pub fn version_line(bundle: &Bundle) -> String { :: `Version 3 · (Your Version) · updated 15 November 2026`, plus the release's change line when one was given. :: doc comment :: 332 :: 1
+item- const src/render.rs :: QUIET_LINE :: 318
+item- function src/render.rs :: index_page :: 348
+item- function src/render.rs :: integrate_page :: 503
+item- function src/render.rs :: not_found_page :: 559
+item- function src/render.rs :: reading_page :: 418
+item- function src/render.rs :: version_line :: 323
+item+ enum src/store.rs :: PublishError :: pub enum PublishError { :: A named choice named PublishError. It is one of: Invalid; WrongKey; NoPrevious; Io. :: signature :: 117 :: 0
+item+ enum src/store.rs :: PublishOutcome :: pub enum PublishOutcome { :: A named choice named PublishOutcome. It is one of: Created; Replaced. :: signature :: 109 :: 0
+item+ function src/store.rs :: Bundle::stamps_of :: pub fn stamps_of(&self, path: &str) -> (u64, u64) { :: One file's (first published, last changed) stamps. Files with no stamps of their own — anything published before per-file stamps existed — fall back to the bundle's stamp: as far as the record knows, they were born and last changed when the bundle was. :: doc comment :: 96 :: 1
+item+ function src/store.rs :: Store::open :: pub fn open(dir: PathBuf) -> std::io::Result<Store> { :: Open the store at `dir`, loading every committed bundle. Unparseable or torn directories are skipped with a note on stderr — an uncommitted state is not a state. :: doc comment :: 166 :: 1
+item+ function src/store.rs :: clean_changed_line :: pub fn clean_changed_line(s: &str) -> Option<String> { :: Sanitize a "what changed?" line: one line, printable, capped. :: doc comment :: 147 :: 1
+item+ function src/store.rs :: count :: pub fn count(&self) -> usize { :: Function count takes no inputs beyond the value it is called on, and gives back usize. :: signature :: 218 :: 0
+item+ function src/store.rs :: get :: pub fn get(&self, slug: &str) -> Option<Arc<Bundle>> { :: Function get takes &self, slug: &str and gives back Option<Arc<Bundle>>. :: signature :: 205 :: 0
+item+ function src/store.rs :: has_previous :: pub fn has_previous(&self, slug: &str) -> bool { :: Whether a previous published version survives for this slug. :: doc comment :: 223 :: 1
+item+ function src/store.rs :: list :: pub fn list(&self) -> Vec<Arc<Bundle>> { :: Every published bundle, ordered by slug — the MCP `list_bundles` surface. :: doc comment :: 211 :: 1
+item+ function src/store.rs :: publish :: pub fn publish( &self, slug: &str, zip_bytes: Vec<u8>, supplied_key: Option<&str>, changed: Option<String>, ) -> Result<PublishOutcome, PublishError> { :: Publish a bundle. `supplied_key` is required iff the slug already exists. The whole operation is: verify in memory, check the key, preserve the current as previous, stage + sync + rename + sync, swap the Arc. :: doc comment :: 231 :: 1
+item+ function src/store.rs :: publish_with_issued_key :: pub fn publish_with_issued_key( &self, slug: &str, zip_bytes: Vec<u8>, key_sha256: String, changed: Option<String>, ) -> Result<Arc<Bundle>, PublishError> { :: First publish with a caller-issued edit key. The MCP working copy mints the slug's key when the draft is opened — the draft needs a credential before any publish exists — and that same key must open the bundle it becomes, so this path takes the key's hash from the caller instead of minting one. Only valid while the slug is unpublished; the web path (`publish`) mints its own key and is unchanged. Everything else — the in-memory gate, the commit sequence — is shared. :: doc comment :: 306 :: 1
+item+ function src/store.rs :: restore :: pub fn restore(&self, slug: &str, supplied_key: Option<&str>) -> Result<Arc<Bundle>, PublishError> { :: Restore the previous published version — the reversibility that replaces confirmation. Runs the same commit path with the previous bytes and the previous meta (its own version, date, and change line come back with it), after preserving the current state into `prev/`, so a restore is itself reversible. :: doc comment :: 351 :: 1
+item+ function src/store.rs :: site_file :: pub fn site_file(&self, slug: &str, rel: &str) -> Option<Vec<u8>> { :: One file of a bundle's derived outputs (see outputs.rs), read from `<slug>/site/`. `rel` must be a path the caller has already validated as bundle-shaped (no `..`, no vault) — the outputs routes only ever pass the request path itself, after the same checks the bundle routes apply. :: doc comment :: 446 :: 1
+item+ struct src/store.rs :: Bundle :: pub struct Bundle { :: One published bundle, immutable once built. Readers clone the `Arc` and drop the lock immediately — the snapshot pattern. :: doc comment :: 72 :: 1
+item+ struct src/store.rs :: FileStamps :: pub struct FileStamps { :: When one file was first published, and when its content last changed. A bundle's feed dates each item by its own file's `last_changed`, so re-releasing a bundle for one file's sake does not re-date the rest. :: doc comment :: 65 :: 1
+item+ struct src/store.rs :: Store :: pub struct Store { :: A data shape named Store. The scanner did not read its fields. :: signature :: 104 :: 0
+item- enum src/store.rs :: PublishError :: 114
+item- enum src/store.rs :: PublishOutcome :: 106
+item- function src/store.rs :: Bundle::stamps_of :: 93
+item- function src/store.rs :: Store::open :: 163
+item- function src/store.rs :: clean_changed_line :: 144
+item- function src/store.rs :: count :: 201
+item- function src/store.rs :: get :: 188
+item- function src/store.rs :: has_previous :: 206
+item- function src/store.rs :: list :: 194
+item- function src/store.rs :: publish :: 214
+item- function src/store.rs :: publish_with_issued_key :: 289
+item- function src/store.rs :: restore :: 334
+item- struct src/store.rs :: Bundle :: 69
+item- struct src/store.rs :: FileStamps :: 62
+item- struct src/store.rs :: Store :: 101
+quality 31 3 0 0
+fncount 248
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 487 blank 0 comment 0 code 487
+stat Rust files 13 total 7486 blank 0 comment 0 code 7486
+stat Shell files 2 total 386 blank 0 comment 0 code 386
+stat TOML files 1 total 42 blank 0 comment 0 code 42
+author~ Theia <theia@mirrorborn.us> commits 8
+Commit 554bbfe9e50d by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: OAuth federation via edit.phext.io: sign-in, a phext vault for drafts, sync with per-file conflicts
+
+Public items: 23 added, 5 removed, 0 changed. Dependencies: serde [dependencies] added at 1. Code lines after this commit: 11822.
+
+commit 554bbfe9e50dbf721c018f9a6639483e682d8175
+parent 52d6c55bb6168ffba17eafb05bcfe252345d7a49
+author Theia <theia@mirrorborn.us>
+date 1794807201 2026-11-16
+dep+ Cargo.toml :: serde [dependencies] :: 1
+item+ const src/fed.rs :: DEFAULT_ISSUER :: pub const DEFAULT_ISSUER: &str = "https://edit.phext.io"; :: A fixed value named DEFAULT_ISSUER, set to "https://edit.phext.io". :: signature :: 83 :: 0
+item+ const src/fed.rs :: VAULT_PREFIX :: pub const VAULT_PREFIX: &str = "mdwiz-vault-"; :: A fixed value named VAULT_PREFIX, set to "mdwiz-vault-". :: signature :: 84 :: 0
+item+ function src/fed.rs :: Fed::handle_login :: pub fn handle_login( &self, stream: &mut TcpStream, headers: &Map<String, String>, public_base: &str, ) { :: GET /auth/login — begin the flow. The browser is sent to edit.phext.io's authorization endpoint with a PKCE challenge; the verifier stays in this server's memory, keyed by the state nonce, for ten minutes. :: doc comment :: 1298 :: 1
+item+ function src/fed.rs :: Fed::open :: pub fn open(data_dir: &std::path::Path, cfg: FedConfig) -> std::io::Result<Fed> { :: Open the federation state under `<data>/fed/`. A torn or unreadable state file is not fatal: federation starts empty (everyone signs in again) and says so on stderr — the rest of the service never depends on this state. :: doc comment :: 285 :: 1
+item+ function src/fed.rs :: FedConfig::from_env :: pub fn from_env() -> FedConfig { :: Function FedConfig::from_env takes no inputs beyond the value it is called on, and gives back FedConfig. :: signature :: 101 :: 0
+item+ function src/fed.rs :: enabled :: pub fn enabled(&self) -> bool { :: Function enabled takes no inputs beyond the value it is called on, and gives back bool. :: signature :: 312 :: 0
+item+ function src/fed.rs :: handle_callback :: pub fn handle_callback( &self, stream: &mut TcpStream, headers: &Map<String, String>, target: &str, ) { :: GET /auth/callback — the provider returns the browser here with a code (or an error). The exchange happens server-to-server; the browser leaves with only our own session cookie. :: doc comment :: 1357 :: 1
+item+ function src/fed.rs :: handle_logout :: pub fn handle_logout(&self, stream: &mut TcpStream, headers: &Map<String, String>) { :: POST /auth/logout — forget the session here. (The provider exposes no revocation endpoint; the grant itself expires on its own schedule. Our tokens are gone from this server the moment this answers.) :: doc comment :: 1458 :: 1
+item+ function src/fed.rs :: handle_me :: pub fn handle_me( &self, stream: &mut TcpStream, headers: &Map<String, String>, head_only: bool, ) { :: GET /api/me — the editor's one boot question. Deliberately makes no provider calls: it reports configuration and the session this server already holds. :: doc comment :: 1485 :: 1
+item+ function src/fed.rs :: handle_vault_choose :: pub fn handle_vault_choose( &self, stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, headers: &Map<String, String>, ) { :: POST /api/vault/choose {name, label?} — adopt a hosted vault as this session's. A root scroll that is present but not ours refuses; an absent one means an empty phext the first sync will initialize. :: doc comment :: 1683 :: 1
+item+ function src/fed.rs :: handle_vault_new :: pub fn handle_vault_new( &self, stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, headers: &Map<String, String>, ) { :: POST /api/vault/new {label} — choose a fresh vault name for this session. The phext itself does not exist until it is hosted; the starter download carries its manifest. :: doc comment :: 1635 :: 1
+item+ function src/fed.rs :: handle_vault_pull :: pub fn handle_vault_pull( &self, stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, headers: &Map<String, String>, ) { :: POST /api/vault/pull — bring the vault's copy of one bundle toward this browser. Nothing here writes anywhere: the answer carries the texts to take, the conflicts to decide, and the honest lists (what local is ahead on, what local deleted and the vault did not resurrect). :: doc comment :: 2092 :: 1
+item+ function src/fed.rs :: handle_vault_starter :: pub fn handle_vault_starter( &self, stream: &mut TcpStream, headers: &Map<String, String>, head_only: bool, ) { :: GET /api/vault/starter — the vault as a one-scroll phext file: the manifest itself, at the root coordinate, which is all a phext with one scroll at 1.1.1/1.1.1/1.1.1 is. The user hosts this file (edit.phext.io/submit exists for exactly this) and the vault is live. :: doc comment :: 1749 :: 1
+item+ function src/fed.rs :: handle_vault_status :: pub fn handle_vault_status( &self, stream: &mut TcpStream, headers: &Map<String, String>, head_only: bool, ) { :: GET /api/vault — the vault dialog's whole picture. :: doc comment :: 1555 :: 1
+item+ function src/fed.rs :: handle_vault_sync :: pub fn handle_vault_sync( &self, stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, headers: &Map<String, String>, ) { :: POST /api/vault/sync — push one bundle's local state toward the vault. See the module header for the model; the planning table is `plan_push`, and this function is its executor: file scrolls first, then the bundle manifest, then the vault manifest, so an interruption leaves at worst unlisted content a later sync re-plans. :: doc comment :: 1922 :: 1
+item+ function src/fed.rs :: issuer :: pub fn issuer(&self) -> &str { :: Function issuer takes no inputs beyond the value it is called on, and gives back &str. :: signature :: 316 :: 0
+item+ struct src/fed.rs :: Fed :: pub struct Fed { :: A data shape named Fed. The scanner did not read its fields. :: signature :: 148 :: 0
+item+ struct src/fed.rs :: FedConfig :: pub struct FedConfig { :: A data shape named FedConfig. Its fields are: pub enabled: bool; pub issuer: String. :: signature :: 95 :: 0
+item+ command src/main.rs :: --dir :: command "--dir" :: A command named --dir. The program runs it when the user types this word on the command line. :: signature :: 71 :: 0
+item+ command src/main.rs :: --help :: command "--help" :: A command named --help. The program runs it when the user types this word on the command line. :: signature :: 89 :: 0
+item+ command src/main.rs :: --host :: command "--host" :: A command named --host. The program runs it when the user types this word on the command line. :: signature :: 83 :: 0
+item+ command src/main.rs :: --port :: command "--port" :: A command named --port. The program runs it when the user types this word on the command line. :: signature :: 77 :: 0
+item+ entry-point src/main.rs :: main :: fn main() { :: The entry point: the program starts here. It reads the command line and runs the command the user named. :: signature :: 103 :: 0
+item- command src/main.rs :: --dir :: 70
+item- command src/main.rs :: --help :: 88
+item- command src/main.rs :: --host :: 82
+item- command src/main.rs :: --port :: 76
+item- entry-point src/main.rs :: main :: 102
+quality 41 4 0 0
+fncount 344
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat Markdown files 2 total 594 blank 0 comment 0 code 594
+stat Rust files 15 total 10779 blank 0 comment 0 code 10779
+stat Shell files 2 total 403 blank 0 comment 0 code 403
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Theia <theia@mirrorborn.us> commits 9
+Commit d65bee32d35c by Emise <emise@phext.io> on 2026-11-16 (EE 0).
+
+Subject: Workflow-parity suite: Playwright tests proving Winer-prototype parity
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies: 
+    "@playwright/test added at 1.57.0"
+  . Code lines after this commit: 12301.
+
+commit d65bee32d35cd69d6672640c5051cd64714e3d70
+parent 554bbfe9e50dbf721c018f9a6639483e682d8175
+author Emise <emise@phext.io>
+date 1794807132 2026-11-16
+dep+ tests/parity/package.json :: 
+    "@playwright/test :: 1.57.0"
+  
+depmeta tests/parity/package.json :: JavaScript (npm) :: - :: -
+quality 41 12 0 0
+fncount 344
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 385 blank 0 comment 0 code 385
+stat Markdown files 3 total 645 blank 0 comment 0 code 645
+stat Rust files 15 total 10779 blank 0 comment 0 code 10779
+stat Shell files 3 total 446 blank 0 comment 0 code 446
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author+ Emise <emise@phext.io>
+Commit 10bc63c911de by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: Cloud sync: every release also copies the bundle's site to the owner's own storage — S3, Azure Blob, or Google Cloud
+
+Public items: 44 added, 8 removed, 0 changed. Dependencies did not change. Code lines after this commit: 14712.
+
+commit 10bc63c911ded3f2ed72cea8190c76fe954bf582
+parent d65bee32d35cd69d6672640c5051cd64714e3d70
+author Theia <theia@mirrorborn.us>
+date 1794807831 2026-11-16
+item+ enum src/cloud.rs :: Provider :: pub enum Provider { :: A named choice named Provider. It is one of: S3; Azure; Gcs. :: signature :: 64 :: 0
+item+ function src/cloud.rs :: CloudSettings::to_lines :: pub fn to_lines(&self) -> String { :: Function CloudSettings::to_lines takes no inputs beyond the value it is called on, and gives back String. :: signature :: 119 :: 0
+item+ function src/cloud.rs :: CloudStore::new :: pub fn new(dir: PathBuf) -> CloudStore { :: Function CloudStore::new takes dir: PathBuf and gives back CloudStore. :: signature :: 428 :: 0
+item+ function src/cloud.rs :: Provider::parse :: pub fn parse(s: &str) -> Option<Provider> { :: Function Provider::parse takes s: &str and gives back Option<Provider>. :: signature :: 71 :: 0
+item+ function src/cloud.rs :: SyncState::confirmed_for :: pub fn confirmed_for(&self, dest: &str) -> HashMap<String, ConfirmedFile> { :: The confirmations that count for this destination — none, if the state was recorded against another one. :: doc comment :: 523 :: 1
+item+ function src/cloud.rs :: as_str :: pub fn as_str(&self) -> &'static str { :: Function as_str takes no inputs beyond the value it is called on, and gives back &'static str. :: signature :: 79 :: 0
+item+ function src/cloud.rs :: base64_decode :: pub fn base64_decode(text: &str) -> Option<Vec<u8>> { :: Function base64_decode takes text: &str and gives back Option<Vec<u8>>. :: signature :: 931 :: 0
+item+ function src/cloud.rs :: base64_encode :: pub fn base64_encode(data: &[u8]) -> String { :: Function base64_encode takes data: &[u8] and gives back String. :: signature :: 906 :: 0
+item+ function src/cloud.rs :: clear :: pub fn clear(&self, slug: &str) -> Result<(), String> { :: Disconnect: both files go — the state belongs to the connection it describes. The destination keeps everything it has; only the road to it is removed. :: doc comment :: 451 :: 1
+item+ function src/cloud.rs :: content_type_for :: pub fn content_type_for(path: &str) -> &'static str { :: Function content_type_for takes path: &str and gives back &'static str. :: signature :: 732 :: 0
+item+ function src/cloud.rs :: destination_id :: pub fn destination_id(&self) -> String { :: The identity of the destination the sync state belongs to. Confirmations recorded against any other destination are void: switching provider, bucket, container, or prefix starts the new destination from unconfirmed. :: doc comment :: 195 :: 1
+item+ function src/cloud.rs :: from_lines :: pub fn from_lines(text: &str) -> Option<CloudSettings> { :: Parse a `cloud.txt`. Anything short of the active provider's complete connection is not a connection — the caller treats it as unconfigured. :: doc comment :: 141 :: 1
+item+ function src/cloud.rs :: from_lines :: pub fn from_lines(text: &str) -> SyncState { :: Function from_lines takes text: &str and gives back SyncState. :: signature :: 545 :: 0
+item+ function src/cloud.rs :: load_settings :: pub fn load_settings(&self, slug: &str) -> Option<CloudSettings> { :: Function load_settings takes &self, slug: &str and gives back Option<CloudSettings>. :: signature :: 439 :: 0
+item+ function src/cloud.rs :: load_state :: pub fn load_state(&self, slug: &str) -> SyncState { :: Function load_state takes &self, slug: &str and gives back SyncState. :: signature :: 462 :: 0
+item+ function src/cloud.rs :: merge_settings :: pub fn merge_settings( existing: Option<&CloudSettings>, body: &str, ) -> Result<CloudSettings, String> { :: Merge a settings request body (the same `key=value` lines as `cloud.txt`) over the settings already held, and validate the result. The plain fields are authoritative when their line is present (an empty endpoint line means "the provider's own"); the credential lines replace only when non-empty — the editor never receives a saved credential back, so a blank from it can only mean "keep what is saved". Switching the provider line switches which connection is active; the other providers' stored fields stay in the record, unused. :: doc comment :: 226 :: 1
+item+ function src/cloud.rs :: normalize_prefix :: pub fn normalize_prefix(p: &str) -> String { :: A prefix is a folder: no leading slash, a trailing slash when it names anything. :: doc comment :: 208 :: 1
+item+ function src/cloud.rs :: record :: pub fn record(&self, slug: &str, state: &SyncState) -> Result<(), String> { :: Function record takes &self, slug: &str, state: &SyncState and gives back Result<(), String>. :: signature :: 469 :: 0
+item+ function src/cloud.rs :: report_json :: pub fn report_json(r: &CloudReport) -> String { :: Function report_json takes r: &CloudReport and gives back String. :: signature :: 594 :: 0
+item+ function src/cloud.rs :: save_settings :: pub fn save_settings(&self, slug: &str, settings: &CloudSettings) -> Result<(), String> { :: Function save_settings takes &self, slug: &str, settings: &CloudSettings and gives back Result<(), String>. :: signature :: 444 :: 0
+item+ function src/cloud.rs :: settings_json :: pub fn settings_json(settings: Option<&CloudSettings>, state: &SyncState) -> String { :: The settings as the API answers them: everything the editor needs to render the connection, and no secret — a key ID is named by its last four characters only, and a secret's presence is all that is ever said about it. :: doc comment :: 366 :: 1
+item+ function src/cloud.rs :: site_tree :: pub fn site_tree(dir: &Path, bundle: &Bundle) -> Result<Vec<TreeFile>, String> { :: The payload: the outputs build's static site for this bundle, read from the on-disk tree it generates at publish (outputs.rs is the one tree producer — this module only carries it). The tree's own `deploy.zip` is skipped: it is the tree, zipped, and would be itself twice. If the tree is missing or visibly incomplete (a bundle that predates a sync), it is generated first, the same regeneration Store::open performs. :: doc comment :: 688 :: 1
+item+ function src/cloud.rs :: sync_bundle :: pub fn sync_bundle( store: &CloudStore, bundle: &Bundle, settings: &CloudSettings, ) -> Result<CloudReport, String> { :: Sync on demand (the retry): the stored connection, the stored bundle, no re-publish. :: doc comment :: 1303 :: 1
+item+ function src/cloud.rs :: sync_if_configured :: pub fn sync_if_configured(store: &CloudStore, bundle: &Bundle) -> Option<CloudReport> { :: The publish hook, in the WordPress adapter's shape: when the bundle has a cloud connection, sync the just-committed bundle and return the report; the publish itself has already landed and is never touched by the outcome. :: doc comment :: 1273 :: 1
+item+ function src/cloud.rs :: to_lines :: pub fn to_lines(&self) -> String { :: Function to_lines takes no inputs beyond the value it is called on, and gives back String. :: signature :: 531 :: 0
+item+ function src/cloud.rs :: validate_settings :: pub fn validate_settings(s: &CloudSettings) -> Result<(), String> { :: Plain-language validation; the messages are user-facing and the settings API returns them verbatim. :: doc comment :: 275 :: 1
+item+ struct src/cloud.rs :: CloudReport :: pub struct CloudReport { :: A data shape named CloudReport. Its fields are: pub provider: Provider; pub at: u64; pub uploaded: usize; pub skipped: usize; pub failed: usize; pub failures: Vec<FileOutcome>. :: signature :: 585 :: 0
+item+ struct src/cloud.rs :: CloudSettings :: pub struct CloudSettings { :: One bundle's cloud connection, all three providers' fields in one flat record (the `cloud.txt` lines form); only the active provider's fields are read by the engine. Credentials live in `access_key_id` / `secret_access_key` (S3, GCS) and `account_key` (Azure). :: doc comment :: 96 :: 1
+item+ struct src/cloud.rs :: CloudStore :: pub struct CloudStore { :: The per-bundle cloud files, beside the bundle in the data dir: `cloud.txt` (the connection — a credential file, written mode 0600 by staged rename) and `cloud-state.txt` (the sync state). The WordPress store's shape, for the same reasons: reads hit the disk per call, so a settings change made through any door is the settings the next publish uses. :: doc comment :: 423 :: 1
+item+ struct src/cloud.rs :: ConfirmedFile :: pub struct ConfirmedFile { :: A data shape named ConfirmedFile. Its fields are: pub sha256: String; pub etag: String. :: signature :: 506 :: 0
+item+ struct src/cloud.rs :: FileOutcome :: pub struct FileOutcome { :: One failed file of a sync: its tree path and the provider's error, in the provider's words. (Successes and skips are counts on the report; failures are the per-file detail.) :: doc comment :: 579 :: 1
+item+ struct src/cloud.rs :: SyncState :: pub struct SyncState { :: A data shape named SyncState. Its fields are: pub dest: String; pub confirmed: HashMap<String, ConfirmedFile>; pub last_report: Option<CloudReport>. :: signature :: 512 :: 0
+item+ struct src/cloud.rs :: TreeFile :: pub struct TreeFile { :: One file of the deployable tree: its path inside the tree, the content type a static host serves it under, and its bytes. :: doc comment :: 675 :: 1
+item+ command src/main.rs :: --dir :: command "--dir" :: A command named --dir. The program runs it when the user types this word on the command line. :: signature :: 73 :: 0
+item+ command src/main.rs :: --help :: command "--help" :: A command named --help. The program runs it when the user types this word on the command line. :: signature :: 91 :: 0
+item+ command src/main.rs :: --host :: command "--host" :: A command named --host. The program runs it when the user types this word on the command line. :: signature :: 85 :: 0
+item+ command src/main.rs :: --port :: command "--port" :: A command named --port. The program runs it when the user types this word on the command line. :: signature :: 79 :: 0
+item+ command src/main.rs :: bucket :: command "bucket" :: A command named bucket. The program runs it when the user types this word on the command line. :: signature :: 691 :: 0
+item+ command src/main.rs :: container :: command "container" :: A command named container. The program runs it when the user types this word on the command line. :: signature :: 694 :: 0
+item+ command src/main.rs :: provider :: command "provider" :: A command named provider. The program runs it when the user types this word on the command line. :: signature :: 686 :: 0
+item+ entry-point src/main.rs :: main :: fn main() { :: The entry point: the program starts here. It reads the command line and runs the command the user named. :: signature :: 105 :: 0
+item- command src/main.rs :: --dir :: 71
+item- command src/main.rs :: --help :: 89
+item- command src/main.rs :: --host :: 83
+item- command src/main.rs :: --port :: 77
+item- entry-point src/main.rs :: main :: 103
+item+ function src/mcp.rs :: handle_mcp :: pub fn handle_mcp( stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, method: &str, headers: &HashMap<String, String>, store: &Arc<Store>, work: &Arc<WorkStore>, wp: &Arc<WpStore>, cloudstore: &Arc<CloudStore>, ) { :: Function handle_mcp takes stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, method: &str, headers: &HashMap<String, String>, store: &Arc<Store>, work: &Arc<WorkStore>, wp: &Arc<WpStore>, cloudstore: &Arc<CloudStore>, and gives back nothing; it does its work on what it is given. :: signature :: 63 :: 0
+item- function src/mcp.rs :: handle_mcp :: 62
+item+ function src/render.rs :: not_found_page :: pub fn not_found_page(what: &str) -> String { :: The 404 page, in the same quiet dress. :: doc comment :: 600 :: 1
+item+ function src/render.rs :: pdf_unavailable_page :: pub fn pdf_unavailable_page(bundle: &Bundle, file: &BundleFile) -> String { :: The PDF address, when this server has no Chromium to print with: a page that says so plainly, in the same quiet dress, and points at the page itself — which is whole, and always was the primary form. :: doc comment :: 580 :: 1
+item- function src/render.rs :: not_found_page :: 594
+item- function src/render.rs :: pdf_unavailable_page :: 574
+quality 56 13 0 0
+fncount 440
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 385 blank 0 comment 0 code 385
+stat Markdown files 3 total 722 blank 0 comment 0 code 722
+stat Rust files 17 total 13113 blank 0 comment 0 code 13113
+stat Shell files 3 total 446 blank 0 comment 0 code 446
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Theia <theia@mirrorborn.us> commits 10
+Commit 9a6ff539107b by Emise <emise@localhost> on 2026-11-16 (EE 0).
+
+Subject: Feeds, finished: full content + source:markdown in every item, a site-wide /rss.xml, autodiscovery, WebSub
+
+Public items: 17 added, 12 removed, 0 changed. Dependencies did not change. Code lines after this commit: 15766.
+
+commit 9a6ff539107b7d77c19bdcd10b120e387da2b19d
+parent 10bc63c911ded3f2ed72cea8190c76fe954bf582
+author Emise <emise@localhost>
+date 1794808331 2026-11-16
+item+ command src/main.rs :: bucket :: command "bucket" :: A command named bucket. The program runs it when the user types this word on the command line. :: signature :: 701 :: 0
+item+ command src/main.rs :: container :: command "container" :: A command named container. The program runs it when the user types this word on the command line. :: signature :: 704 :: 0
+item+ command src/main.rs :: provider :: command "provider" :: A command named provider. The program runs it when the user types this word on the command line. :: signature :: 696 :: 0
+item- command src/main.rs :: bucket :: 691
+item- command src/main.rs :: container :: 694
+item- command src/main.rs :: provider :: 686
+item+ function src/render.rs :: index_page :: pub fn index_page(bundle: &Bundle, base: &str) -> String { :: The bundle index: `/b/<slug>/`. A tracklist under the bundle's own self-description — the site is generated from the bundle alone. :: doc comment :: 374 :: 1
+item+ function src/render.rs :: integrate_page :: pub fn integrate_page() -> String { :: The ways-to-use-it page: `/integrate`. A new writer meets the editor first; this page answers the next question — where a bundle can go. Four doors, in order: the reader's own LLM over MCP, their WordPress, their own hosting, and the edit.phext.io vault for drafts that should travel with them. It closes with one sentence of kin for tluf.org. It is kept by the Pencil Puffball, worn once as a round badge in the opening — inside the hairline ring, the artwork's cream ground reads deliberately in both themes. :: doc comment :: 535 :: 1
+item+ function src/render.rs :: not_found_page :: pub fn not_found_page(what: &str) -> String { :: The 404 page, in the same quiet dress. :: doc comment :: 620 :: 1
+item+ function src/render.rs :: pdf_unavailable_page :: pub fn pdf_unavailable_page(bundle: &Bundle, file: &BundleFile) -> String { :: The PDF address, when this server has no Chromium to print with: a page that says so plainly, in the same quiet dress, and points at the page itself — which is whole, and always was the primary form. :: doc comment :: 600 :: 1
+item+ function src/render.rs :: reading_page :: pub fn reading_page(bundle: &Bundle, file: &BundleFile, base: &str) -> String { :: One file's reading view: `/b/<slug>/<path>` (extension dropped). A printed page: title, rule, body, neighbours, colophon. :: doc comment :: 448 :: 1
+item- function src/render.rs :: index_page :: 357
+item- function src/render.rs :: integrate_page :: 515
+item- function src/render.rs :: not_found_page :: 600
+item- function src/render.rs :: pdf_unavailable_page :: 580
+item- function src/render.rs :: reading_page :: 430
+item+ const src/rss.rs :: MAX_FEED_ITEMS :: pub const MAX_FEED_ITEMS: usize = 25; :: Items in one bundle's feed. :: doc comment :: 69 :: 1
+item+ const src/rss.rs :: MAX_SITE_FEED_ITEMS :: pub const MAX_SITE_FEED_ITEMS: usize = 50; :: Items in the site-wide feed. :: doc comment :: 71 :: 1
+item+ function src/rss.rs :: feed_xml :: pub fn feed_xml(bundle: &Bundle, base: &str) -> String { :: The bundle's feed. `base` is the site's public origin with no trailing slash (e.g. `https://md.phext.io`); item links are built from it so feed readers land on real addresses. :: doc comment :: 252 :: 1
+item+ function src/rss.rs :: long_date :: pub fn long_date(unix: u64) -> String { :: Format a Unix timestamp as a long human date: `15 November 2026`. :: doc comment :: 98 :: 1
+item+ function src/rss.rs :: ping_hub :: pub fn ping_hub(bundle: &Bundle) { :: Announce a commit to the WebSub hub, if one is configured: the bundle's feed and the site-wide feed both changed. Called from the store's commit point (publish, MCP publish, and restore alike), after the commit has landed and the outputs are built. A detached thread and a swallowed error: the hub's health is never the publisher's problem. :: doc comment :: 308 :: 1
+item+ function src/rss.rs :: rfc822 :: pub fn rfc822(unix: u64) -> String { :: Format a Unix timestamp as an RFC 822 date in GMT: `Sat, 15 Nov 2026 22:20:00 GMT`. :: doc comment :: 79 :: 1
+item+ function src/rss.rs :: site_feed_xml :: pub fn site_feed_xml(bundles: &[&Bundle], base: &str) -> String { :: The site-wide feed: the items of every published bundle on the instance, newest first. It lives only on the live instance — the static-site download is one bundle's artifact and carries that bundle's own feed, never this one. :: doc comment :: 282 :: 1
+item+ function src/rss.rs :: websub_hub :: pub fn websub_hub() -> Option<&'static str> { :: The configured WebSub hub, if any: `MDWIZ_WEBSUB_HUB`, read once at first use. Unset or empty means no hub — feeds carry no hub link and commits ping nothing. :: doc comment :: 125 :: 1
+item- function src/rss.rs :: feed_xml :: 67
+item- function src/rss.rs :: long_date :: 40
+item- function src/rss.rs :: rfc822 :: 21
+item+ function src/store.rs :: site_file :: pub fn site_file(&self, slug: &str, rel: &str) -> Option<Vec<u8>> { :: One file of a bundle's derived outputs (see outputs.rs), read from `<slug>/site/`. `rel` must be a path the caller has already validated as bundle-shaped (no `..`, no vault) — the outputs routes only ever pass the request path itself, after the same checks the bundle routes apply. :: doc comment :: 451 :: 1
+item- function src/store.rs :: site_file :: 446
+quality 65 13 0 0
+fncount 475
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 386 blank 0 comment 0 code 386
+stat Markdown files 3 total 743 blank 0 comment 0 code 743
+stat Rust files 17 total 14099 blank 0 comment 0 code 14099
+stat Shell files 3 total 492 blank 0 comment 0 code 492
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author+ Emise <emise@localhost>
+Commit 16ec095a71c5 by Emise <emise@phext.io> on 2026-11-16 (EE 0).
+
+Subject: QA loop, pass 1 (fixes I): the vault leaves no public artifact; one slug, one key
+
+Public items: 42 added, 42 removed, 0 changed. Dependencies did not change. Code lines after this commit: 16298.
+
+commit 16ec095a71c5fdcd94866572e7e46019885d7a30
+parent 9a6ff539107b7d77c19bdcd10b120e387da2b19d
+author Emise <emise@phext.io>
+date 1794808476 2026-11-16
+item+ const src/bundle.rs :: RESERVED_SLUGS :: pub const RESERVED_SLUGS: &[&str] = &[ "api", "b", "about", "new", "edit", "admin", "feed", "feed.xml", "rss", "rss.xml", "sitemap.xml", "robots.txt", "favicon.ico", "favicon.svg", "healthz", "static", "assets", "index", "index.html", ]; :: Names that would collide with this service's own routes or files, now or plausibly later. :: doc comment :: 328 :: 1
+item+ function src/bundle.rs :: ParsedBundle::file :: pub fn file(&self, path: &str) -> Option<&BundleFile> { :: Function ParsedBundle::file takes &self, path: &str and gives back Option<&BundleFile>. :: signature :: 62 :: 0
+item+ function src/bundle.rs :: build_zip :: pub fn build_zip(files: &[BundleFile]) -> Result<Vec<u8>, String> { :: Serialize files back into a bundle archive — the inverse of parse_bundle, used for working copies (work.rs). Entries are stored, never deflated, in path order, so the bytes are deterministic for a given file set: the same discipline the editor's hand-rolled writer keeps. :: doc comment :: 207 :: 1
+item+ function src/bundle.rs :: bundle_title :: pub fn bundle_title(parsed: &ParsedBundle, slug: &str) -> String { :: The bundle's title, from the bundle alone: the root index's first line (its incipit), else the slug. No app-side document structure exists to ask instead. :: doc comment :: 294 :: 1
+item+ function src/bundle.rs :: constant_time_eq :: pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool { :: Constant-time equality for key hashes, so a wrong-key probe learns nothing from timing. :: doc comment :: 348 :: 1
+item+ function src/bundle.rs :: incipit :: pub fn incipit(text: &str) -> Option<String> { :: A file's incipit: its first heading if it opens with one, else its first non-empty line, lightly stripped of markdown furniture. The sidebar, the tracklist, prev/next links, and feeds all name a file by its incipit — a file's display title derives from its own first line, never from a name it was required to have. :: doc comment :: 235 :: 1
+item+ function src/bundle.rs :: is_markdown_path :: pub fn is_markdown_path(path: &str) -> bool { :: Function is_markdown_path takes path: &str and gives back bool. :: signature :: 67 :: 0
+item+ function src/bundle.rs :: is_root_index :: pub fn is_root_index(path: &str) -> bool { :: Is this the bundle's root self-description file? :: doc comment :: 263 :: 1
+item+ function src/bundle.rs :: is_vault_path :: pub fn is_vault_path(path: &str) -> bool { :: The vault is the bundle's memory: `vault/` holds what was put away. Vault paths are never served, listed, or fed — the vault is private by structure, like a draft. :: doc comment :: 258 :: 1
+item+ function src/bundle.rs :: markdown_stem :: pub fn markdown_stem(path: &str) -> Option<String> { :: Strip the markdown extension from a path (`docs/guide.md` → `docs/guide`), or return None when the path is not markdown. :: doc comment :: 74 :: 1
+item+ function src/bundle.rs :: new_edit_key :: pub fn new_edit_key() -> std::io::Result<String> { :: A fresh edit key: 32 bytes from the kernel's random source, hex. (phext-lattice draws on `getrandom` for the same job; reading /dev/urandom is the std-only equivalent on the hosts this runs on.) :: doc comment :: 362 :: 1
+item+ function src/bundle.rs :: ordered_files :: pub fn ordered_files(parsed: &ParsedBundle) -> Vec<&BundleFile> { :: Bundle order — the order the sidebar, the tracklist, and prev/next all walk: the root index first (index.md ahead of README.md when a bundle somehow holds both), then every other file by path. Vault files are excluded; they are not part of the published order. :: doc comment :: 271 :: 1
+item+ function src/bundle.rs :: parse_bundle :: pub fn parse_bundle(zip_bytes: Vec<u8>) -> Result<ParsedBundle, String> { :: Parse and validate a bundle zip. Errors are plain-language strings the publish API returns verbatim. :: doc comment :: 108 :: 1
+item+ function src/bundle.rs :: parse_working :: pub fn parse_working(zip_bytes: Vec<u8>) -> Result<ParsedBundle, String> { :: Parse a working-copy archive (see work.rs): the same hygiene and caps as a published bundle, but a draft may legitimately hold no markdown yet — the publish gate, not the draft, enforces that. :: doc comment :: 115 :: 1
+item+ function src/bundle.rs :: sha256_hex :: pub fn sha256_hex(bytes: &[u8]) -> String { :: SHA-256 hex of a byte string — edit keys are stored only as this. :: doc comment :: 335 :: 1
+item+ function src/bundle.rs :: valid_bundle_path :: pub fn valid_bundle_path(path: &str) -> bool { :: Path hygiene for one zip entry name. A path is an address, and an address must stay inside the bundle: no absolute paths, no `..`, no backslashes, no empty or `.` segments, no control characters. :: doc comment :: 88 :: 1
+item+ function src/bundle.rs :: valid_slug :: pub fn valid_slug(slug: &str) -> bool { :: Slugs are the bundle's public name: `md.phext.io/b/<slug>/`. Lowercase letters, digits, and hyphens; 1–64 chars; must start and end with a letter or digit. :: doc comment :: 308 :: 1
+item- const src/bundle.rs :: RESERVED_SLUGS :: 305
+item- function src/bundle.rs :: ParsedBundle::file :: 53
+item- function src/bundle.rs :: build_zip :: 184
+item- function src/bundle.rs :: bundle_title :: 271
+item- function src/bundle.rs :: constant_time_eq :: 325
+item- function src/bundle.rs :: incipit :: 212
+item- function src/bundle.rs :: is_markdown_path :: 58
+item- function src/bundle.rs :: is_root_index :: 240
+item- function src/bundle.rs :: is_vault_path :: 235
+item- function src/bundle.rs :: markdown_stem :: 65
+item- function src/bundle.rs :: new_edit_key :: 339
+item- function src/bundle.rs :: ordered_files :: 248
+item- function src/bundle.rs :: parse_bundle :: 99
+item- function src/bundle.rs :: parse_working :: 106
+item- function src/bundle.rs :: sha256_hex :: 312
+item- function src/bundle.rs :: valid_bundle_path :: 79
+item- function src/bundle.rs :: valid_slug :: 285
+item+ command src/main.rs :: bucket :: command "bucket" :: A command named bucket. The program runs it when the user types this word on the command line. :: signature :: 710 :: 0
+item+ command src/main.rs :: container :: command "container" :: A command named container. The program runs it when the user types this word on the command line. :: signature :: 713 :: 0
+item+ command src/main.rs :: provider :: command "provider" :: A command named provider. The program runs it when the user types this word on the command line. :: signature :: 705 :: 0
+item- command src/main.rs :: bucket :: 701
+item- command src/main.rs :: container :: 704
+item- command src/main.rs :: provider :: 696
+item+ enum src/store.rs :: PublishError :: pub enum PublishError { :: A named choice named PublishError. It is one of: Invalid; WrongKey; NoPrevious; Stale; Io. :: signature :: 125 :: 0
+item+ enum src/store.rs :: PublishOutcome :: pub enum PublishOutcome { :: A named choice named PublishOutcome. It is one of: Created; Replaced. :: signature :: 117 :: 0
+item+ function src/store.rs :: Store::open :: pub fn open(dir: PathBuf) -> std::io::Result<Store> { :: Open the store at `dir`, loading every committed bundle. Unparseable or torn directories are skipped with a note on stderr — an uncommitted state is not a state. :: doc comment :: 177 :: 1
+item+ function src/store.rs :: clean_changed_line :: pub fn clean_changed_line(s: &str) -> Option<String> { :: Sanitize a "what changed?" line: one line, printable, capped. :: doc comment :: 158 :: 1
+item+ function src/store.rs :: count :: pub fn count(&self) -> usize { :: Function count takes no inputs beyond the value it is called on, and gives back usize. :: signature :: 230 :: 0
+item+ function src/store.rs :: get :: pub fn get(&self, slug: &str) -> Option<Arc<Bundle>> { :: Function get takes &self, slug: &str and gives back Option<Arc<Bundle>>. :: signature :: 217 :: 0
+item+ function src/store.rs :: has_previous :: pub fn has_previous(&self, slug: &str) -> bool { :: Whether a previous published version survives for this slug. :: doc comment :: 235 :: 1
+item+ function src/store.rs :: list :: pub fn list(&self) -> Vec<Arc<Bundle>> { :: Every published bundle, ordered by slug — the MCP `list_bundles` surface. :: doc comment :: 223 :: 1
+item+ function src/store.rs :: publish :: pub fn publish( &self, slug: &str, zip_bytes: Vec<u8>, supplied_key: Option<&str>, changed: Option<String>, ) -> Result<PublishOutcome, PublishError> { :: Publish a bundle. `supplied_key` is required iff the slug already exists. The whole operation is: verify in memory, check the key, preserve the current as previous, stage + sync + rename + sync, swap the Arc. :: doc comment :: 255 :: 1
+item+ function src/store.rs :: publish_from_draft :: pub fn publish_from_draft( &self, slug: &str, zip_bytes: Vec<u8>, supplied_key: Option<&str>, key_sha256: String, base_version: u64, changed: Option<String>, ) -> Result<Arc<Bundle>, PublishError> { :: Publish a working copy's archive, checked against the version the draft was based on — the check and the commit under the slug's one lock, so a web publish landing between the draft's own check and its commit cannot be silently overwritten (nor overwrite the draft's commit). A first publish (base 0) goes through the issued-key path — the draft minted the slug's key when it was opened; a re-publish goes through the ordinary key-checked path. :: doc comment :: 390 :: 1
+item+ function src/store.rs :: restore :: pub fn restore(&self, slug: &str, supplied_key: Option<&str>) -> Result<Arc<Bundle>, PublishError> { :: Restore the previous published version — the reversibility that replaces confirmation. Runs the same commit path with the previous bytes and the previous meta (its own version, date, and change line come back with it), after preserving the current state into `prev/`, so a restore is itself reversible. :: doc comment :: 423 :: 1
+item+ function src/store.rs :: site_file :: pub fn site_file(&self, slug: &str, rel: &str) -> Option<Vec<u8>> { :: One file of a bundle's derived outputs (see outputs.rs), read from `<slug>/site/`. `rel` must be a path the caller has already validated as bundle-shaped (no `..`, no vault) — the outputs routes only ever pass the request path itself, after the same checks the bundle routes apply. :: doc comment :: 529 :: 1
+item- enum src/store.rs :: PublishError :: 117
+item- enum src/store.rs :: PublishOutcome :: 109
+item- function src/store.rs :: Store::open :: 166
+item- function src/store.rs :: clean_changed_line :: 147
+item- function src/store.rs :: count :: 218
+item- function src/store.rs :: get :: 205
+item- function src/store.rs :: has_previous :: 223
+item- function src/store.rs :: list :: 211
+item- function src/store.rs :: publish :: 231
+item- function src/store.rs :: publish_with_issued_key :: 306
+item- function src/store.rs :: restore :: 351
+item- function src/store.rs :: site_file :: 451
+item+ function src/work.rs :: WorkStore::open :: pub fn open(dir: PathBuf) -> std::io::Result<WorkStore> { :: Open the working-copy store at `dir`, loading every persisted draft. Unparseable work directories are skipped with a note — an uncommitted draft is not a draft. :: doc comment :: 165 :: 1
+item+ function src/work.rs :: diverged :: pub fn diverged(store: &Store, slug: &str, copy: &WorkingCopy) -> bool { :: Does this draft differ from what's published? The three-state word (Drafting / Current / Diverged) rests on this comparison. :: doc comment :: 130 :: 1
+item+ function src/work.rs :: get :: pub fn get(&self, slug: &str) -> Option<Arc<Mutex<WorkingCopy>>> { :: Function get takes &self, slug: &str and gives back Option<Arc<Mutex<WorkingCopy>>>. :: signature :: 195 :: 0
+item+ function src/work.rs :: open_or_seed :: pub fn open_or_seed( &self, store: &Store, slug: &str, supplied_key: Option<&str>, ) -> Result<OpenedCopy, WorkError> { :: Open the working copy for `slug`, seeding or minting it when none exists yet. Seeding from a published bundle requires the bundle's edit key; minting for a fresh slug issues the key. An existing copy always requires its key. :: doc comment :: 203 :: 1
+item+ function src/work.rs :: publish :: pub fn publish( &self, store: &Store, slug: &str, supplied_key: Option<&str>, changed: Option<String>, ) -> Result<PublishedInfo, WorkError> { :: Commit the slug's working copy through the store's own publish path — the same gate and the same atomic swap as a web release. Refuses when the published bundle has moved past the draft's base version. :: doc comment :: 331 :: 1
+item+ function src/work.rs :: write_file :: pub fn write_file( &self, store: &Store, slug: &str, path: &str, content: &[u8], supplied_key: Option<&str>, ) -> Result<WriteInfo, WorkError> { :: Create or replace one file in the slug's working copy, opening the copy first when needed, and persist the draft before returning — a write that answered is a write that survives a restart. :: doc comment :: 270 :: 1
+item+ struct src/work.rs :: OpenedCopy :: pub struct OpenedCopy { :: The result of opening a working copy. :: doc comment :: 114 :: 1
+item+ struct src/work.rs :: PublishedInfo :: pub struct PublishedInfo { :: A data shape named PublishedInfo. Its fields are: pub version: u64; pub published_at: u64; pub files: Vec<String>. :: signature :: 150 :: 0
+item+ struct src/work.rs :: WorkStore :: pub struct WorkStore { :: A data shape named WorkStore. The scanner did not read its fields. :: signature :: 156 :: 0
+item+ struct src/work.rs :: WriteInfo :: pub struct WriteInfo { :: A data shape named WriteInfo. Its fields are: pub files: usize; pub base_version: u64; pub diverged: bool; pub minted_key: Option<String>. :: signature :: 121 :: 0
+item- function src/work.rs :: WorkStore::open :: 164
+item- function src/work.rs :: diverged :: 129
+item- function src/work.rs :: get :: 194
+item- function src/work.rs :: open_or_seed :: 202
+item- function src/work.rs :: publish :: 330
+item- function src/work.rs :: write_file :: 269
+item- struct src/work.rs :: OpenedCopy :: 113
+item- struct src/work.rs :: PublishedInfo :: 149
+item- struct src/work.rs :: WorkStore :: 155
+item- struct src/work.rs :: WriteInfo :: 120
+quality 70 13 0 0
+fncount 489
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 386 blank 0 comment 0 code 386
+stat Markdown files 3 total 743 blank 0 comment 0 code 743
+stat Rust files 17 total 14611 blank 0 comment 0 code 14611
+stat Shell files 3 total 512 blank 0 comment 0 code 512
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Emise <emise@phext.io> commits 2
+Commit bf8188aa12d2 by Emise <emise@phext.io> on 2026-11-16 (EE 0).
+
+Subject: QA loop, pass 1 (fixes II): destinations, schemes, and input bounds
+
+Public items: 28 added, 28 removed, 0 changed. Dependencies did not change. Code lines after this commit: 16472.
+
+commit bf8188aa12d25ee3e85d1bad059ffd8ffa97feed
+parent 16ec095a71c5fdcd94866572e7e46019885d7a30
+author Emise <emise@phext.io>
+date 1794808476 2026-11-16
+item+ function src/http.rs :: html_escape :: pub fn html_escape(s: &str) -> String { :: HTML-escape text for interpolation into the page templates. :: doc comment :: 327 :: 1
+item+ function src/http.rs :: json_escape :: pub fn json_escape(s: &str) -> String { :: Minimal JSON string escaping for the hand-formatted API responses (the lattice formats JSON with serde; this service's responses are small and fixed-shape, so they are formatted directly). :: doc comment :: 310 :: 1
+item+ function src/http.rs :: percent_decode :: pub fn percent_decode(s: &str) -> String { :: Percent-decode a URL path segment string. `+` is left alone (it is a literal plus in a path, not a space). Invalid sequences pass through unchanged; the caller's path rules reject anything odd. :: doc comment :: 362 :: 1
+item+ function src/http.rs :: read_body :: pub fn read_body( reader: &mut BufReader<TcpStream>, headers: &HashMap<String, String>, cap: usize, ) -> Option<Vec<u8>> { :: Read a request body as bytes, up to `cap`. Returns `None` when the declared length exceeds the cap (the caller answers 413). The lattice reads bodies as lossy text; bundles are binary, so this service reads bytes — same Content-Length discipline. :: doc comment :: 200 :: 1
+item+ function src/http.rs :: response_bytes :: pub fn response_bytes( status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, extra_headers: &str, ) -> Vec<u8> { :: Build a full response — the lattice's `response_bytes`: ETag and 304 handling for the cacheable classes, security headers on everything, `Connection: close`. :: doc comment :: 223 :: 1
+item+ function src/http.rs :: send_redirect :: pub fn send_redirect(stream: &mut TcpStream, location: &str, req_headers: &HashMap<String, String>) { :: Function send_redirect takes stream: &mut TcpStream, location: &str, req_headers: &HashMap<String, String> and gives back nothing; it does its work on what it is given. :: signature :: 292 :: 0
+item+ function src/http.rs :: send_response :: pub fn send_response( stream: &mut TcpStream, status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, ) { :: Function send_response takes stream: &mut TcpStream, status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, and gives back nothing; it does its work on what it is given. :: signature :: 265 :: 0
+item+ function src/http.rs :: send_response_extra :: pub fn send_response_extra( stream: &mut TcpStream, status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, extra_headers: &str, ) { :: Function send_response_extra takes stream: &mut TcpStream, status: u16, content_type: &str, body: &[u8], class: CacheClass, req_headers: &HashMap<String, String>, head_only: bool, extra_headers: &str, and gives back nothing; it does its work on what it is given. :: signature :: 277 :: 0
+item+ function src/http.rs :: xml_escape :: pub fn xml_escape(s: &str) -> String { :: XML-escape text for the RSS feed (same five characters as HTML, without the apostrophe form XML parsers also accept). :: doc comment :: 344 :: 1
+item- function src/http.rs :: html_escape :: 303
+item- function src/http.rs :: json_escape :: 286
+item- function src/http.rs :: percent_decode :: 338
+item- function src/http.rs :: read_body :: 176
+item- function src/http.rs :: response_bytes :: 199
+item- function src/http.rs :: send_redirect :: 268
+item- function src/http.rs :: send_response :: 241
+item- function src/http.rs :: send_response_extra :: 253
+item- function src/http.rs :: xml_escape :: 320
+item+ const src/render.rs :: QUIET_LINE :: pub const QUIET_LINE: &str = "Flat files are a fine start. When you want \ addresses in eleven dimensions, try <a href=\"https://edit.phext.io\">edit.phext.io</a>."; :: The quiet suggestion — it lives in exactly two places: the editor's footer and the bundle index page's footer. :: doc comment :: 379 :: 1
+item+ const src/render.rs :: SITE_CSS :: pub const SITE_CSS: &str = r#" :root { :: The shared stylesheet: quiet, editorial, paper and ink with one deep-indigo accent. System serif for display and body, system sans for the small chrome, mono for addresses. No webfonts, no requests — the page is the whole of it. Dark is the same printed page at night: same serif, the one accent lifted, paper gone deep and warm, ink gone soft. :: doc comment :: 222 :: 1
+item+ const src/render.rs :: THEME_SNIPPET :: pub const THEME_SNIPPET: &str = r#"(function () { :: Theme resolution, run before first paint on every published page — the same snippet the editor carries in its head. The reader's stored choice ("mdwiz.theme", set by the editor's toggle on this origin) wins; otherwise the OS preference; otherwise light. The stylesheet below also carries a no-JS fallback keyed on the media query alone. :: doc comment :: 207 :: 1
+item+ function src/render.rs :: first_heading :: pub fn first_heading(md: &str) -> Option<String> { :: The first `# heading` of a markdown text, for page titles. :: doc comment :: 175 :: 1
+item+ function src/render.rs :: index_page :: pub fn index_page(bundle: &Bundle, base: &str) -> String { :: The bundle index: `/b/<slug>/`. A tracklist under the bundle's own self-description — the site is generated from the bundle alone. :: doc comment :: 426 :: 1
+item+ function src/render.rs :: integrate_page :: pub fn integrate_page() -> String { :: The ways-to-use-it page: `/integrate`. A new writer meets the editor first; this page answers the next question — where a bundle can go. Four doors, in order: the reader's own LLM over MCP, their WordPress, their own hosting, and the edit.phext.io vault for drafts that should travel with them. It closes with one sentence of kin for tluf.org. It is kept by the Pencil Puffball, worn once as a round badge in the opening — inside the hairline ring, the artwork's cream ground reads deliberately in both themes. :: doc comment :: 587 :: 1
+item+ function src/render.rs :: not_found_page :: pub fn not_found_page(what: &str) -> String { :: The 404 page, in the same quiet dress. :: doc comment :: 672 :: 1
+item+ function src/render.rs :: pdf_unavailable_page :: pub fn pdf_unavailable_page(bundle: &Bundle, file: &BundleFile) -> String { :: The PDF address, when this server has no Chromium to print with: a page that says so plainly, in the same quiet dress, and points at the page itself — which is whole, and always was the primary form. :: doc comment :: 652 :: 1
+item+ function src/render.rs :: reading_page :: pub fn reading_page(bundle: &Bundle, file: &BundleFile, base: &str) -> String { :: One file's reading view: `/b/<slug>/<path>` (extension dropped). A printed page: title, rule, body, neighbours, colophon. :: doc comment :: 500 :: 1
+item+ function src/render.rs :: version_line :: pub fn version_line(bundle: &Bundle) -> String { :: `Version 3 · (Your Version) · updated 15 November 2026`, plus the release's change line when one was given. :: doc comment :: 384 :: 1
+item- const src/render.rs :: QUIET_LINE :: 327
+item- const src/render.rs :: SITE_CSS :: 170
+item- const src/render.rs :: THEME_SNIPPET :: 155
+item- function src/render.rs :: first_heading :: 123
+item- function src/render.rs :: index_page :: 374
+item- function src/render.rs :: integrate_page :: 535
+item- function src/render.rs :: not_found_page :: 620
+item- function src/render.rs :: pdf_unavailable_page :: 600
+item- function src/render.rs :: reading_page :: 448
+item- function src/render.rs :: version_line :: 332
+item+ function src/wordpress.rs :: base64_encode :: pub fn base64_encode(bytes: &[u8]) -> String { :: Function base64_encode takes bytes: &[u8] and gives back String. :: signature :: 897 :: 0
+item+ function src/wordpress.rs :: clean_user :: pub fn clean_user(raw: &str) -> Result<String, String> { :: Function clean_user takes raw: &str and gives back Result<String, String>. :: signature :: 496 :: 0
+item+ function src/wordpress.rs :: json_string_field :: pub fn json_string_field(body: &str, key: &str) -> Option<String> { :: One string field from a flat JSON object — the shape of the settings request body the editor sends. Same scanner; the body is an object, so its fields are top-level by construction. :: doc comment :: 891 :: 1
+item+ function src/wordpress.rs :: publishable_markdown :: pub fn publishable_markdown(bundle: &Bundle) -> Vec<(String, String, String)> { :: The files a publish sends to WordPress: the bundle's markdown, in bundle order, the vault excluded (bundle order already excludes it). Carried files (images and the like) are not posts. :: doc comment :: 509 :: 1
+item+ function src/wordpress.rs :: sync_bundle :: pub fn sync_bundle(wp: &WpStore, bundle: &Bundle, settings: &WpSettings) -> SyncReport { :: Sync a bundle to its WordPress site, if one is connected. Returns the report, which is also persisted with the state. The mapping is saved after every file WordPress answers for, so a crash mid-sync cannot make the next run create a duplicate of a post this run already created. :: doc comment :: 547 :: 1
+item+ function src/wordpress.rs :: sync_if_configured :: pub fn sync_if_configured(wp: &WpStore, bundle: &Bundle) -> Option<SyncReport> { :: The push that rides a publish — the web release, an MCP publish, and a restore all ride the same hook. A restore is a publish of the older state: it changes what is published, and WordPress follows the published state — the bundle is the source of truth either way. Runs only when a connection is saved for the bundle, and never fails the publish it rides: the sync records its own failures per file. :: doc comment :: 599 :: 1
+item+ function src/wordpress.rs :: top_level_string :: pub fn top_level_string(json: &str, key: &str) -> Option<String> { :: A top-level string field, unescaped. :: doc comment :: 877 :: 1
+item+ function src/wordpress.rs :: top_level_u64 :: pub fn top_level_u64(json: &str, key: &str) -> Option<u64> { :: A top-level unsigned-integer field. :: doc comment :: 883 :: 1
+item+ function src/wordpress.rs :: wp_slug_for :: pub fn wp_slug_for(path: &str) -> String { :: `essays/one.md` -> `essays-one`: the whole stem, dashes for slashes, so two files in different folders never collide on a WordPress slug. :: doc comment :: 527 :: 1
+item- function src/wordpress.rs :: base64_encode :: 839
+item- function src/wordpress.rs :: clean_user :: 444
+item- function src/wordpress.rs :: json_string_field :: 833
+item- function src/wordpress.rs :: publishable_markdown :: 457
+item- function src/wordpress.rs :: sync_bundle :: 495
+item- function src/wordpress.rs :: sync_if_configured :: 547
+item- function src/wordpress.rs :: top_level_string :: 819
+item- function src/wordpress.rs :: top_level_u64 :: 825
+item- function src/wordpress.rs :: wp_slug_for :: 475
+quality 71 13 0 0
+fncount 491
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 386 blank 0 comment 0 code 386
+stat Markdown files 3 total 743 blank 0 comment 0 code 743
+stat Rust files 17 total 14785 blank 0 comment 0 code 14785
+stat Shell files 3 total 512 blank 0 comment 0 code 512
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Emise <emise@phext.io> commits 3
+Commit 649a005793d8 by Emise <emise@phext.io> on 2026-11-16 (EE 0).
+
+Subject: Complexity relocation: the plumbing moves behind Settings
+
+Public items: 2 added, 2 removed, 0 changed. Dependencies did not change. Code lines after this commit: 16510.
+
+commit 649a005793d8e35305b3f53f68bf9eea5d947ed2
+parent bf8188aa12d25ee3e85d1bad059ffd8ffa97feed
+author Emise <emise@phext.io>
+date 1794807961 2026-11-16
+item+ function src/render.rs :: not_found_page :: pub fn not_found_page(what: &str) -> String { :: The 404 page, in the same quiet dress. :: doc comment :: 679 :: 1
+item+ function src/render.rs :: pdf_unavailable_page :: pub fn pdf_unavailable_page(bundle: &Bundle, file: &BundleFile) -> String { :: The PDF address, when this server has no Chromium to print with: a page that says so plainly, in the same quiet dress, and points at the page itself — which is whole, and always was the primary form. :: doc comment :: 659 :: 1
+item- function src/render.rs :: not_found_page :: 672
+item- function src/render.rs :: pdf_unavailable_page :: 652
+quality 71 13 0 0
+fncount 491
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 386 blank 0 comment 0 code 386
+stat Markdown files 3 total 758 blank 0 comment 0 code 758
+stat Rust files 17 total 14797 blank 0 comment 0 code 14797
+stat Shell files 3 total 523 blank 0 comment 0 code 523
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Emise <emise@phext.io> commits 4
+Commit a6e0a9b671db by Emise <emise@phext.io> on 2026-11-16 (EE 0).
+
+Subject: Parity W13: the account door lives in Settings now
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 16514.
+
+commit a6e0a9b671db69fe76f171e3131c7a43756bf901
+parent 649a005793d8e35305b3f53f68bf9eea5d947ed2
+author Emise <emise@phext.io>
+date 1794808044 2026-11-16
+quality 71 13 0 0
+fncount 491
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 390 blank 0 comment 0 code 390
+stat Markdown files 3 total 758 blank 0 comment 0 code 758
+stat Rust files 17 total 14797 blank 0 comment 0 code 14797
+stat Shell files 3 total 523 blank 0 comment 0 code 523
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Emise <emise@phext.io> commits 5
+Commit e7dcfa735bc7 by Emise <emise@phext.io> on 2026-11-16 (EE 0).
+
+Subject: Screenshot: the cloud panel in its Settings home
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 16514.
+
+commit e7dcfa735bc718d9ee4b4f723ed4d8c0b02dc8f2
+parent a6e0a9b671db69fe76f171e3131c7a43756bf901
+author Emise <emise@phext.io>
+date 1794808528 2026-11-16
+quality 71 13 0 0
+fncount 491
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 390 blank 0 comment 0 code 390
+stat Markdown files 3 total 758 blank 0 comment 0 code 758
+stat Rust files 17 total 14797 blank 0 comment 0 code 14797
+stat Shell files 3 total 523 blank 0 comment 0 code 523
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Emise <emise@phext.io> commits 6
+Commit d54da79aa20c by Theia <theia@mirrorborn.us> on 2026-11-16 (EE 0).
+
+Subject: Keep private: a per-file mark that holds a file out of the publication
+
+Public items: 16 added, 15 removed, 0 changed. Dependencies did not change. Code lines after this commit: 16872.
+
+commit d54da79aa20cef50ee820f1d600779a84d1fce4b
+parent e7dcfa735bc718d9ee4b4f723ed4d8c0b02dc8f2
+author Theia <theia@mirrorborn.us>
+date 1794808643 2026-11-16
+item+ enum src/work.rs :: WorkError :: pub enum WorkError { :: A named choice named WorkError. It is one of: WrongKey; NoWorkingCopy; Invalid; Stale; Io. :: signature :: 92 :: 0
+item+ function src/work.rs :: WorkStore::open :: pub fn open(dir: PathBuf) -> std::io::Result<WorkStore> { :: Open the working-copy store at `dir`, loading every persisted draft. Unparseable work directories are skipped with a note — an uncommitted draft is not a draft. :: doc comment :: 193 :: 1
+item+ function src/work.rs :: WorkingCopy::file :: pub fn file(&self, path: &str) -> Option<&BundleFile> { :: Function WorkingCopy::file takes &self, path: &str and gives back Option<&BundleFile>. :: signature :: 73 :: 0
+item+ function src/work.rs :: diverged :: pub fn diverged(store: &Store, slug: &str, copy: &WorkingCopy) -> bool { :: Does this draft differ from what's published? The three-state word (Drafting / Current / Diverged) rests on this comparison. The comparison is against the publishable set: a file marked keep-private is not a difference from the published bundle — it is deliberately not in it. :: doc comment :: 154 :: 1
+item+ function src/work.rs :: get :: pub fn get(&self, slug: &str) -> Option<Arc<Mutex<WorkingCopy>>> { :: Function get takes &self, slug: &str and gives back Option<Arc<Mutex<WorkingCopy>>>. :: signature :: 223 :: 0
+item+ function src/work.rs :: is_private :: pub fn is_private(&self, path: &str) -> bool { :: Function is_private takes &self, path: &str and gives back bool. :: signature :: 77 :: 0
+item+ function src/work.rs :: open_or_seed :: pub fn open_or_seed( &self, store: &Store, slug: &str, supplied_key: Option<&str>, ) -> Result<OpenedCopy, WorkError> { :: Open the working copy for `slug`, seeding or minting it when none exists yet. Seeding from a published bundle requires the bundle's edit key; minting for a fresh slug issues the key. An existing copy always requires its key. :: doc comment :: 231 :: 1
+item+ function src/work.rs :: publish :: pub fn publish( &self, store: &Store, slug: &str, supplied_key: Option<&str>, changed: Option<String>, ) -> Result<PublishedInfo, WorkError> { :: Commit the slug's working copy through the store's own publish path — the same gate and the same atomic swap as a web release. Refuses when the published bundle has moved past the draft's base version. The commit set is the publishable set: files marked keep-private are held back (they stay in the working copy), so the published bundle never contains them — and because a publish replaces the whole published tree, a file marked after it was live leaves the published surface with this commit. :: doc comment :: 383 :: 1
+item+ function src/work.rs :: total_bytes :: pub fn total_bytes(&self) -> u64 { :: Function total_bytes takes no inputs beyond the value it is called on, and gives back u64. :: signature :: 87 :: 0
+item+ function src/work.rs :: verify :: pub fn verify(&self, supplied_key: Option<&str>) -> bool { :: Function verify takes &self, supplied_key: Option<&str> and gives back bool. :: signature :: 81 :: 0
+item+ function src/work.rs :: write_file :: pub fn write_file( &self, store: &Store, slug: &str, path: &str, content: &[u8], supplied_key: Option<&str>, keep_private: Option<bool>, ) -> Result<WriteInfo, WorkError> { :: Create or replace one file in the slug's working copy, opening the copy first when needed, and persist the draft before returning — a write that answered is a write that survives a restart. `keep_private`, when carried, sets or clears the file's keep-private mark with the same write; when absent, the mark stands as it was. :: doc comment :: 304 :: 1
+item+ struct src/work.rs :: OpenedCopy :: pub struct OpenedCopy { :: The result of opening a working copy. :: doc comment :: 133 :: 1
+item+ struct src/work.rs :: PublishedInfo :: pub struct PublishedInfo { :: A data shape named PublishedInfo. Its fields are: pub version: u64; pub published_at: u64; pub files: Vec<String>; pub kept_private: Vec<String>. :: signature :: 175 :: 0
+item+ struct src/work.rs :: WorkStore :: pub struct WorkStore { :: A data shape named WorkStore. The scanner did not read its fields. :: signature :: 184 :: 0
+item+ struct src/work.rs :: WorkingCopy :: pub struct WorkingCopy { :: One slug's draft: a mutable file set behind a lock, with the version it was seeded from and the hash of its only credential. :: doc comment :: 59 :: 1
+item+ struct src/work.rs :: WriteInfo :: pub struct WriteInfo { :: A data shape named WriteInfo. Its fields are: pub files: usize; pub base_version: u64; pub diverged: bool; pub minted_key: Option<String>; pub keep_private: bool. :: signature :: 140 :: 0
+item- enum src/work.rs :: WorkError :: 73
+item- function src/work.rs :: WorkStore::open :: 165
+item- function src/work.rs :: WorkingCopy::file :: 58
+item- function src/work.rs :: diverged :: 130
+item- function src/work.rs :: get :: 195
+item- function src/work.rs :: open_or_seed :: 203
+item- function src/work.rs :: publish :: 331
+item- function src/work.rs :: total_bytes :: 68
+item- function src/work.rs :: verify :: 62
+item- function src/work.rs :: write_file :: 270
+item- struct src/work.rs :: OpenedCopy :: 114
+item- struct src/work.rs :: PublishedInfo :: 150
+item- struct src/work.rs :: WorkStore :: 156
+item- struct src/work.rs :: WorkingCopy :: 48
+item- struct src/work.rs :: WriteInfo :: 121
+quality 73 13 0 0
+fncount 495
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 390 blank 0 comment 0 code 390
+stat Markdown files 3 total 778 blank 0 comment 0 code 778
+stat Rust files 17 total 15135 blank 0 comment 0 code 15135
+stat Shell files 3 total 523 blank 0 comment 0 code 523
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Theia <theia@mirrorborn.us> commits 11
+Commit 1cd202bca11c by Emise <emise@localhost> on 2026-11-16 (EE 0).
+
+Subject: Cloth edits back: both faces of the editor are writing surfaces
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 16872.
+
+commit 1cd202bca11cd530b7b74a4372e6abec3d1a8674
+parent d54da79aa20cef50ee820f1d600779a84d1fce4b
+author Emise <emise@localhost>
+date 1794808930 2026-11-16
+quality 73 13 0 0
+fncount 495
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 390 blank 0 comment 0 code 390
+stat Markdown files 3 total 778 blank 0 comment 0 code 778
+stat Rust files 17 total 15135 blank 0 comment 0 code 15135
+stat Shell files 3 total 523 blank 0 comment 0 code 523
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Emise <emise@localhost> commits 2
+Commit 7307ebb9ab9b by Emise <emise@phext.io> on 2026-11-16 (EE 0).
+
+Subject: QA loop, pass 2 (fixes I): federation origin is not the Host header; sessions expire; feeds stay well-formed
+
+Public items: 15 added, 15 removed, 0 changed. Dependencies did not change. Code lines after this commit: 17067.
+
+commit 7307ebb9ab9b2bb0bddef0c89f226979ac2283e3
+parent 1cd202bca11cd530b7b74a4372e6abec3d1a8674
+author Emise <emise@phext.io>
+date 1794809201 2026-11-16
+item+ function src/fed.rs :: Fed::handle_login :: pub fn handle_login( &self, stream: &mut TcpStream, headers: &Map<String, String>, public_base: &str, ) { :: GET /auth/login — begin the flow. The browser is sent to edit.phext.io's authorization endpoint with a PKCE challenge; the verifier stays in this server's memory, keyed by the state nonce, for ten minutes. :: doc comment :: 1326 :: 1
+item+ function src/fed.rs :: handle_callback :: pub fn handle_callback( &self, stream: &mut TcpStream, headers: &Map<String, String>, target: &str, ) { :: GET /auth/callback — the provider returns the browser here with a code (or an error). The exchange happens server-to-server; the browser leaves with only our own session cookie. :: doc comment :: 1385 :: 1
+item+ function src/fed.rs :: handle_logout :: pub fn handle_logout(&self, stream: &mut TcpStream, headers: &Map<String, String>) { :: POST /auth/logout — forget the session here. (The provider exposes no revocation endpoint; the grant itself expires on its own schedule. Our tokens are gone from this server the moment this answers.) :: doc comment :: 1496 :: 1
+item+ function src/fed.rs :: handle_me :: pub fn handle_me( &self, stream: &mut TcpStream, headers: &Map<String, String>, head_only: bool, ) { :: GET /api/me — the editor's one boot question. Deliberately makes no provider calls: it reports configuration and the session this server already holds. :: doc comment :: 1523 :: 1
+item+ function src/fed.rs :: handle_vault_choose :: pub fn handle_vault_choose( &self, stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, headers: &Map<String, String>, ) { :: POST /api/vault/choose {name, label?} — adopt a hosted vault as this session's. A root scroll that is present but not ours refuses; an absent one means an empty phext the first sync will initialize. :: doc comment :: 1721 :: 1
+item+ function src/fed.rs :: handle_vault_new :: pub fn handle_vault_new( &self, stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, headers: &Map<String, String>, ) { :: POST /api/vault/new {label} — choose a fresh vault name for this session. The phext itself does not exist until it is hosted; the starter download carries its manifest. :: doc comment :: 1673 :: 1
+item+ function src/fed.rs :: handle_vault_pull :: pub fn handle_vault_pull( &self, stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, headers: &Map<String, String>, ) { :: POST /api/vault/pull — bring the vault's copy of one bundle toward this browser. Nothing here writes anywhere: the answer carries the texts to take, the conflicts to decide, and the honest lists (what local is ahead on, what local deleted and the vault did not resurrect). :: doc comment :: 2130 :: 1
+item+ function src/fed.rs :: handle_vault_starter :: pub fn handle_vault_starter( &self, stream: &mut TcpStream, headers: &Map<String, String>, head_only: bool, ) { :: GET /api/vault/starter — the vault as a one-scroll phext file: the manifest itself, at the root coordinate, which is all a phext with one scroll at 1.1.1/1.1.1/1.1.1 is. The user hosts this file (edit.phext.io/submit exists for exactly this) and the vault is live. :: doc comment :: 1787 :: 1
+item+ function src/fed.rs :: handle_vault_status :: pub fn handle_vault_status( &self, stream: &mut TcpStream, headers: &Map<String, String>, head_only: bool, ) { :: GET /api/vault — the vault dialog's whole picture. :: doc comment :: 1593 :: 1
+item+ function src/fed.rs :: handle_vault_sync :: pub fn handle_vault_sync( &self, stream: &mut TcpStream, reader: &mut BufReader<TcpStream>, headers: &Map<String, String>, ) { :: POST /api/vault/sync — push one bundle's local state toward the vault. See the module header for the model; the planning table is `plan_push`, and this function is its executor: file scrolls first, then the bundle manifest, then the vault manifest, so an interruption leaves at worst unlisted content a later sync re-plans. :: doc comment :: 1960 :: 1
+item- function src/fed.rs :: Fed::handle_login :: 1298
+item- function src/fed.rs :: handle_callback :: 1357
+item- function src/fed.rs :: handle_logout :: 1458
+item- function src/fed.rs :: handle_me :: 1485
+item- function src/fed.rs :: handle_vault_choose :: 1683
+item- function src/fed.rs :: handle_vault_new :: 1635
+item- function src/fed.rs :: handle_vault_pull :: 2092
+item- function src/fed.rs :: handle_vault_starter :: 1749
+item- function src/fed.rs :: handle_vault_status :: 1555
+item- function src/fed.rs :: handle_vault_sync :: 1922
+item+ function src/http.rs :: percent_decode :: pub fn percent_decode(s: &str) -> String { :: Percent-decode a URL path segment string. `+` is left alone (it is a literal plus in a path, not a space). Invalid sequences pass through unchanged; the caller's path rules reject anything odd. :: doc comment :: 371 :: 1
+item+ function src/http.rs :: xml_escape :: pub fn xml_escape(s: &str) -> String { :: XML-escape text for the RSS feed (same five characters as HTML, without the apostrophe form XML parsers also accept). Control characters XML 1.0 forbids outright — everything below U+0020 except tab, line feed, and carriage return — are replaced with U+FFFD: left raw, a single one (a stray bell or vertical tab in a markdown source, say) makes the whole feed not well-formed, and every subscriber's parser refuses it — the same silent death as one unescaped `&`, by another character. :: doc comment :: 350 :: 1
+item- function src/http.rs :: percent_decode :: 362
+item- function src/http.rs :: xml_escape :: 344
+item+ command src/main.rs :: bucket :: command "bucket" :: A command named bucket. The program runs it when the user types this word on the command line. :: signature :: 747 :: 0
+item+ command src/main.rs :: container :: command "container" :: A command named container. The program runs it when the user types this word on the command line. :: signature :: 750 :: 0
+item+ command src/main.rs :: provider :: command "provider" :: A command named provider. The program runs it when the user types this word on the command line. :: signature :: 742 :: 0
+item- command src/main.rs :: bucket :: 710
+item- command src/main.rs :: container :: 713
+item- command src/main.rs :: provider :: 705
+quality 78 13 0 0
+fncount 504
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 390 blank 0 comment 0 code 390
+stat Markdown files 3 total 778 blank 0 comment 0 code 778
+stat Rust files 17 total 15330 blank 0 comment 0 code 15330
+stat Shell files 3 total 523 blank 0 comment 0 code 523
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Emise <emise@phext.io> commits 7
+Commit 946169cdd30b by Emise <emise@phext.io> on 2026-11-16 (EE 0).
+
+Subject: QA loop, pass 2 (fixes II): cloud destination identity, endpoint rules, no redirects for signed PUTs
+
+Public items: 27 added, 27 removed, 0 changed. Dependencies did not change. Code lines after this commit: 17200.
+
+commit 946169cdd30bbb209afa2666fb20cf181c28daf6
+parent 7307ebb9ab9b2bb0bddef0c89f226979ac2283e3
+author Emise <emise@phext.io>
+date 1794809201 2026-11-16
+item+ function src/cloud.rs :: CloudStore::new :: pub fn new(dir: PathBuf) -> CloudStore { :: Function CloudStore::new takes dir: PathBuf and gives back CloudStore. :: signature :: 438 :: 0
+item+ function src/cloud.rs :: SyncState::confirmed_for :: pub fn confirmed_for(&self, dest: &str) -> HashMap<String, ConfirmedFile> { :: The confirmations that count for this destination — none, if the state was recorded against another one. :: doc comment :: 547 :: 1
+item+ function src/cloud.rs :: base64_decode :: pub fn base64_decode(text: &str) -> Option<Vec<u8>> { :: Function base64_decode takes text: &str and gives back Option<Vec<u8>>. :: signature :: 955 :: 0
+item+ function src/cloud.rs :: base64_encode :: pub fn base64_encode(data: &[u8]) -> String { :: Function base64_encode takes data: &[u8] and gives back String. :: signature :: 930 :: 0
+item+ function src/cloud.rs :: clear :: pub fn clear(&self, slug: &str) -> Result<(), String> { :: Disconnect: both files go — the state belongs to the connection it describes. The destination keeps everything it has; only the road to it is removed. :: doc comment :: 461 :: 1
+item+ function src/cloud.rs :: content_type_for :: pub fn content_type_for(path: &str) -> &'static str { :: Function content_type_for takes path: &str and gives back &'static str. :: signature :: 756 :: 0
+item+ function src/cloud.rs :: destination_id :: pub fn destination_id(&self) -> String { :: The identity of the destination the sync state belongs to. Confirmations recorded against any other destination are void: switching provider, bucket, container, prefix, region, or endpoint starts the new destination from unconfirmed. (Region and endpoint belong here as much as the bucket does: correcting a mistyped endpoint — same bucket, same prefix — once kept the old destination's confirmations, and the sync reported every file skipped while uploading nothing at all.) :: doc comment :: 200 :: 1
+item+ function src/cloud.rs :: from_lines :: pub fn from_lines(text: &str) -> SyncState { :: Function from_lines takes text: &str and gives back SyncState. :: signature :: 569 :: 0
+item+ function src/cloud.rs :: load_settings :: pub fn load_settings(&self, slug: &str) -> Option<CloudSettings> { :: Function load_settings takes &self, slug: &str and gives back Option<CloudSettings>. :: signature :: 449 :: 0
+item+ function src/cloud.rs :: load_state :: pub fn load_state(&self, slug: &str) -> SyncState { :: Function load_state takes &self, slug: &str and gives back SyncState. :: signature :: 472 :: 0
+item+ function src/cloud.rs :: merge_settings :: pub fn merge_settings( existing: Option<&CloudSettings>, body: &str, ) -> Result<CloudSettings, String> { :: Merge a settings request body (the same `key=value` lines as `cloud.txt`) over the settings already held, and validate the result. The plain fields are authoritative when their line is present (an empty endpoint line means "the provider's own"); the credential lines replace only when non-empty — the editor never receives a saved credential back, so a blank from it can only mean "keep what is saved". Switching the provider line switches which connection is active; the other providers' stored fields stay in the record, unused. :: doc comment :: 236 :: 1
+item+ function src/cloud.rs :: normalize_prefix :: pub fn normalize_prefix(p: &str) -> String { :: A prefix is a folder: no leading slash, a trailing slash when it names anything. :: doc comment :: 218 :: 1
+item+ function src/cloud.rs :: record :: pub fn record(&self, slug: &str, state: &SyncState) -> Result<(), String> { :: Function record takes &self, slug: &str, state: &SyncState and gives back Result<(), String>. :: signature :: 479 :: 0
+item+ function src/cloud.rs :: report_json :: pub fn report_json(r: &CloudReport) -> String { :: Function report_json takes r: &CloudReport and gives back String. :: signature :: 618 :: 0
+item+ function src/cloud.rs :: save_settings :: pub fn save_settings(&self, slug: &str, settings: &CloudSettings) -> Result<(), String> { :: Function save_settings takes &self, slug: &str, settings: &CloudSettings and gives back Result<(), String>. :: signature :: 454 :: 0
+item+ function src/cloud.rs :: settings_json :: pub fn settings_json(settings: Option<&CloudSettings>, state: &SyncState) -> String { :: The settings as the API answers them: everything the editor needs to render the connection, and no secret — a key ID is named by its last four characters only, and a secret's presence is all that is ever said about it. :: doc comment :: 376 :: 1
+item+ function src/cloud.rs :: site_tree :: pub fn site_tree(dir: &Path, bundle: &Bundle) -> Result<Vec<TreeFile>, String> { :: The payload: the outputs build's static site for this bundle, read from the on-disk tree it generates at publish (outputs.rs is the one tree producer — this module only carries it). The tree's own `deploy.zip` is skipped: it is the tree, zipped, and would be itself twice. If the tree is missing or visibly incomplete (a bundle that predates a sync), it is generated first, the same regeneration Store::open performs. :: doc comment :: 712 :: 1
+item+ function src/cloud.rs :: sync_bundle :: pub fn sync_bundle( store: &CloudStore, bundle: &Bundle, settings: &CloudSettings, ) -> Result<CloudReport, String> { :: Sync on demand (the retry): the stored connection, the stored bundle, no re-publish. :: doc comment :: 1399 :: 1
+item+ function src/cloud.rs :: sync_if_configured :: pub fn sync_if_configured(store: &CloudStore, bundle: &Bundle) -> Option<CloudReport> { :: The publish hook, in the WordPress adapter's shape: when the bundle has a cloud connection, sync the just-committed bundle and return the report; the publish itself has already landed and is never touched by the outcome. :: doc comment :: 1369 :: 1
+item+ function src/cloud.rs :: to_lines :: pub fn to_lines(&self) -> String { :: Function to_lines takes no inputs beyond the value it is called on, and gives back String. :: signature :: 555 :: 0
+item+ function src/cloud.rs :: validate_settings :: pub fn validate_settings(s: &CloudSettings) -> Result<(), String> { :: Plain-language validation; the messages are user-facing and the settings API returns them verbatim. :: doc comment :: 285 :: 1
+item+ struct src/cloud.rs :: CloudReport :: pub struct CloudReport { :: A data shape named CloudReport. Its fields are: pub provider: Provider; pub at: u64; pub uploaded: usize; pub skipped: usize; pub failed: usize; pub failures: Vec<FileOutcome>. :: signature :: 609 :: 0
+item+ struct src/cloud.rs :: CloudStore :: pub struct CloudStore { :: The per-bundle cloud files, beside the bundle in the data dir: `cloud.txt` (the connection — a credential file, written mode 0600 by staged rename) and `cloud-state.txt` (the sync state). The WordPress store's shape, for the same reasons: reads hit the disk per call, so a settings change made through any door is the settings the next publish uses. :: doc comment :: 433 :: 1
+item+ struct src/cloud.rs :: ConfirmedFile :: pub struct ConfirmedFile { :: A data shape named ConfirmedFile. Its fields are: pub sha256: String; pub etag: String. :: signature :: 530 :: 0
+item+ struct src/cloud.rs :: FileOutcome :: pub struct FileOutcome { :: One failed file of a sync: its tree path and the provider's error, in the provider's words. (Successes and skips are counts on the report; failures are the per-file detail.) :: doc comment :: 603 :: 1
+item+ struct src/cloud.rs :: SyncState :: pub struct SyncState { :: A data shape named SyncState. Its fields are: pub dest: String; pub confirmed: HashMap<String, ConfirmedFile>; pub last_report: Option<CloudReport>. :: signature :: 536 :: 0
+item+ struct src/cloud.rs :: TreeFile :: pub struct TreeFile { :: One file of the deployable tree: its path inside the tree, the content type a static host serves it under, and its bytes. :: doc comment :: 699 :: 1
+item- function src/cloud.rs :: CloudStore::new :: 428
+item- function src/cloud.rs :: SyncState::confirmed_for :: 523
+item- function src/cloud.rs :: base64_decode :: 931
+item- function src/cloud.rs :: base64_encode :: 906
+item- function src/cloud.rs :: clear :: 451
+item- function src/cloud.rs :: content_type_for :: 732
+item- function src/cloud.rs :: destination_id :: 195
+item- function src/cloud.rs :: from_lines :: 545
+item- function src/cloud.rs :: load_settings :: 439
+item- function src/cloud.rs :: load_state :: 462
+item- function src/cloud.rs :: merge_settings :: 226
+item- function src/cloud.rs :: normalize_prefix :: 208
+item- function src/cloud.rs :: record :: 469
+item- function src/cloud.rs :: report_json :: 594
+item- function src/cloud.rs :: save_settings :: 444
+item- function src/cloud.rs :: settings_json :: 366
+item- function src/cloud.rs :: site_tree :: 688
+item- function src/cloud.rs :: sync_bundle :: 1303
+item- function src/cloud.rs :: sync_if_configured :: 1273
+item- function src/cloud.rs :: to_lines :: 531
+item- function src/cloud.rs :: validate_settings :: 275
+item- struct src/cloud.rs :: CloudReport :: 585
+item- struct src/cloud.rs :: CloudStore :: 423
+item- struct src/cloud.rs :: ConfirmedFile :: 506
+item- struct src/cloud.rs :: FileOutcome :: 579
+item- struct src/cloud.rs :: SyncState :: 512
+item- struct src/cloud.rs :: TreeFile :: 675
+quality 80 13 0 0
+fncount 509
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+stat JavaScript files 4 total 390 blank 0 comment 0 code 390
+stat Markdown files 3 total 778 blank 0 comment 0 code 778
+stat Rust files 17 total 15463 blank 0 comment 0 code 15463
+stat Shell files 3 total 523 blank 0 comment 0 code 523
+stat TOML files 1 total 46 blank 0 comment 0 code 46
+author~ Emise <emise@phext.io> commits 8
+Commit 0e9f81123654 by Emise <emise@phext.io> on 2026-11-16 (EE 0).
+
+Subject: QA loop, pass 2 (gate): e2e and parity always build — a stale binary never answers for a fresh tree
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 13995.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 0e9f81123654e8cce883200e1505263d426e8fc1
+parent 946169cdd30bbb209afa2666fb20cf181c28daf6
+author Emise <emise@phext.io>
+date 1794809301 2026-11-16
+quality 80 13 0 0
+fncount 509
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/markdown-wizard.git
+branch exo
+largest-file src/fed.rs :: 2465
+largest-file src/cloud.rs :: 1658
+largest-file src/main.rs :: 1079
+largest-file src/wordpress.rs :: 1061
+largest-file tests/http_e2e.rs :: 992
+largest-fn stub_handle :: tests/fed_e2e.rs :: 221
+largest-fn federation_against_a_stub_provider :: tests/fed_e2e.rs :: 218
+largest-fn mcp_agent_session_end_to_end :: tests/mcp_e2e.rs :: 200
+largest-fn mcp_keep_private_mark_holds_a_file_out_of_the_publication :: tests/mcp_e2e.rs :: 198
+largest-fn strip_leading_h1 :: src/render.rs :: 193
+stat JavaScript files 4 total 390 blank 31 comment 108 code 251
+stat Markdown files 3 total 778 blank 103 comment 0 code 675
+stat Rust files 17 total 15463 blank 804 comment 2005 code 12654
+stat Shell files 3 total 527 blank 42 comment 96 code 389
+stat TOML files 1 total 46 blank 4 comment 16 code 26
+author~ Emise <emise@phext.io> commits 9

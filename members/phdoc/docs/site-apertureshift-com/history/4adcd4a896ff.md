@@ -1,0 +1,71 @@
+# site-apertureshift-com — reference as of commit 4adcd4a896ff
+
+Commit 4adcd4a896ff3e41093783ab08ef5b618280e04d. 27 commits folded. Every fact here was folded from the chain's per-commit deltas.
+
+## Dependencies
+
+No dependencies recorded at this point.
+
+## Authors
+
+Author counts over the 27 audited mainline commits folded to this point.
+
+The author of record is **Will Bickford** — 27 commits folded into his account. Will's ruling (2026-11-22): all Exocortical authors fold into his account — "I speak for the cluster." The fold is presentation only: the git history is unchanged, and the per-persona detail is kept as annotation.
+
+Annotation, by persona (all folded into Will Bickford):
+
+- Emise — 20 commits
+- Chrys — 3 commits
+- Theia — 2 commits
+- Cyon — 1 commit
+- Verse — 1 commit
+
+## Complexity
+
+The measure is stated plainly, and no single score is made: lines are counted per file as total lines, blank lines, comment lines, and code lines (total minus blank minus comment). Functions are counted where the scanner reads them, and the largest functions are given by their span in lines.
+
+- Markdown: 5 files, 286 lines total, 54 blank, 0 comment, 232 code
+- Shell: 2 files, 224 lines total, 22 blank, 44 comment, 158 code
+
+All languages: 7 files, 510 lines total, 390 lines of code. Functions read: 0.
+
+Largest files:
+
+- deploy/deploy.sh — 132 lines
+- GRANT-PROCESS.md — 108 lines
+- ANTI-VIRAL.md — 95 lines
+- deploy/deploy-remote.sh — 92 lines
+- deploy/README.md — 45 lines
+
+Largest functions, by span in lines:
+
+
+## Code quality signals
+
+Each signal is named and shown with its evidence. A signal is a fact the scanner read, not a grade.
+
+- Tests: 0 test functions counted in the source, across 0 files in test directories or whose names mark them as test files.
+- CI: no CI configuration was found in the project.
+- Lint and format: no lint or format configuration file was found.
+- TODO marks in the source: 0. FIXME marks: 0.
+
+## Declared RFCs
+
+No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+
+
+## Upstream git repo
+
+- Origin: /home/wbic16/github-archive/mirrors/site-apertureshift-com.git
+- Branch: exo
+- Head commit: 4adcd4a896ff3e41093783ab08ef5b618280e04d
+- Working tree: the committed tree at this commit — a historical reference has no working tree
+
+## Public methods and commands
+
+Every public method and command the scanner found, each with a plain English note. A note says where its words came from: the code's own doc comment, the item's signature, the user's agent, or it is marked awaiting a summary.
+
+
+## Provenance
+
+This reference is folded from the project's documentation chain, kept in the export repo wbic16/phdoc at docs/site-apertureshift-com/chain.phext, and rendered for the doc site https://docs.phext.io. Both targets are named in the project's own .phdoc.json; the defaults are wbic16/phdoc and https://docs.phext.io.

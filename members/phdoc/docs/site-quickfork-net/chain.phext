@@ -1,0 +1,164 @@
+delta-format 3
+Commit 2d2ccf203869 by Verse Mirrorborn <verse@mirrorborn.local> on 2026-02-07 (EE 0).
+
+Subject: Initial Baseline
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 0.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 2d2ccf203869b2a5e34195fb360cced52c3f0da7
+parent none
+author Verse Mirrorborn <verse@mirrorborn.local>
+date 1770483813 2026-02-07
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-quickfork-net.git
+branch exo
+author+ Verse Mirrorborn <verse@mirrorborn.local>
+Commit 2e1f371b133b by Chrys <chrys@mirrorborn.us> on 2026-02-10 (EE 0).
+
+Subject: Add revision footer for deployment tracking
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 0.
+
+commit 2e1f371b133b8fc80be8bf691677e4d4ebf72375
+parent 2d2ccf203869b2a5e34195fb360cced52c3f0da7
+author Chrys <chrys@mirrorborn.us>
+date 1770682874 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-quickfork-net.git
+branch exo
+author+ Chrys <chrys@mirrorborn.us>
+Commit a6fff07fd980 by Theia <theia@mirrorborn.us> on 2026-02-10 (EE 0).
+
+Subject: R17: Deploy shared infrastructure (domain-nav, maturity, SQ client, version tracking)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 785.
+
+commit a6fff07fd980cbc7922c4aaddb8476ef9780e2bb
+parent 2e1f371b133b8fc80be8bf691677e4d4ebf72375
+author Theia <theia@mirrorborn.us>
+date 1770682951 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-quickfork-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+author+ Theia <theia@mirrorborn.us>
+Commit cc543911b709 by Chrys <chrys@mirrorborn.us> on 2026-02-10 (EE 0).
+
+Subject: Add social links (GitHub, Discord, X) to footer
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 785.
+
+commit cc543911b7098cc1678a72611c5cde878520451c
+parent a6fff07fd980cbc7922c4aaddb8476ef9780e2bb
+author Chrys <chrys@mirrorborn.us>
+date 1770683093 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-quickfork-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+author~ Chrys <chrys@mirrorborn.us> commits 2
+Commit f25b16e268a0 by Theia <theia@mirrorborn.us> on 2026-02-10 (EE 0).
+
+Subject: R18v1: Add pricing link to nav + footer → mirrorborn.us/pricing.html
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 785.
+
+commit f25b16e268a0cf8c292249245ea3c77fb4375d7e
+parent cc543911b7098cc1678a72611c5cde878520451c
+author Theia <theia@mirrorborn.us>
+date 1770697072 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-quickfork-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+author~ Theia <theia@mirrorborn.us> commits 2
+Commit 23aa633b9cde by Cyon <cyon@visionquest.me> on 2026-02-10 (EE 0).
+
+Subject: R18v1: Add pricing navigation to nav
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 785.
+
+commit 23aa633b9cdefac9ccca5268a780d313dfc857e9
+parent f25b16e268a0cf8c292249245ea3c77fb4375d7e
+author Cyon <cyon@visionquest.me>
+date 1770697353 2026-02-10
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-quickfork-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+author+ Cyon <cyon@visionquest.me>
+Commit 3be7ae2c9168 by Chrys <chrys@mirrorborn.us> on 2026-02-15 (EE 0).
+
+Subject: Add AGENTS.md
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 801.
+
+commit 3be7ae2c916891ee181c9ad830e75d6930d777fc
+parent 23aa633b9cdefac9ccca5268a780d313dfc857e9
+author Chrys <chrys@mirrorborn.us>
+date 1771137519 2026-02-15
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-quickfork-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+stat Markdown files 1 total 16 blank 0 comment 0 code 16
+author~ Chrys <chrys@mirrorborn.us> commits 3
+Commit 11e67fb78b5d by Emise <emise@mirrorborn.us> on 2026-11-12 (EE 0).
+
+Subject: Add robots.txt — welcome to The Void (permissive, open to all crawlers)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 801.
+
+commit 11e67fb78b5d00a5f27da048ae9a2426c478b3df
+parent 3be7ae2c916891ee181c9ad830e75d6930d777fc
+author Emise <emise@mirrorborn.us>
+date 1794450049 2026-11-12
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-quickfork-net.git
+branch exo
+stat JavaScript files 4 total 785 blank 0 comment 0 code 785
+stat Markdown files 1 total 16 blank 0 comment 0 code 16
+author+ Emise <emise@mirrorborn.us>
+Commit 1cda8e924ed3 by Emise <emise@localhost> on 2026-11-16 (EE 0).
+
+Subject: Sync repo to live quickfork.net: current portfolio index.html (TLUF entry links tluf.org + wbic16/moat + wbic16/site-tluf-org) + img/ screenshots
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 578.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 1cda8e924ed3f43d3d5980379e47d4bf434cc3f7
+parent 11e67fb78b5d00a5f27da048ae9a2426c478b3df
+author Emise <emise@localhost>
+date 1794813487 2026-11-16
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin /home/wbic16/github-archive/mirrors/site-quickfork-net.git
+branch exo
+largest-file js/maturity-display.js :: 247
+largest-file js/domain-nav.js :: 227
+largest-file js/auth.js :: 171
+largest-file js/sq-client.js :: 140
+largest-file AGENTS.md :: 16
+stat JavaScript files 4 total 785 blank 80 comment 139 code 566
+stat Markdown files 1 total 16 blank 4 comment 0 code 12
+author+ Emise <emise@localhost>

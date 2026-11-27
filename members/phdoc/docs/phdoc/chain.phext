@@ -1,0 +1,3863 @@
+delta-format 3
+Commit 9e6a1b68af0f by Will Bickford <wbic16@gmail.com> on 2026-11-22 (EE 76).
+
+Subject: Initial commit
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 0.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 9e6a1b68af0f11233e310df1f978a2e7e97fa282
+parent none
+author Will Bickford <wbic16@gmail.com>
+date 1795358938 2026-11-22
+quality 0 0 0 0
+fncount 0
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+author+ Will Bickford <wbic16@gmail.com>
+Commit 7a953a17aa9a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 79).
+
+Subject: phdoc 0.1.0 — project scanner for shipped artifacts
+
+Public items: 53 added, 0 removed, 0 changed. Dependencies: libphext [dependencies] added at 0.6.6. Code lines after this commit: 2594.
+
+commit 7a953a17aa9ab848e18ba67feb576aa1cae686b2
+parent 9e6a1b68af0f11233e310df1f978a2e7e97fa282
+author Theia <theia@mirrorborn.us>
+date 1795360114 2026-11-22
+dep+ Cargo.toml :: libphext [dependencies] :: 0.6.6
+depmeta Cargo.toml :: Rust (cargo) :: MIT :: 3
+item+ command src/main.rs :: --at :: command "--at" :: A command named --at. The program runs it when the user types this word on the command line. :: signature :: 1312 :: 0
+item+ command src/main.rs :: --by :: command "--by" :: A command named --by. The program runs it when the user types this word on the command line. :: signature :: 1282 :: 0
+item+ command src/main.rs :: --hold-push :: command "--hold-push" :: A command named --hold-push. The program runs it when the user types this word on the command line. :: signature :: 1260 :: 0
+item+ command src/main.rs :: --name :: command "--name" :: A command named --name. The program runs it when the user types this word on the command line. :: signature :: 1182 :: 0
+item+ command src/main.rs :: --out :: command "--out" :: A command named --out. The program runs it when the user types this word on the command line. :: signature :: 1178 :: 0
+item+ command src/main.rs :: --repo :: command "--repo" :: A command named --repo. The program runs it when the user types this word on the command line. :: signature :: 1248 :: 0
+item+ command src/main.rs :: --summaries :: command "--summaries" :: A command named --summaries. The program runs it when the user types this word on the command line. :: signature :: 1186 :: 0
+item+ command src/main.rs :: audit :: command "audit" :: A command named audit. The program runs it when the user types this word on the command line. :: signature :: 1243 :: 0
+item+ command src/main.rs :: awaiting :: command "awaiting" :: A command named awaiting. The program runs it when the user types this word on the command line. :: signature :: 725 :: 0
+item+ command src/main.rs :: c :: command "c" :: A command named c. The program runs it when the user types this word on the command line. :: signature :: 170 :: 0
+item+ command src/main.rs :: command :: command "command" :: A command named command. The program runs it when the user types this word on the command line. :: signature :: 723 :: 0
+item+ command src/main.rs :: const :: command "const" :: A command named const. The program runs it when the user types this word on the command line. :: signature :: 713 :: 0
+item+ command src/main.rs :: cpp :: command "cpp" :: A command named cpp. The program runs it when the user types this word on the command line. :: signature :: 172 :: 0
+item+ command src/main.rs :: docs :: command "docs" :: A command named docs. The program runs it when the user types this word on the command line. :: signature :: 2231 :: 0
+item+ command src/main.rs :: enum :: command "enum" :: A command named enum. The program runs it when the user types this word on the command line. :: signature :: 705 :: 0
+item+ command src/main.rs :: flag :: command "flag" :: A command named flag. The program runs it when the user types this word on the command line. :: signature :: 724 :: 0
+item+ command src/main.rs :: function :: command "function" :: A command named function. The program runs it when the user types this word on the command line. :: signature :: 674 :: 0
+item+ command src/main.rs :: go :: command "go" :: A command named go. The program runs it when the user types this word on the command line. :: signature :: 169 :: 0
+item+ command src/main.rs :: h :: command "h" :: A command named h. The program runs it when the user types this word on the command line. :: signature :: 171 :: 0
+item+ command src/main.rs :: help :: command "help" :: A command named help. The program runs it when the user types this word on the command line. :: signature :: 1168 :: 0
+item+ command src/main.rs :: java :: command "java" :: A command named java. The program runs it when the user types this word on the command line. :: signature :: 173 :: 0
+item+ command src/main.rs :: js :: command "js" :: A command named js. The program runs it when the user types this word on the command line. :: signature :: 167 :: 0
+item+ command src/main.rs :: md :: command "md" :: A command named md. The program runs it when the user types this word on the command line. :: signature :: 176 :: 0
+item+ command src/main.rs :: py :: command "py" :: A command named py. The program runs it when the user types this word on the command line. :: signature :: 166 :: 0
+item+ command src/main.rs :: rb :: command "rb" :: A command named rb. The program runs it when the user types this word on the command line. :: signature :: 174 :: 0
+item+ command src/main.rs :: re-export :: command "re-export" :: A command named re-export. The program runs it when the user types this word on the command line. :: signature :: 721 :: 0
+item+ command src/main.rs :: render :: command "render" :: A command named render. The program runs it when the user types this word on the command line. :: signature :: 1304 :: 0
+item+ command src/main.rs :: review :: command "review" :: A command named review. The program runs it when the user types this word on the command line. :: signature :: 1275 :: 0
+item+ command src/main.rs :: rs :: command "rs" :: A command named rs. The program runs it when the user types this word on the command line. :: signature :: 165 :: 0
+item+ command src/main.rs :: scan :: command "scan" :: A command named scan. The program runs it when the user types this word on the command line. :: signature :: 1170 :: 0
+item+ command src/main.rs :: sh :: command "sh" :: A command named sh. The program runs it when the user types this word on the command line. :: signature :: 175 :: 0
+item+ command src/main.rs :: struct :: command "struct" :: A command named struct. The program runs it when the user types this word on the command line. :: signature :: 698 :: 0
+item+ command src/main.rs :: toml :: command "toml" :: A command named toml. The program runs it when the user types this word on the command line. :: signature :: 177 :: 0
+item+ command src/main.rs :: trait :: command "trait" :: A command named trait. The program runs it when the user types this word on the command line. :: signature :: 712 :: 0
+item+ command src/main.rs :: ts :: command "ts" :: A command named ts. The program runs it when the user types this word on the command line. :: signature :: 168 :: 0
+item+ command src/main.rs :: type :: command "type" :: A command named type. The program runs it when the user types this word on the command line. :: signature :: 720 :: 0
+item+ command src/main.rs :: version :: command "version" :: A command named version. The program runs it when the user types this word on the command line. :: signature :: 1169 :: 0
+item+ command src/main.rs :: word :: command "word" :: A command named word. The program runs it when the user types this word on the command line. :: signature :: 605 :: 0
+item+ entry-point src/main.rs :: main :: fn main() { :: The entry point: the program starts here. It reads the command line and runs the command the user named. :: signature :: 1164 :: 0
+item+ flag src/main.rs :: --count :: flag --count :: A command line flag, --count. It is read by the program when the user passes it. :: signature :: 2165 :: 0
+item+ flag src/main.rs :: --format=%an <%ae> :: flag --format=%an <%ae> :: A command line flag, --format=%an <%ae>. It is read by the program when the user passes it. :: signature :: 751 :: 0
+item+ flag src/main.rs :: --format=%an <%ae>%n%at%n%s :: flag --format=%an <%ae>%n%at%n%s :: A command line flag, --format=%an <%ae>%n%at%n%s. It is read by the program when the user passes it. :: signature :: 1441 :: 0
+item+ flag src/main.rs :: --help :: flag --help :: A command line flag, --help. It is read by the program when the user passes it. :: signature :: 1168 :: 0
+item+ flag src/main.rs :: --name-only :: flag --name-only :: A command line flag, --name-only. It is read by the program when the user passes it. :: signature :: 1577 :: 0
+item+ flag src/main.rs :: --name-status :: flag --name-status :: A command line flag, --name-status. It is read by the program when the user passes it. :: signature :: 1450 :: 0
+item+ flag src/main.rs :: --no-commit-id :: flag --no-commit-id :: A command line flag, --no-commit-id. It is read by the program when the user passes it. :: signature :: 1450 :: 0
+item+ flag src/main.rs :: --numstat :: flag --numstat :: A command line flag, --numstat. It is read by the program when the user passes it. :: signature :: 1596 :: 0
+item+ flag src/main.rs :: --porcelain :: flag --porcelain :: A command line flag, --porcelain. It is read by the program when the user passes it. :: signature :: 748 :: 0
+item+ flag src/main.rs :: --reverse :: flag --reverse :: A command line flag, --reverse. It is read by the program when the user passes it. :: signature :: 2021 :: 0
+item+ flag src/main.rs :: --root :: flag --root :: A command line flag, --root. It is read by the program when the user passes it. :: signature :: 1452 :: 0
+item+ flag src/main.rs :: --show-current :: flag --show-current :: A command line flag, --show-current. It is read by the program when the user passes it. :: signature :: 746 :: 0
+item+ flag src/main.rs :: --version :: flag --version :: A command line flag, --version. It is read by the program when the user passes it. :: signature :: 1169 :: 0
+item+ flag src/main.rs :: --word :: flag --word :: A command line flag, --word. It is read by the program when the user passes it. :: signature :: 629 :: 0
+quality 11 0 3 3
+fncount 62
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 184 blank 0 comment 0 code 184
+stat Rust files 1 total 2397 blank 0 comment 0 code 2397
+stat TOML files 1 total 13 blank 0 comment 0 code 13
+author+ Theia <theia@mirrorborn.us>
+Commit 9311d1212644 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 79).
+
+Subject: phdoc export: kgoat @ caa81e669ba1 — audited to EE 79 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2594.
+
+commit 9311d121264415e0a6a97d34adad7cbf57b31a35
+parent 7a953a17aa9ab848e18ba67feb576aa1cae686b2
+author Theia <theia@mirrorborn.us>
+date 1795360089 2026-11-22
+quality 11 0 3 3
+fncount 62
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 184 blank 0 comment 0 code 184
+stat Rust files 1 total 2397 blank 0 comment 0 code 2397
+stat TOML files 1 total 13 blank 0 comment 0 code 13
+author~ Theia <theia@mirrorborn.us> commits 2
+Commit efe5ad18cb2c by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 79).
+
+Subject: phdoc export: rfcbox @ da2c4d704888 — audited to EE 79 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2594.
+
+commit efe5ad18cb2c06914e716f5078da4f7ceb550fa2
+parent 9311d121264415e0a6a97d34adad7cbf57b31a35
+author Theia <theia@mirrorborn.us>
+date 1795360093 2026-11-22
+quality 11 0 3 3
+fncount 62
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 184 blank 0 comment 0 code 184
+stat Rust files 1 total 2397 blank 0 comment 0 code 2397
+stat TOML files 1 total 13 blank 0 comment 0 code 13
+author~ Theia <theia@mirrorborn.us> commits 3
+Commit d9f3aa5faa87 by Emise <emise@localhost> on 2026-11-22 (EE 87).
+
+Subject: Record Will's Singular ruling: spirit of Singular, not a checker gate (2026-11-22)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2606.
+
+commit d9f3aa5faa870b8cfaea9ebe1fc414e064ab7422
+parent efe5ad18cb2c06914e716f5078da4f7ceb550fa2
+author Emise <emise@localhost>
+date 1795363639 2026-11-22
+quality 11 0 3 3
+fncount 62
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 196 blank 0 comment 0 code 196
+stat Rust files 1 total 2397 blank 0 comment 0 code 2397
+stat TOML files 1 total 13 blank 0 comment 0 code 13
+author+ Emise <emise@localhost>
+Commit e2ebaec82536 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 89).
+
+Subject: phdoc crates-ready + target config: full Cargo metadata, cargo package clean; export repo and doc site configured per-project in .phdoc.json (export-repo, doc-site; defaults wbic16/phdoc + docs.phext.io), managed clone when configured, provenance names the targets
+
+Public items: 19 added, 16 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2915.
+
+commit e2ebaec82536e380faa3a7093f356a8a9f26f231
+parent d9f3aa5faa870b8cfaea9ebe1fc414e064ab7422
+author Theia <theia@mirrorborn.us>
+date 1795364460 2026-11-22
+item+ command src/main.rs :: --at :: command "--at" :: A command named --at. The program runs it when the user types this word on the command line. :: signature :: 1314 :: 0
+item+ command src/main.rs :: --by :: command "--by" :: A command named --by. The program runs it when the user types this word on the command line. :: signature :: 1284 :: 0
+item+ command src/main.rs :: --hold-push :: command "--hold-push" :: A command named --hold-push. The program runs it when the user types this word on the command line. :: signature :: 1262 :: 0
+item+ command src/main.rs :: --repo :: command "--repo" :: A command named --repo. The program runs it when the user types this word on the command line. :: signature :: 1250 :: 0
+item+ command src/main.rs :: audit :: command "audit" :: A command named audit. The program runs it when the user types this word on the command line. :: signature :: 1245 :: 0
+item+ command src/main.rs :: docs :: command "docs" :: A command named docs. The program runs it when the user types this word on the command line. :: signature :: 2378 :: 0
+item+ command src/main.rs :: render :: command "render" :: A command named render. The program runs it when the user types this word on the command line. :: signature :: 1306 :: 0
+item+ command src/main.rs :: review :: command "review" :: A command named review. The program runs it when the user types this word on the command line. :: signature :: 1277 :: 0
+item+ flag src/main.rs :: --bare :: flag --bare :: A command line flag, --bare. It is read by the program when the user passes it. :: signature :: 2587 :: 0
+item+ flag src/main.rs :: --count :: flag --count :: A command line flag, --count. It is read by the program when the user passes it. :: signature :: 2309 :: 0
+item+ flag src/main.rs :: --format=%an <%ae>%n%at%n%s :: flag --format=%an <%ae>%n%at%n%s :: A command line flag, --format=%an <%ae>%n%at%n%s. It is read by the program when the user passes it. :: signature :: 1443 :: 0
+item+ flag src/main.rs :: --name-only :: flag --name-only :: A command line flag, --name-only. It is read by the program when the user passes it. :: signature :: 1579 :: 0
+item+ flag src/main.rs :: --name-status :: flag --name-status :: A command line flag, --name-status. It is read by the program when the user passes it. :: signature :: 1452 :: 0
+item+ flag src/main.rs :: --no-commit-id :: flag --no-commit-id :: A command line flag, --no-commit-id. It is read by the program when the user passes it. :: signature :: 1452 :: 0
+item+ flag src/main.rs :: --numstat :: flag --numstat :: A command line flag, --numstat. It is read by the program when the user passes it. :: signature :: 1598 :: 0
+item+ flag src/main.rs :: --reverse :: flag --reverse :: A command line flag, --reverse. It is read by the program when the user passes it. :: signature :: 2162 :: 0
+item+ flag src/main.rs :: --root :: flag --root :: A command line flag, --root. It is read by the program when the user passes it. :: signature :: 1454 :: 0
+item+ flag src/main.rs :: --short :: flag --short :: A command line flag, --short. It is read by the program when the user passes it. :: signature :: 2145 :: 0
+item+ flag src/main.rs :: --verify :: flag --verify :: A command line flag, --verify. It is read by the program when the user passes it. :: signature :: 2150 :: 0
+item- command src/main.rs :: --at :: 1312
+item- command src/main.rs :: --by :: 1282
+item- command src/main.rs :: --hold-push :: 1260
+item- command src/main.rs :: --repo :: 1248
+item- command src/main.rs :: audit :: 1243
+item- command src/main.rs :: docs :: 2231
+item- command src/main.rs :: render :: 1304
+item- command src/main.rs :: review :: 1275
+item- flag src/main.rs :: --count :: 2165
+item- flag src/main.rs :: --format=%an <%ae>%n%at%n%s :: 1441
+item- flag src/main.rs :: --name-only :: 1577
+item- flag src/main.rs :: --name-status :: 1450
+item- flag src/main.rs :: --no-commit-id :: 1450
+item- flag src/main.rs :: --numstat :: 1596
+item- flag src/main.rs :: --reverse :: 2021
+item- flag src/main.rs :: --root :: 1452
+quality 13 0 3 3
+fncount 69
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 255 blank 0 comment 0 code 255
+stat Rust files 1 total 2638 blank 0 comment 0 code 2638
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 4
+Commit 1baa212bda25 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 90).
+
+Subject: phdoc export: phdoc @ e2ebaec82536 — audited to EE 90 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2915.
+
+commit 1baa212bda25f2b93b10091e2e3a2a4c20c1613c
+parent e2ebaec82536e380faa3a7093f356a8a9f26f231
+author Theia <theia@mirrorborn.us>
+date 1795364770 2026-11-22
+quality 13 0 3 3
+fncount 69
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 255 blank 0 comment 0 code 255
+stat Rust files 1 total 2638 blank 0 comment 0 code 2638
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 5
+Commit 9e266539f560 by Emise <emise@localhost> on 2026-11-22 (EE 90).
+
+Subject: phdoc documents itself: .phdoc.json ledger in the repo root (6 commits audited, EE 90) + README 'Why phdoc exists' — the shipped rule, drift, and the deploy gate
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2935.
+
+commit 9e266539f56016d7d37fe92825a68f113409b03e
+parent 1baa212bda25f2b93b10091e2e3a2a4c20c1613c
+author Emise <emise@localhost>
+date 1795364925 2026-11-22
+quality 13 0 3 3
+fncount 69
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2638 blank 0 comment 0 code 2638
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Emise <emise@localhost> commits 2
+Commit 4b567abb7267 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 94).
+
+Subject: Fix history rendering: fold incrementally (fold_step) instead of fold_chain per page
+
+Public items: 6 added, 6 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2970.
+
+commit 4b567abb72672738f57357f3bb51ef38b28c1d94
+parent 9e266539f56016d7d37fe92825a68f113409b03e
+author Theia <theia@mirrorborn.us>
+date 1795366450 2026-11-22
+item+ command src/main.rs :: docs :: command "docs" :: A command named docs. The program runs it when the user types this word on the command line. :: signature :: 2386 :: 0
+item+ flag src/main.rs :: --bare :: flag --bare :: A command line flag, --bare. It is read by the program when the user passes it. :: signature :: 2622 :: 0
+item+ flag src/main.rs :: --count :: flag --count :: A command line flag, --count. It is read by the program when the user passes it. :: signature :: 2317 :: 0
+item+ flag src/main.rs :: --reverse :: flag --reverse :: A command line flag, --reverse. It is read by the program when the user passes it. :: signature :: 2169 :: 0
+item+ flag src/main.rs :: --short :: flag --short :: A command line flag, --short. It is read by the program when the user passes it. :: signature :: 2152 :: 0
+item+ flag src/main.rs :: --verify :: flag --verify :: A command line flag, --verify. It is read by the program when the user passes it. :: signature :: 2157 :: 0
+item- command src/main.rs :: docs :: 2378
+item- flag src/main.rs :: --bare :: 2587
+item- flag src/main.rs :: --count :: 2309
+item- flag src/main.rs :: --reverse :: 2162
+item- flag src/main.rs :: --short :: 2145
+item- flag src/main.rs :: --verify :: 2150
+quality 14 0 3 3
+fncount 71
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2673 blank 0 comment 0 code 2673
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 6
+Commit 3924d0a2174e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: Author fold: Will Bickford is author of record for Exocortical work
+
+Public items: 43 added, 28 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 3924d0a2174eb7ce70257baf96ad28e69a337962
+parent 4b567abb72672738f57357f3bb51ef38b28c1d94
+author Theia <theia@mirrorborn.us>
+date 1795366899 2026-11-22
+item+ command src/main.rs :: --at :: command "--at" :: A command named --at. The program runs it when the user types this word on the command line. :: signature :: 1311 :: 0
+item+ command src/main.rs :: --by :: command "--by" :: A command named --by. The program runs it when the user types this word on the command line. :: signature :: 1281 :: 0
+item+ command src/main.rs :: --hold-push :: command "--hold-push" :: A command named --hold-push. The program runs it when the user types this word on the command line. :: signature :: 1259 :: 0
+item+ command src/main.rs :: --name :: command "--name" :: A command named --name. The program runs it when the user types this word on the command line. :: signature :: 1179 :: 0
+item+ command src/main.rs :: --out :: command "--out" :: A command named --out. The program runs it when the user types this word on the command line. :: signature :: 1175 :: 0
+item+ command src/main.rs :: --repo :: command "--repo" :: A command named --repo. The program runs it when the user types this word on the command line. :: signature :: 1247 :: 0
+item+ command src/main.rs :: --summaries :: command "--summaries" :: A command named --summaries. The program runs it when the user types this word on the command line. :: signature :: 1183 :: 0
+item+ command src/main.rs :: alveus :: command "alveus" :: A command named alveus. The program runs it when the user types this word on the command line. :: signature :: 1407 :: 0
+item+ command src/main.rs :: aster :: command "aster" :: A command named aster. The program runs it when the user types this word on the command line. :: signature :: 1403 :: 0
+item+ command src/main.rs :: audit :: command "audit" :: A command named audit. The program runs it when the user types this word on the command line. :: signature :: 1242 :: 0
+item+ command src/main.rs :: axon :: command "axon" :: A command named axon. The program runs it when the user types this word on the command line. :: signature :: 1413 :: 0
+item+ command src/main.rs :: chrys :: command "chrys" :: A command named chrys. The program runs it when the user types this word on the command line. :: signature :: 1402 :: 0
+item+ command src/main.rs :: corus :: command "corus" :: A command named corus. The program runs it when the user types this word on the command line. :: signature :: 1414 :: 0
+item+ command src/main.rs :: cyon :: command "cyon" :: A command named cyon. The program runs it when the user types this word on the command line. :: signature :: 1404 :: 0
+item+ command src/main.rs :: docs :: command "docs" :: A command named docs. The program runs it when the user types this word on the command line. :: signature :: 2485 :: 0
+item+ command src/main.rs :: exo :: command "exo" :: A command named exo. The program runs it when the user types this word on the command line. :: signature :: 1415 :: 0
+item+ command src/main.rs :: glia :: command "glia" :: A command named glia. The program runs it when the user types this word on the command line. :: signature :: 1408 :: 0
+item+ command src/main.rs :: gyrus :: command "gyrus" :: A command named gyrus. The program runs it when the user types this word on the command line. :: signature :: 1412 :: 0
+item+ command src/main.rs :: help :: command "help" :: A command named help. The program runs it when the user types this word on the command line. :: signature :: 1165 :: 0
+item+ command src/main.rs :: lux :: command "lux" :: A command named lux. The program runs it when the user types this word on the command line. :: signature :: 1401 :: 0
+item+ command src/main.rs :: orin :: command "orin" :: A command named orin. The program runs it when the user types this word on the command line. :: signature :: 1406 :: 0
+item+ command src/main.rs :: phex :: command "phex" :: A command named phex. The program runs it when the user types this word on the command line. :: signature :: 1405 :: 0
+item+ command src/main.rs :: render :: command "render" :: A command named render. The program runs it when the user types this word on the command line. :: signature :: 1303 :: 0
+item+ command src/main.rs :: review :: command "review" :: A command named review. The program runs it when the user types this word on the command line. :: signature :: 1274 :: 0
+item+ command src/main.rs :: scan :: command "scan" :: A command named scan. The program runs it when the user types this word on the command line. :: signature :: 1167 :: 0
+item+ command src/main.rs :: soma :: command "soma" :: A command named soma. The program runs it when the user types this word on the command line. :: signature :: 1409 :: 0
+item+ command src/main.rs :: torus :: command "torus" :: A command named torus. The program runs it when the user types this word on the command line. :: signature :: 1411 :: 0
+item+ command src/main.rs :: velum :: command "velum" :: A command named velum. The program runs it when the user types this word on the command line. :: signature :: 1410 :: 0
+item+ command src/main.rs :: version :: command "version" :: A command named version. The program runs it when the user types this word on the command line. :: signature :: 1166 :: 0
+item+ entry-point src/main.rs :: main :: fn main() { :: The entry point: the program starts here. It reads the command line and runs the command the user named. :: signature :: 1161 :: 0
+item+ flag src/main.rs :: --bare :: flag --bare :: A command line flag, --bare. It is read by the program when the user passes it. :: signature :: 2754 :: 0
+item+ flag src/main.rs :: --count :: flag --count :: A command line flag, --count. It is read by the program when the user passes it. :: signature :: 2416 :: 0
+item+ flag src/main.rs :: --format=%an <%ae>%n%at%n%s :: flag --format=%an <%ae>%n%at%n%s :: A command line flag, --format=%an <%ae>%n%at%n%s. It is read by the program when the user passes it. :: signature :: 1545 :: 0
+item+ flag src/main.rs :: --help :: flag --help :: A command line flag, --help. It is read by the program when the user passes it. :: signature :: 1165 :: 0
+item+ flag src/main.rs :: --name-only :: flag --name-only :: A command line flag, --name-only. It is read by the program when the user passes it. :: signature :: 1681 :: 0
+item+ flag src/main.rs :: --name-status :: flag --name-status :: A command line flag, --name-status. It is read by the program when the user passes it. :: signature :: 1554 :: 0
+item+ flag src/main.rs :: --no-commit-id :: flag --no-commit-id :: A command line flag, --no-commit-id. It is read by the program when the user passes it. :: signature :: 1554 :: 0
+item+ flag src/main.rs :: --numstat :: flag --numstat :: A command line flag, --numstat. It is read by the program when the user passes it. :: signature :: 1700 :: 0
+item+ flag src/main.rs :: --reverse :: flag --reverse :: A command line flag, --reverse. It is read by the program when the user passes it. :: signature :: 2268 :: 0
+item+ flag src/main.rs :: --root :: flag --root :: A command line flag, --root. It is read by the program when the user passes it. :: signature :: 1556 :: 0
+item+ flag src/main.rs :: --short :: flag --short :: A command line flag, --short. It is read by the program when the user passes it. :: signature :: 2251 :: 0
+item+ flag src/main.rs :: --verify :: flag --verify :: A command line flag, --verify. It is read by the program when the user passes it. :: signature :: 2256 :: 0
+item+ flag src/main.rs :: --version :: flag --version :: A command line flag, --version. It is read by the program when the user passes it. :: signature :: 1166 :: 0
+item- command src/main.rs :: --at :: 1314
+item- command src/main.rs :: --by :: 1284
+item- command src/main.rs :: --hold-push :: 1262
+item- command src/main.rs :: --name :: 1182
+item- command src/main.rs :: --out :: 1178
+item- command src/main.rs :: --repo :: 1250
+item- command src/main.rs :: --summaries :: 1186
+item- command src/main.rs :: audit :: 1245
+item- command src/main.rs :: docs :: 2386
+item- command src/main.rs :: help :: 1168
+item- command src/main.rs :: render :: 1306
+item- command src/main.rs :: review :: 1277
+item- command src/main.rs :: scan :: 1170
+item- command src/main.rs :: version :: 1169
+item- entry-point src/main.rs :: main :: 1164
+item- flag src/main.rs :: --bare :: 2622
+item- flag src/main.rs :: --count :: 2317
+item- flag src/main.rs :: --format=%an <%ae>%n%at%n%s :: 1443
+item- flag src/main.rs :: --help :: 1168
+item- flag src/main.rs :: --name-only :: 1579
+item- flag src/main.rs :: --name-status :: 1452
+item- flag src/main.rs :: --no-commit-id :: 1452
+item- flag src/main.rs :: --numstat :: 1598
+item- flag src/main.rs :: --reverse :: 2169
+item- flag src/main.rs :: --root :: 1454
+item- flag src/main.rs :: --short :: 2152
+item- flag src/main.rs :: --verify :: 2157
+item- flag src/main.rs :: --version :: 1169
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 7
+Commit 6a0ce935574f by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 90).
+
+Subject: phdoc export: phext-lattice @ c7702aee46e8 — audited to EE 90 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 6a0ce935574f8254f8aed6a90268da6cd0d3e929
+parent 3924d0a2174eb7ce70257baf96ad28e69a337962
+author Theia <theia@mirrorborn.us>
+date 1795364909 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 8
+Commit 77f120ac37ae by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 90).
+
+Subject: phdoc export: markdown-wizard @ 0e9f81123654 — audited to EE 90 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 77f120ac37ae1b3d90c4657f61c765070d58c428
+parent 6a0ce935574f8254f8aed6a90268da6cd0d3e929
+author Theia <theia@mirrorborn.us>
+date 1795364917 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 9
+Commit a1e7e892268e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: mutable-os @ 48cac17ae14c — audited to EE 90 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit a1e7e892268ec34fe66f3813e495710524fde083
+parent 77f120ac37ae1b3d90c4657f61c765070d58c428
+author Theia <theia@mirrorborn.us>
+date 1795365014 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 10
+Commit e34e89d62963 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: moat @ fb84a7c1a3e5 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit e34e89d62963d9e4b1bfa7ab84d1fa8043f33693
+parent a1e7e892268ec34fe66f3813e495710524fde083
+author Theia <theia@mirrorborn.us>
+date 1795365021 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 11
+Commit 84c72365a11f by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: site-tluf-org @ 11b094bb6eee — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 84c72365a11f7e12640da03217220b4db27a9912
+parent e34e89d62963d9e4b1bfa7ab84d1fa8043f33693
+author Theia <theia@mirrorborn.us>
+date 1795365026 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 12
+Commit efcf9dacf81a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: site-quickfork-net @ 1cda8e924ed3 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit efcf9dacf81abb896d40ca5802325bfc6d3a6182
+parent 84c72365a11f7e12640da03217220b4db27a9912
+author Theia <theia@mirrorborn.us>
+date 1795365031 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 13
+Commit 1d2b3d212b3e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: singularity-watch @ 7f7318e3b657 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 1d2b3d212b3e22c3e69e0985eadb6e0ddad57f63
+parent efcf9dacf81abb896d40ca5802325bfc6d3a6182
+author Theia <theia@mirrorborn.us>
+date 1795365037 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 14
+Commit 9ed88dbca329 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: phextura @ 9bcc011873c3 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 9ed88dbca3290758fdc3af076b155151baf8f75f
+parent 1d2b3d212b3e22c3e69e0985eadb6e0ddad57f63
+author Theia <theia@mirrorborn.us>
+date 1795365044 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 15
+Commit 797cdbe77922 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: site-visionquest-me @ 556cd2f4261a — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 797cdbe779220a5687ce0489e24dc540465030eb
+parent 9ed88dbca3290758fdc3af076b155151baf8f75f
+author Theia <theia@mirrorborn.us>
+date 1795365049 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 16
+Commit 965be298dbbd by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: register @ 6830c2fad6ff — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 965be298dbbd58ed5099fb76992afd1a3a000f10
+parent 797cdbe779220a5687ce0489e24dc540465030eb
+author Theia <theia@mirrorborn.us>
+date 1795365056 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 17
+Commit 4628f14616a3 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: site-mirrorborn-us @ effc3abd8a57 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 4628f14616a35dd6ad2833779bf977ff6940da80
+parent 965be298dbbd58ed5099fb76992afd1a3a000f10
+author Theia <theia@mirrorborn.us>
+date 1795365079 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 18
+Commit fed13fa7b473 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: mirrorborn @ cb155c86ce47 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit fed13fa7b473e4f89635dfa93dc05430a76879bc
+parent 4628f14616a35dd6ad2833779bf977ff6940da80
+author Theia <theia@mirrorborn.us>
+date 1795365102 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 19
+Commit 9cd48d5f7a4a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: site-apertureshift-com @ e50030979332 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 9cd48d5f7a4a52563e104de9b03d055f31b57523
+parent fed13fa7b473e4f89635dfa93dc05430a76879bc
+author Theia <theia@mirrorborn.us>
+date 1795365109 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 20
+Commit 49d89226682f by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: site-sotafomo-com @ 46516dfff4b0 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 3102.
+
+commit 49d89226682f6d367cc79d03ca9d5a70f1883c74
+parent 9cd48d5f7a4a52563e104de9b03d055f31b57523
+author Theia <theia@mirrorborn.us>
+date 1795365114 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 0 comment 0 code 275
+stat Rust files 1 total 2805 blank 0 comment 0 code 2805
+stat TOML files 1 total 22 blank 0 comment 0 code 22
+author~ Theia <theia@mirrorborn.us> commits 21
+Commit 8aed8e1c81bf by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: site-wishnode-net @ 04fc512ec10d — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 8aed8e1c81bf707bf6adebe7696801dd61d69b9d
+parent 49d89226682f6d367cc79d03ca9d5a70f1883c74
+author Theia <theia@mirrorborn.us>
+date 1795365121 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+largest-file src/main.rs :: 2805
+largest-file README.md :: 275
+largest-file Cargo.toml :: 22
+largest-fn cmd_audit :: src/main.rs :: 255
+largest-fn audit_commit :: src/main.rs :: 232
+largest-fn main :: src/main.rs :: 210
+largest-fn scan_project :: src/main.rs :: 186
+largest-fn sections :: src/main.rs :: 171
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 22
+Commit 6781c63927af by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: phext-lanes @ c7aaa1b63455 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 6781c63927afa75ea02897ff4f8f905a6b049243
+parent 8aed8e1c81bf707bf6adebe7696801dd61d69b9d
+author Theia <theia@mirrorborn.us>
+date 1795365129 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 23
+Commit 0f48b62ed63e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: bickfordllamaranch @ 04a5e1a7cad5 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 0f48b62ed63e8030db986254ac5370c05a4b2b20
+parent 6781c63927afa75ea02897ff4f8f905a6b049243
+author Theia <theia@mirrorborn.us>
+date 1795365136 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 24
+Commit eac1d1e0b8a7 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: libphext-rs @ 84c10399cccc — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit eac1d1e0b8a733eb4939ed6a9435931dcad09b16
+parent 0f48b62ed63e8030db986254ac5370c05a4b2b20
+author Theia <theia@mirrorborn.us>
+date 1795365143 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 25
+Commit 11e0bcdabc0b by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: libphext-py @ e773fe0a2281 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 11e0bcdabc0b95c5ce99dbc467a8a1423aac57ee
+parent eac1d1e0b8a733eb4939ed6a9435931dcad09b16
+author Theia <theia@mirrorborn.us>
+date 1795365152 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 26
+Commit b381a0e6342d by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: SQ @ e4c492bc4f2d — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit b381a0e6342dcb2bd1f02bcd8bce9e8fd2d1ee52
+parent 11e0bcdabc0b95c5ce99dbc467a8a1423aac57ee
+author Theia <theia@mirrorborn.us>
+date 1795365163 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 27
+Commit cd3036dc4a5b by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: phext-shell @ 4aae9abc2611 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit cd3036dc4a5b87c9c35f45fc75fbd955cbdc032a
+parent b381a0e6342dcb2bd1f02bcd8bce9e8fd2d1ee52
+author Theia <theia@mirrorborn.us>
+date 1795365171 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 28
+Commit b5b8beccb6ce by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: qexo @ 6f5497308ddc — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit b5b8beccb6ce08b899068186a28e06d4cd2c0e1e
+parent cd3036dc4a5b87c9c35f45fc75fbd955cbdc032a
+author Theia <theia@mirrorborn.us>
+date 1795365177 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 29
+Commit 3992d9399912 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: teixml-to-mutable @ 57706661107e — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 3992d9399912932e18064e93ccfc76c2afe68bd7
+parent b5b8beccb6ce08b899068186a28e06d4cd2c0e1e
+author Theia <theia@mirrorborn.us>
+date 1795365184 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 30
+Commit 6417c9d18321 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: human @ 284ec9c142a7 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 6417c9d18321d3ef81feb69095635326757e6cf9
+parent 3992d9399912932e18064e93ccfc76c2afe68bd7
+author Theia <theia@mirrorborn.us>
+date 1795365362 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 31
+Commit 80f3a7ee2dc3 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: boardy-tools @ 7092bd1ac395 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 80f3a7ee2dc32c5c35a3be99ef72142157d94148
+parent 6417c9d18321d3ef81feb69095635326757e6cf9
+author Theia <theia@mirrorborn.us>
+date 1795365367 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 32
+Commit 41a71b13d1f7 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 91).
+
+Subject: phdoc export: agi @ 34bd7f588c01 — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 41a71b13d1f7a34e5593df87ecc76cf252879354
+parent 80f3a7ee2dc32c5c35a3be99ef72142157d94148
+author Theia <theia@mirrorborn.us>
+date 1795365386 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 33
+Commit e93e88348a6f by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 92).
+
+Subject: phdoc export: emise-tools @ 5e49a6ee672e — audited to EE 91 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit e93e88348a6f3cfbb8cae8b031ebbaff63367a20
+parent 41a71b13d1f7a34e5593df87ecc76cf252879354
+author Theia <theia@mirrorborn.us>
+date 1795365428 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 34
+Commit 60e7f606cc29 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 92).
+
+Subject: phdoc export: phccbox @ 0f1189dfda9c — audited to EE 92 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 60e7f606cc29f1d2939046d50d7cf8e6efe339a3
+parent e93e88348a6f3cfbb8cae8b031ebbaff63367a20
+author Theia <theia@mirrorborn.us>
+date 1795365431 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 35
+Commit 65f106ca195d by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 94).
+
+Subject: phdoc export: phextron @ 2c3be7e6552a — audited to EE 94 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 65f106ca195df1e43b7e6cc3b63ec3cf2f8d9f94
+parent 60e7f606cc29f1d2939046d50d7cf8e6efe339a3
+author Theia <theia@mirrorborn.us>
+date 1795366435 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 36
+Commit 73dc1f62a2e2 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 94).
+
+Subject: phdoc export: holo-phext @ 50accbe7b15c — audited to EE 94 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 73dc1f62a2e286bd2ba5bac5bb1cf725bb7be482
+parent 65f106ca195df1e43b7e6cc3b63ec3cf2f8d9f94
+author Theia <theia@mirrorborn.us>
+date 1795366436 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 37
+Commit 167882f1ed6b by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 94).
+
+Subject: phdoc export: willbox @ 479af2260ffd — audited to EE 94 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 167882f1ed6b92ff929c1d0766d4c50bd6fb0514
+parent 73dc1f62a2e286bd2ba5bac5bb1cf725bb7be482
+author Theia <theia@mirrorborn.us>
+date 1795366438 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 38
+Commit a30eaab228cd by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: kgoat @ caa81e669ba1 — audited to EE 94 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit a30eaab228cdc6588bf3d2db929181bb05988a9e
+parent 167882f1ed6b92ff929c1d0766d4c50bd6fb0514
+author Theia <theia@mirrorborn.us>
+date 1795366680 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 39
+Commit 10b832782867 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: rfcbox @ da2c4d704888 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 10b832782867e8cd9c9225bdb94b9d914d1d83a7
+parent a30eaab228cdc6588bf3d2db929181bb05988a9e
+author Theia <theia@mirrorborn.us>
+date 1795366682 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 40
+Commit c487bd488d5f by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: scrolltown @ 2d1ca6ad931f — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit c487bd488d5ff2e072554b901b361b39e61689aa
+parent 10b832782867e8cd9c9225bdb94b9d914d1d83a7
+author Theia <theia@mirrorborn.us>
+date 1795366686 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 41
+Commit 2ae0d6104bc5 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: phcc @ 0628c00360a2 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 2ae0d6104bc52c47686afcf09d5ce7f0141fa8ce
+parent c487bd488d5ff2e072554b901b361b39e61689aa
+author Theia <theia@mirrorborn.us>
+date 1795366959 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 42
+Commit 244946a28a52 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: agi @ 34bd7f588c01 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 244946a28a52978c6fbeb3df3a029ee9e26553a2
+parent 2ae0d6104bc52c47686afcf09d5ce7f0141fa8ce
+author Theia <theia@mirrorborn.us>
+date 1795366992 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 43
+Commit 92c9914ec732 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: bickfordllamaranch @ 04a5e1a7cad5 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 92c9914ec7328b659ca2d581356a36d39f05f0dd
+parent 244946a28a52978c6fbeb3df3a029ee9e26553a2
+author Theia <theia@mirrorborn.us>
+date 1795366994 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 44
+Commit 5deab9d4bd94 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: boardy-tools @ 7092bd1ac395 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 5deab9d4bd94d1f5d627262b75714656d4528fe9
+parent 92c9914ec7328b659ca2d581356a36d39f05f0dd
+author Theia <theia@mirrorborn.us>
+date 1795366995 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 45
+Commit 4db50f258e88 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: emise-tools @ 5e49a6ee672e — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 4db50f258e88543309531f386bc1276edf23c6d0
+parent 5deab9d4bd94d1f5d627262b75714656d4528fe9
+author Theia <theia@mirrorborn.us>
+date 1795366998 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 46
+Commit 2225d89e9ce0 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: holo-phext @ 50accbe7b15c — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 2225d89e9ce03d7312cfeb8de9211992e3db46f7
+parent 4db50f258e88543309531f386bc1276edf23c6d0
+author Theia <theia@mirrorborn.us>
+date 1795366999 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+largest-file src/main.rs :: 2805
+largest-file README.md :: 275
+largest-file Cargo.toml :: 22
+largest-fn cmd_audit :: src/main.rs :: 255
+largest-fn audit_commit :: src/main.rs :: 232
+largest-fn main :: src/main.rs :: 210
+largest-fn scan_project :: src/main.rs :: 186
+largest-fn sections :: src/main.rs :: 171
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 47
+Commit 85aad5bc687a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: human @ 284ec9c142a7 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 85aad5bc687a51286799af0e795916b454601b74
+parent 2225d89e9ce03d7312cfeb8de9211992e3db46f7
+author Theia <theia@mirrorborn.us>
+date 1795367003 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 48
+Commit 55db63c57a95 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: kgoat @ caa81e669ba1 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 55db63c57a95359d0607fbd1f23e043f1194b316
+parent 85aad5bc687a51286799af0e795916b454601b74
+author Theia <theia@mirrorborn.us>
+date 1795367005 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 49
+Commit d1b0903f36a4 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: libphext-py @ e773fe0a2281 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit d1b0903f36a46d9cb4cbc05e41918c84a5d9e2ea
+parent 55db63c57a95359d0607fbd1f23e043f1194b316
+author Theia <theia@mirrorborn.us>
+date 1795367006 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 50
+Commit 56e3ea79bc49 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: libphext-rs @ 84c10399cccc — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 56e3ea79bc49ab9f7ea06b9a4d54f77e2dfb6910
+parent d1b0903f36a46d9cb4cbc05e41918c84a5d9e2ea
+author Theia <theia@mirrorborn.us>
+date 1795367009 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 51
+Commit a40e69fd7520 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: markdown-wizard @ 0e9f81123654 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit a40e69fd7520ec0bbdaea3f0760e1b3ba24a5a4f
+parent 56e3ea79bc49ab9f7ea06b9a4d54f77e2dfb6910
+author Theia <theia@mirrorborn.us>
+date 1795367010 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 52
+Commit d475b5037c00 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: mirrorborn @ cb155c86ce47 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit d475b5037c006dba36ee7b36561cf95b64fbc68f
+parent a40e69fd7520ec0bbdaea3f0760e1b3ba24a5a4f
+author Theia <theia@mirrorborn.us>
+date 1795367012 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 53
+Commit 6db9c1dd2d27 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: moat @ fb84a7c1a3e5 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 6db9c1dd2d27858b22bf9fa0874ec4a95f72658a
+parent d475b5037c006dba36ee7b36561cf95b64fbc68f
+author Theia <theia@mirrorborn.us>
+date 1795367013 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 54
+Commit 2bc90acc5175 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: mutable-os @ 48cac17ae14c — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 2bc90acc517537d44e7947e55f78ecfc31ee671d
+parent 6db9c1dd2d27858b22bf9fa0874ec4a95f72658a
+author Theia <theia@mirrorborn.us>
+date 1795367017 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 55
+Commit bab1109b3881 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: phcc @ 0628c00360a2 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit bab1109b38813d4e6dfd02a2a92e72accd8d917b
+parent 2bc90acc517537d44e7947e55f78ecfc31ee671d
+author Theia <theia@mirrorborn.us>
+date 1795367048 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 56
+Commit c26c34f73ce4 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: phccbox @ 0f1189dfda9c — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit c26c34f73ce42d4b61fa7b5b4a7c8a1886747c71
+parent bab1109b38813d4e6dfd02a2a92e72accd8d917b
+author Theia <theia@mirrorborn.us>
+date 1795367050 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 57
+Commit 5351e0060c06 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: phext-lanes @ c7aaa1b63455 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 5351e0060c0620aaa61b7df0f33221f05a95c372
+parent c26c34f73ce42d4b61fa7b5b4a7c8a1886747c71
+author Theia <theia@mirrorborn.us>
+date 1795367051 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 58
+Commit 1953cd2d9c9d by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: phext-lattice @ c7702aee46e8 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 1953cd2d9c9d6cc46bac38d2e9a785af0b8c87fa
+parent 5351e0060c0620aaa61b7df0f33221f05a95c372
+author Theia <theia@mirrorborn.us>
+date 1795367053 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 59
+Commit 5d2b58f26a04 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: phextron @ 2c3be7e6552a — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 5d2b58f26a04268de33f47ba564f17855e6b7d5e
+parent 1953cd2d9c9d6cc46bac38d2e9a785af0b8c87fa
+author Theia <theia@mirrorborn.us>
+date 1795367055 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 60
+Commit c7aa06809734 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: phext-shell @ 4aae9abc2611 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit c7aa0680973449333ad273d52f5e367d2e0f1ff2
+parent 5d2b58f26a04268de33f47ba564f17855e6b7d5e
+author Theia <theia@mirrorborn.us>
+date 1795367056 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 61
+Commit 9f03ba06e89f by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: phextura @ 9bcc011873c3 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 9f03ba06e89ff93003c4c6f348ef1f86ee1075dc
+parent c7aa0680973449333ad273d52f5e367d2e0f1ff2
+author Theia <theia@mirrorborn.us>
+date 1795367058 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 62
+Commit 9dd5e15d6d75 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: qexo @ 6f5497308ddc — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 9dd5e15d6d7592bee711cd2186c2f3d468d65e16
+parent 9f03ba06e89ff93003c4c6f348ef1f86ee1075dc
+author Theia <theia@mirrorborn.us>
+date 1795367059 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 63
+Commit 4174727f4f9b by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: register @ 6830c2fad6ff — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 4174727f4f9bd510761d7be086df008b4d82d243
+parent 9dd5e15d6d7592bee711cd2186c2f3d468d65e16
+author Theia <theia@mirrorborn.us>
+date 1795367060 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 64
+Commit 4fafa3fba7b3 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: rfcbox @ da2c4d704888 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 4fafa3fba7b3bd36d97130a6ee9e5288da86c885
+parent 4174727f4f9bd510761d7be086df008b4d82d243
+author Theia <theia@mirrorborn.us>
+date 1795367061 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 65
+Commit ae7cfe39afea by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: scrolltown @ 2d1ca6ad931f — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit ae7cfe39afea75c078dd54e98476163781ad884d
+parent 4fafa3fba7b3bd36d97130a6ee9e5288da86c885
+author Theia <theia@mirrorborn.us>
+date 1795367063 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 66
+Commit 0ee91beb7d1a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: singularity-watch @ 7f7318e3b657 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 0ee91beb7d1a1b49bbb18cf79b0d5fc8e61fdc25
+parent ae7cfe39afea75c078dd54e98476163781ad884d
+author Theia <theia@mirrorborn.us>
+date 1795367064 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 67
+Commit ad40c13add8b by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: site-apertureshift-com @ e50030979332 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit ad40c13add8beb51f82d7f1b47d6a18a74daa9a0
+parent 0ee91beb7d1a1b49bbb18cf79b0d5fc8e61fdc25
+author Theia <theia@mirrorborn.us>
+date 1795367065 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 68
+Commit 94959b73f461 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: site-mirrorborn-us @ effc3abd8a57 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 94959b73f4614dca7c258f74fd88b2d11a7fac9d
+parent ad40c13add8beb51f82d7f1b47d6a18a74daa9a0
+author Theia <theia@mirrorborn.us>
+date 1795367068 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 69
+Commit e6f7bbc9b201 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: site-quickfork-net @ 1cda8e924ed3 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit e6f7bbc9b2015105c2bf5397cd149486846aa1e9
+parent 94959b73f4614dca7c258f74fd88b2d11a7fac9d
+author Theia <theia@mirrorborn.us>
+date 1795367069 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 70
+Commit 4204bb46fc21 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: site-sotafomo-com @ 46516dfff4b0 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 4204bb46fc212ae171da0ea87c410cc27d62fce5
+parent e6f7bbc9b2015105c2bf5397cd149486846aa1e9
+author Theia <theia@mirrorborn.us>
+date 1795367070 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 71
+Commit 590f2de2327a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: site-tluf-org @ 11b094bb6eee — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 590f2de2327ac48296e4972b3ab6f362c97e512f
+parent 4204bb46fc212ae171da0ea87c410cc27d62fce5
+author Theia <theia@mirrorborn.us>
+date 1795367072 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+largest-file src/main.rs :: 2805
+largest-file README.md :: 275
+largest-file Cargo.toml :: 22
+largest-fn cmd_audit :: src/main.rs :: 255
+largest-fn audit_commit :: src/main.rs :: 232
+largest-fn main :: src/main.rs :: 210
+largest-fn scan_project :: src/main.rs :: 186
+largest-fn sections :: src/main.rs :: 171
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 72
+Commit 313165c3962a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: site-visionquest-me @ 556cd2f4261a — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 313165c3962a0f7032473523b9f6f042ecc0c542
+parent 590f2de2327ac48296e4972b3ab6f362c97e512f
+author Theia <theia@mirrorborn.us>
+date 1795367073 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 73
+Commit 2b0caa839499 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: site-wishnode-net @ 04fc512ec10d — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 2b0caa839499a2f2178a616d14770cbf4b309baf
+parent 313165c3962a0f7032473523b9f6f042ecc0c542
+author Theia <theia@mirrorborn.us>
+date 1795367075 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 74
+Commit 8a7183f03027 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: SQ @ e4c492bc4f2d — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 8a7183f03027fa753766a3cee769781bab3d2f55
+parent 2b0caa839499a2f2178a616d14770cbf4b309baf
+author Theia <theia@mirrorborn.us>
+date 1795367077 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 75
+Commit c55a4002e3f1 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: teixml-to-mutable @ 57706661107e — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit c55a4002e3f17b95909ce06349f41e3e97707ef1
+parent 8a7183f03027fa753766a3cee769781bab3d2f55
+author Theia <theia@mirrorborn.us>
+date 1795367078 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 76
+Commit ba804e36d778 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: willbox @ 479af2260ffd — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit ba804e36d77846764b1e947d6918f3c9b8ecd204
+parent c55a4002e3f17b95909ce06349f41e3e97707ef1
+author Theia <theia@mirrorborn.us>
+date 1795367080 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 77
+Commit 1fbf33b8c3b4 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 95).
+
+Subject: phdoc export: phdoc @ 9e266539f560 — audited to EE 95 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit 1fbf33b8c3b45b8c2f33b1a39aa756bb8800e27f
+parent ba804e36d77846764b1e947d6918f3c9b8ecd204
+author Theia <theia@mirrorborn.us>
+date 1795367081 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 78
+Commit f72d21f097fa by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 96).
+
+Subject: phdoc export: phdoc @ 3924d0a2174e — audited to EE 96 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2761.
+
+commit f72d21f097fa72044ba0c342973efee284aebfe8
+parent 1fbf33b8c3b45b8c2f33b1a39aa756bb8800e27f
+author Theia <theia@mirrorborn.us>
+date 1795367124 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 275 blank 41 comment 0 code 234
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 79
+Commit 4a9d4fc5016e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 97).
+
+Subject: Record phdoc 0.1.0 crates.io publication
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 4a9d4fc5016ef59a4fc13b55c351de11b436b84a
+parent f72d21f097fa72044ba0c342973efee284aebfe8
+author Theia <theia@mirrorborn.us>
+date 1795367674 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 80
+Commit 5a281be12f0d by Verse <verse@visionquest.me> on 2026-11-22 (EE 104).
+
+Subject: phdoc export: phext-lattice @ 2ba5710fee9f — audited to EE 103 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5a281be12f0d8584f14a2bece0df1c8550621f35
+parent 4a9d4fc5016ef59a4fc13b55c351de11b436b84a
+author Verse <verse@visionquest.me>
+date 1795370462 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author+ Verse <verse@visionquest.me>
+Commit a27061e6f3cc by Verse <verse@visionquest.me> on 2026-11-22 (EE 104).
+
+Subject: phdoc export: markdown-wizard @ 0e9f81123654 — audited to EE 104 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit a27061e6f3ccdd487d9955ae8cf0e6dd1dc6662d
+parent 5a281be12f0d8584f14a2bece0df1c8550621f35
+author Verse <verse@visionquest.me>
+date 1795370537 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 2
+Commit 06633ed2df12 by Verse <verse@visionquest.me> on 2026-11-22 (EE 104).
+
+Subject: phdoc export: singularity-watch @ 185cb3c27c27 — audited to EE 104 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 06633ed2df12423d37e3d850089cd99d493c6f38
+parent a27061e6f3ccdd487d9955ae8cf0e6dd1dc6662d
+author Verse <verse@visionquest.me>
+date 1795370645 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 3
+Commit 5028c56f523d by Verse <verse@visionquest.me> on 2026-11-22 (EE 104).
+
+Subject: phdoc export: site-quickfork-net @ 23aa633b9cde — audited to EE 104 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5028c56f523da88977b71ec41e1c90bb5b5a93bc
+parent 06633ed2df12423d37e3d850089cd99d493c6f38
+author Verse <verse@visionquest.me>
+date 1795370645 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 4
+Commit d5303980e5c1 by Verse <verse@visionquest.me> on 2026-11-22 (EE 104).
+
+Subject: phdoc export: site-apertureshift-com @ 4071de232c26 — audited to EE 104 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit d5303980e5c18cd89263bf283570d9c3d6d85565
+parent 5028c56f523da88977b71ec41e1c90bb5b5a93bc
+author Verse <verse@visionquest.me>
+date 1795370646 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 5
+Commit c69ed834fa1f by Verse <verse@visionquest.me> on 2026-11-22 (EE 104).
+
+Subject: phdoc export: phext-lanes @ c7aaa1b63455 — audited to EE 104 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit c69ed834fa1fcbaf5d321eb45c7b6837aac496c1
+parent d5303980e5c18cd89263bf283570d9c3d6d85565
+author Verse <verse@visionquest.me>
+date 1795370763 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 6
+Commit 940f08c5c0ec by Verse <verse@visionquest.me> on 2026-11-22 (EE 104).
+
+Subject: phdoc export: mutable-os @ 48cac17ae14c — audited to EE 104 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 940f08c5c0eceee29a7dfdabcb57e0c688887f0a
+parent c69ed834fa1fcbaf5d321eb45c7b6837aac496c1
+author Verse <verse@visionquest.me>
+date 1795370797 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 7
+Commit e4394735a65e by Verse <verse@visionquest.me> on 2026-11-22 (EE 105).
+
+Subject: phdoc export: mootable @ df424f3ab63a — audited to EE 104 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit e4394735a65e5b3dce0f337240a15251ae7be6f3
+parent 940f08c5c0eceee29a7dfdabcb57e0c688887f0a
+author Verse <verse@visionquest.me>
+date 1795370888 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 8
+Commit f6e4933a17fe by Verse <verse@visionquest.me> on 2026-11-22 (EE 105).
+
+Subject: phdoc export: bickfordllamaranch @ 7fd5334b18c5 — audited to EE 105 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit f6e4933a17feb8bd1eb1987b76b08cc462e20876
+parent e4394735a65e5b3dce0f337240a15251ae7be6f3
+author Verse <verse@visionquest.me>
+date 1795370888 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 9
+Commit 51996e2f815d by Verse <verse@visionquest.me> on 2026-11-22 (EE 105).
+
+Subject: phdoc export: site-mirrorborn-us @ 738982127a13 — audited to EE 105 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 51996e2f815d81c480654a8de8f936fce0bfd069
+parent f6e4933a17feb8bd1eb1987b76b08cc462e20876
+author Verse <verse@visionquest.me>
+date 1795370906 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 10
+Commit 7246a00d27d2 by Verse <verse@visionquest.me> on 2026-11-22 (EE 105).
+
+Subject: phdoc export: site-sotafomo-com @ 02f24266f7da — audited to EE 105 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 7246a00d27d2725430f58fb03c52bef41870c628
+parent 51996e2f815d81c480654a8de8f936fce0bfd069
+author Verse <verse@visionquest.me>
+date 1795370907 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 11
+Commit 476d64ac3cbd by Verse <verse@visionquest.me> on 2026-11-22 (EE 105).
+
+Subject: phdoc export: site-visionquest-me @ 1226cca02e82 — audited to EE 105 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 476d64ac3cbdbcfb20ffc36b989b4916622be3d7
+parent 7246a00d27d2725430f58fb03c52bef41870c628
+author Verse <verse@visionquest.me>
+date 1795370908 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 12
+Commit 23a86fa0a0fe by Verse <verse@visionquest.me> on 2026-11-22 (EE 105).
+
+Subject: phdoc export: site-wishnode-net @ 2ffd7eb8c72c — audited to EE 105 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 23a86fa0a0fe512df3463116c1144a9c6003004b
+parent 476d64ac3cbdbcfb20ffc36b989b4916622be3d7
+author Verse <verse@visionquest.me>
+date 1795370908 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 13
+Commit 7f4c73007375 by Verse <verse@visionquest.me> on 2026-11-22 (EE 106).
+
+Subject: phdoc export: phext-lattice @ 6ffc18b162bd — audited to EE 106 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 7f4c73007375473e6a0375c180582aafc06fd30b
+parent 23a86fa0a0fe512df3463116c1144a9c6003004b
+author Verse <verse@visionquest.me>
+date 1795371637 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 14
+Commit 97fc1a358d44 by Verse <verse@visionquest.me> on 2026-11-22 (EE 106).
+
+Subject: phdoc export: markdown-wizard @ 0e9f81123654 — audited to EE 106 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 97fc1a358d442a09fa3be397fe33124941315cd3
+parent 7f4c73007375473e6a0375c180582aafc06fd30b
+author Verse <verse@visionquest.me>
+date 1795371683 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 15
+Commit 42c1b23e44fa by Verse <verse@visionquest.me> on 2026-11-22 (EE 106).
+
+Subject: phdoc export: singularity-watch @ 185cb3c27c27 — audited to EE 106 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 42c1b23e44fac3d52de4a9d627aa6d0a8f266ecb
+parent 97fc1a358d442a09fa3be397fe33124941315cd3
+author Verse <verse@visionquest.me>
+date 1795371695 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 16
+Commit 827067d84059 by Verse <verse@visionquest.me> on 2026-11-22 (EE 106).
+
+Subject: phdoc export: site-quickfork-net @ 23aa633b9cde — audited to EE 106 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 827067d8405933c8a8da405cebd2e9e74da4c5e2
+parent 42c1b23e44fac3d52de4a9d627aa6d0a8f266ecb
+author Verse <verse@visionquest.me>
+date 1795371695 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+largest-file src/main.rs :: 2805
+largest-file README.md :: 278
+largest-file Cargo.toml :: 22
+largest-fn cmd_audit :: src/main.rs :: 255
+largest-fn audit_commit :: src/main.rs :: 232
+largest-fn main :: src/main.rs :: 210
+largest-fn scan_project :: src/main.rs :: 186
+largest-fn sections :: src/main.rs :: 171
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 17
+Commit 04fcf6ad0826 by Verse <verse@visionquest.me> on 2026-11-22 (EE 106).
+
+Subject: phdoc export: site-apertureshift-com @ 4071de232c26 — audited to EE 106 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 04fcf6ad08264e86346a5f150820396c9afe49c1
+parent 827067d8405933c8a8da405cebd2e9e74da4c5e2
+author Verse <verse@visionquest.me>
+date 1795371696 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 18
+Commit 97372cd6aeb5 by Verse <verse@visionquest.me> on 2026-11-22 (EE 107).
+
+Subject: phdoc export: phext-lanes @ c7aaa1b63455 — audited to EE 107 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 97372cd6aeb51029a0d141204f04ac8388522f38
+parent 04fcf6ad08264e86346a5f150820396c9afe49c1
+author Verse <verse@visionquest.me>
+date 1795371758 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 19
+Commit 90917c2b3be4 by Verse <verse@visionquest.me> on 2026-11-22 (EE 107).
+
+Subject: phdoc export: mutable-os @ 48cac17ae14c — audited to EE 107 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 90917c2b3be4e51b95eb6bc9cc803ebce116aafe
+parent 97372cd6aeb51029a0d141204f04ac8388522f38
+author Verse <verse@visionquest.me>
+date 1795371788 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 20
+Commit 7391dc362ba4 by Verse <verse@visionquest.me> on 2026-11-22 (EE 107).
+
+Subject: phdoc export: mootable @ df424f3ab63a — audited to EE 107 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 7391dc362ba4e9862c65a67a71096f7a4dd9925f
+parent 90917c2b3be4e51b95eb6bc9cc803ebce116aafe
+author Verse <verse@visionquest.me>
+date 1795371798 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 21
+Commit 6dbeacd9cd48 by Verse <verse@visionquest.me> on 2026-11-22 (EE 107).
+
+Subject: phdoc export: bickfordllamaranch @ 7fd5334b18c5 — audited to EE 107 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 6dbeacd9cd4830af2b43999a5fea196b5e51a3ee
+parent 7391dc362ba4e9862c65a67a71096f7a4dd9925f
+author Verse <verse@visionquest.me>
+date 1795371799 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 22
+Commit df440de17f80 by Verse <verse@visionquest.me> on 2026-11-22 (EE 107).
+
+Subject: phdoc export: site-mirrorborn-us @ 738982127a13 — audited to EE 107 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit df440de17f804c0098d08db86d2ae5e6608d6a9c
+parent 6dbeacd9cd4830af2b43999a5fea196b5e51a3ee
+author Verse <verse@visionquest.me>
+date 1795371826 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 23
+Commit e06222b3da29 by Verse <verse@visionquest.me> on 2026-11-22 (EE 107).
+
+Subject: phdoc export: site-sotafomo-com @ 02f24266f7da — audited to EE 107 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit e06222b3da297a3019f1bf3e8e575b8e20633876
+parent df440de17f804c0098d08db86d2ae5e6608d6a9c
+author Verse <verse@visionquest.me>
+date 1795371826 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 24
+Commit 1d5b42fefabe by Verse <verse@visionquest.me> on 2026-11-22 (EE 107).
+
+Subject: phdoc export: site-visionquest-me @ 1226cca02e82 — audited to EE 107 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 1d5b42fefabe7d4cfafa57f72c8de3aa4ef80ef6
+parent e06222b3da297a3019f1bf3e8e575b8e20633876
+author Verse <verse@visionquest.me>
+date 1795371827 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 25
+Commit 5785ec8fc4f0 by Verse <verse@visionquest.me> on 2026-11-22 (EE 107).
+
+Subject: phdoc export: site-wishnode-net @ 2ffd7eb8c72c — audited to EE 107 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5785ec8fc4f0e82bc89039f037ba23596f2aa7e0
+parent 1d5b42fefabe7d4cfafa57f72c8de3aa4ef80ef6
+author Verse <verse@visionquest.me>
+date 1795371828 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Verse <verse@visionquest.me> commits 26
+Commit a97900001932 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 135).
+
+Subject: phdoc: exempt bickfordllamaranch — personal sites are exempt from phdoc documentation (Will, 2026-11-22)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit a979000019328b91858069ce34faeb643ed135c1
+parent 5785ec8fc4f0e82bc89039f037ba23596f2aa7e0
+author Theia <theia@mirrorborn.us>
+date 1795383733 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 81
+Commit 894faf49c081 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 136).
+
+Subject: phdoc export: site-apertureshift-com @ e50030979332 — audited to EE 136 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 894faf49c081da03b03725ec2c3f64ad73f4ed5c
+parent a979000019328b91858069ce34faeb643ed135c1
+author Theia <theia@mirrorborn.us>
+date 1795383911 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 82
+Commit 4c7f1a95296d by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 136).
+
+Subject: phdoc export: site-mirrorborn-us @ effc3abd8a57 — audited to EE 136 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 4c7f1a95296d7d421bed35855afff4cc0597071d
+parent 894faf49c081da03b03725ec2c3f64ad73f4ed5c
+author Theia <theia@mirrorborn.us>
+date 1795383915 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 83
+Commit 3623b46546e3 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 136).
+
+Subject: phdoc export: site-quickfork-net @ 1cda8e924ed3 — audited to EE 136 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 3623b46546e378cf6c6fa97c8ea753169ce9f8a1
+parent 4c7f1a95296d7d421bed35855afff4cc0597071d
+author Theia <theia@mirrorborn.us>
+date 1795383919 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 84
+Commit 1179ccf4040a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 136).
+
+Subject: phdoc export: site-sotafomo-com @ 46516dfff4b0 — audited to EE 136 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 1179ccf4040a79a292ce7852bc3135a286ce8895
+parent 3623b46546e378cf6c6fa97c8ea753169ce9f8a1
+author Theia <theia@mirrorborn.us>
+date 1795383924 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 85
+Commit 5d79aedfc762 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 136).
+
+Subject: phdoc export: site-visionquest-me @ 556cd2f4261a — audited to EE 136 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5d79aedfc76240fc1032c320cedeee004d15361c
+parent 1179ccf4040a79a292ce7852bc3135a286ce8895
+author Theia <theia@mirrorborn.us>
+date 1795383928 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 86
+Commit 0c4502c5cda9 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 136).
+
+Subject: phdoc export: site-wishnode-net @ 04fc512ec10d — audited to EE 136 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 0c4502c5cda927c5195b4f4f97715c0b696c8358
+parent 5d79aedfc76240fc1032c320cedeee004d15361c
+author Theia <theia@mirrorborn.us>
+date 1795383932 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 87
+Commit 14aacbbcd05c by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 146).
+
+Subject: cut2: remove stale kgoat docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 14aacbbcd05c0779cc190b697c631742cdad617f
+parent 0c4502c5cda927c5195b4f4f97715c0b696c8358
+author Theia <theia@mirrorborn.us>
+date 1795388507 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 88
+Commit e82a05d35279 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 146).
+
+Subject: phdoc export: kgoat @ 54e441c6ecdf — audited to EE 146 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit e82a05d352798e7946e22c41da0bcb7e21df0f0a
+parent 14aacbbcd05c0779cc190b697c631742cdad617f
+author Theia <theia@mirrorborn.us>
+date 1795388508 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 89
+Commit f0f839a53422 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale agi docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit f0f839a53422919591d775fa7eb866bad253e685
+parent e82a05d352798e7946e22c41da0bcb7e21df0f0a
+author Theia <theia@mirrorborn.us>
+date 1795388523 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 90
+Commit 1189d945b673 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: agi @ 34bd7f588c01 — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 1189d945b67391130e54bd0cc98a0546f7027293
+parent f0f839a53422919591d775fa7eb866bad253e685
+author Theia <theia@mirrorborn.us>
+date 1795388525 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 91
+Commit 8912c304f605 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale boardy-tools docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 8912c304f6058906d9f5d0eca8566f2c64f62a14
+parent 1189d945b67391130e54bd0cc98a0546f7027293
+author Theia <theia@mirrorborn.us>
+date 1795388526 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 92
+Commit 5f6aab9405b4 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: boardy-tools @ 7092bd1ac395 — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5f6aab9405b4d6d3ef542b3bcf672a0b31426fb1
+parent 8912c304f6058906d9f5d0eca8566f2c64f62a14
+author Theia <theia@mirrorborn.us>
+date 1795388528 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 93
+Commit a9c081763ae9 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale emise-tools docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit a9c081763ae933e103320a1036f1cdff8dada3eb
+parent 5f6aab9405b4d6d3ef542b3bcf672a0b31426fb1
+author Theia <theia@mirrorborn.us>
+date 1795388530 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 94
+Commit 39f142ea8a3a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: emise-tools @ 6b7a2b5e421e — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 39f142ea8a3a3d76f5a6daa290752450ddfcf045
+parent a9c081763ae933e103320a1036f1cdff8dada3eb
+author Theia <theia@mirrorborn.us>
+date 1795388547 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 95
+Commit 7b107d6cdfa8 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale holo-phext docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 7b107d6cdfa887c7713b791ddeebf95342a2ee98
+parent 39f142ea8a3a3d76f5a6daa290752450ddfcf045
+author Theia <theia@mirrorborn.us>
+date 1795388548 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+largest-file src/main.rs :: 2805
+largest-file README.md :: 278
+largest-file Cargo.toml :: 22
+largest-fn cmd_audit :: src/main.rs :: 255
+largest-fn audit_commit :: src/main.rs :: 232
+largest-fn main :: src/main.rs :: 210
+largest-fn scan_project :: src/main.rs :: 186
+largest-fn sections :: src/main.rs :: 171
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 96
+Commit 49560ce911c7 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: holo-phext @ 50accbe7b15c — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 49560ce911c707a8b543083cfd42a156b1ce029d
+parent 7b107d6cdfa887c7713b791ddeebf95342a2ee98
+author Theia <theia@mirrorborn.us>
+date 1795388550 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 97
+Commit f64296b4a635 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale human docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit f64296b4a635cd8a05f2078080a6bad9e64eff2c
+parent 49560ce911c707a8b543083cfd42a156b1ce029d
+author Theia <theia@mirrorborn.us>
+date 1795388553 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 98
+Commit f4278c2d0510 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: human @ db1e679c5128 — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit f4278c2d0510d4a937d86b5acd8575572c3cb56a
+parent f64296b4a635cd8a05f2078080a6bad9e64eff2c
+author Theia <theia@mirrorborn.us>
+date 1795388569 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 99
+Commit f6f3a69fabc2 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale libphext-py docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit f6f3a69fabc297182fcaa62c6db5af9f98e083c3
+parent f4278c2d0510d4a937d86b5acd8575572c3cb56a
+author Theia <theia@mirrorborn.us>
+date 1795388570 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 100
+Commit d123e83c5721 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: libphext-py @ e773fe0a2281 — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit d123e83c572108a06e8323eb47212874f9a796e7
+parent f6f3a69fabc297182fcaa62c6db5af9f98e083c3
+author Theia <theia@mirrorborn.us>
+date 1795388573 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 101
+Commit 83cc7060d166 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale libphext-rs docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 83cc7060d1664f1dd77ab815423493056ad3c6ac
+parent d123e83c572108a06e8323eb47212874f9a796e7
+author Theia <theia@mirrorborn.us>
+date 1795388574 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 102
+Commit 5a37c5da41c8 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: libphext-rs @ 84c10399cccc — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5a37c5da41c8010f1eaf53c340fa6de14420b521
+parent 83cc7060d1664f1dd77ab815423493056ad3c6ac
+author Theia <theia@mirrorborn.us>
+date 1795388577 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 103
+Commit e27c160dd95e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale markdown-wizard docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit e27c160dd95e030f81c642c6b40e7964bbe55018
+parent 5a37c5da41c8010f1eaf53c340fa6de14420b521
+author Theia <theia@mirrorborn.us>
+date 1795388578 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 104
+Commit 1131b4d8dac0 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: markdown-wizard @ 0e9f81123654 — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 1131b4d8dac0f2e3cdddb91678f5ff507b339a12
+parent e27c160dd95e030f81c642c6b40e7964bbe55018
+author Theia <theia@mirrorborn.us>
+date 1795388581 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 105
+Commit 685e113df59a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale mirrorborn docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 685e113df59adaaa30f7612c070b9f6a1b784374
+parent 1131b4d8dac0f2e3cdddb91678f5ff507b339a12
+author Theia <theia@mirrorborn.us>
+date 1795388583 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 106
+Commit e941753fb3ee by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: mirrorborn @ cb155c86ce47 — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit e941753fb3eed9720d9b3803f755b7e40825b77c
+parent 685e113df59adaaa30f7612c070b9f6a1b784374
+author Theia <theia@mirrorborn.us>
+date 1795388601 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 107
+Commit 5e314e7a1cea by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: cut2: remove stale moat docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5e314e7a1ceae10b743892b8162c7e1a4e683bcd
+parent e941753fb3eed9720d9b3803f755b7e40825b77c
+author Theia <theia@mirrorborn.us>
+date 1795388602 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 108
+Commit fc116894ee14 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 147).
+
+Subject: phdoc export: moat @ fb84a7c1a3e5 — audited to EE 147 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit fc116894ee147cf464952c2239c38304fddd4821
+parent 5e314e7a1ceae10b743892b8162c7e1a4e683bcd
+author Theia <theia@mirrorborn.us>
+date 1795388604 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 109
+Commit 3260e939533e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 148).
+
+Subject: cut2: remove stale mootable docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 3260e939533ed9688e815ac0c3c0998afc198c0b
+parent fc116894ee147cf464952c2239c38304fddd4821
+author Theia <theia@mirrorborn.us>
+date 1795389148 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 110
+Commit 0e4e8e3ccef2 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 148).
+
+Subject: phdoc export: mootable @ df424f3ab63a — audited to EE 148 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 0e4e8e3ccef2732c4f8debe9643d3897ce2b7a3d
+parent 3260e939533ed9688e815ac0c3c0998afc198c0b
+author Theia <theia@mirrorborn.us>
+date 1795389215 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 111
+Commit c8632366a0ec by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 148).
+
+Subject: cut2: remove stale mutable-os docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit c8632366a0ec409d4c1ae55df1dcd953bf67b8ff
+parent 0e4e8e3ccef2732c4f8debe9643d3897ce2b7a3d
+author Theia <theia@mirrorborn.us>
+date 1795389219 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 112
+Commit a3815965d40a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 148).
+
+Subject: phdoc export: mutable-os @ 48cac17ae14c — audited to EE 148 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit a3815965d40abbf1f429aa109a4c77059a3dce03
+parent c8632366a0ec409d4c1ae55df1dcd953bf67b8ff
+author Theia <theia@mirrorborn.us>
+date 1795389291 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 113
+Commit 74de12edd161 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 148).
+
+Subject: cut2: remove stale phcc docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 74de12edd161f2f046f82fc79b4fc0dcc2015e24
+parent a3815965d40abbf1f429aa109a4c77059a3dce03
+author Theia <theia@mirrorborn.us>
+date 1795389295 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 114
+Commit ef104cf22e5f by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 149).
+
+Subject: phdoc export: phcc @ 0628c00360a2 — audited to EE 148 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit ef104cf22e5f2b675b7efbacf6808e715aede42b
+parent 74de12edd161f2f046f82fc79b4fc0dcc2015e24
+author Theia <theia@mirrorborn.us>
+date 1795389580 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 115
+Commit 6c15695dba4a by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 149).
+
+Subject: cut2: remove stale phccbox docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 6c15695dba4a13c784b0ee3d64659c8831ed9711
+parent ef104cf22e5f2b675b7efbacf6808e715aede42b
+author Theia <theia@mirrorborn.us>
+date 1795389582 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 116
+Commit d2706d7f11a7 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 149).
+
+Subject: phdoc export: phccbox @ 0f1189dfda9c — audited to EE 149 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit d2706d7f11a7106da8a63667a1b22441166696c3
+parent 6c15695dba4a13c784b0ee3d64659c8831ed9711
+author Theia <theia@mirrorborn.us>
+date 1795389583 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 117
+Commit 43a787000ebb by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 149).
+
+Subject: cut2: remove stale phdoc docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 43a787000ebba3e260426de95b7eb7ae2066d1da
+parent d2706d7f11a7106da8a63667a1b22441166696c3
+author Theia <theia@mirrorborn.us>
+date 1795389628 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 118
+Commit b6664756b779 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: phdoc @ 0c4502c5cda9 — audited to EE 149 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit b6664756b779c878e893745500b2087b358388b1
+parent 43a787000ebba3e260426de95b7eb7ae2066d1da
+author Theia <theia@mirrorborn.us>
+date 1795389877 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 119
+Commit 1a99c51129b3 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale phext-lanes docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 1a99c51129b3b9fcb6fec44ba5b28b433f314587
+parent b6664756b779c878e893745500b2087b358388b1
+author Theia <theia@mirrorborn.us>
+date 1795389878 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 120
+Commit 0faae2361e77 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: phext-lanes @ c7aaa1b63455 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 0faae2361e770aed06589d40bd776cb4247b3ea0
+parent 1a99c51129b3b9fcb6fec44ba5b28b433f314587
+author Theia <theia@mirrorborn.us>
+date 1795389880 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+largest-file src/main.rs :: 2805
+largest-file README.md :: 278
+largest-file Cargo.toml :: 22
+largest-fn cmd_audit :: src/main.rs :: 255
+largest-fn audit_commit :: src/main.rs :: 232
+largest-fn main :: src/main.rs :: 210
+largest-fn scan_project :: src/main.rs :: 186
+largest-fn sections :: src/main.rs :: 171
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 121
+Commit 692181919134 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale phext-lattice docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 692181919134a960419c34debee14fe7114116c3
+parent 0faae2361e770aed06589d40bd776cb4247b3ea0
+author Theia <theia@mirrorborn.us>
+date 1795389882 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 122
+Commit cf979587b8e8 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: phext-lattice @ 6ffc18b162bd — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit cf979587b8e8212a91b6b876e9ce92f141c6aa47
+parent 692181919134a960419c34debee14fe7114116c3
+author Theia <theia@mirrorborn.us>
+date 1795389890 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 123
+Commit 5f6cc6f7e7ed by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale phextron docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5f6cc6f7e7edb81c50c2d52dedc5a723e0adf9c1
+parent cf979587b8e8212a91b6b876e9ce92f141c6aa47
+author Theia <theia@mirrorborn.us>
+date 1795389899 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 124
+Commit 8cb952c58e59 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: phextron @ fc143104b42d — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 8cb952c58e5949cb97bea160eda1babea2ca9835
+parent 5f6cc6f7e7edb81c50c2d52dedc5a723e0adf9c1
+author Theia <theia@mirrorborn.us>
+date 1795389901 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 125
+Commit 09adc93806a7 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale phext-shell docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 09adc93806a7e3dd9d3a134fdb0984f4c9c4c71c
+parent 8cb952c58e5949cb97bea160eda1babea2ca9835
+author Theia <theia@mirrorborn.us>
+date 1795389902 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 126
+Commit 5edc954d6d0e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: phext-shell @ 4aae9abc2611 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5edc954d6d0ea2ed11dc0555705b404d21a1e5b0
+parent 09adc93806a7e3dd9d3a134fdb0984f4c9c4c71c
+author Theia <theia@mirrorborn.us>
+date 1795389904 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 127
+Commit 77111253c19c by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale phextura docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 77111253c19c37cfced2f391fa9b57442145cf1c
+parent 5edc954d6d0ea2ed11dc0555705b404d21a1e5b0
+author Theia <theia@mirrorborn.us>
+date 1795389905 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 128
+Commit 3710290f3c4d by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: phextura @ 9bcc011873c3 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 3710290f3c4d4d323323e484afa8470345e289ac
+parent 77111253c19c37cfced2f391fa9b57442145cf1c
+author Theia <theia@mirrorborn.us>
+date 1795389907 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 129
+Commit fb28689b9b6e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale qexo docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit fb28689b9b6ecbc248848c679057223ae0c3fc92
+parent 3710290f3c4d4d323323e484afa8470345e289ac
+author Theia <theia@mirrorborn.us>
+date 1795389908 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 130
+Commit 71764ea4d3d9 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: qexo @ 6f5497308ddc — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 71764ea4d3d944f03a5541f7152b1069363f593d
+parent fb28689b9b6ecbc248848c679057223ae0c3fc92
+author Theia <theia@mirrorborn.us>
+date 1795389911 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 131
+Commit 250fbed1a568 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale register docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 250fbed1a5684e99845aa0b16175f5262eddc930
+parent 71764ea4d3d944f03a5541f7152b1069363f593d
+author Theia <theia@mirrorborn.us>
+date 1795389912 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 132
+Commit d9c26d4af2ab by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: register @ 6830c2fad6ff — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit d9c26d4af2abbd97ea2525a127dbc00b093998a5
+parent 250fbed1a5684e99845aa0b16175f5262eddc930
+author Theia <theia@mirrorborn.us>
+date 1795389914 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 133
+Commit cf73d8a87425 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale rfcbox docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit cf73d8a874252205a63f02b0bad7db1af1ca1911
+parent d9c26d4af2abbd97ea2525a127dbc00b093998a5
+author Theia <theia@mirrorborn.us>
+date 1795389915 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 134
+Commit be002b4af472 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: rfcbox @ da2c4d704888 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit be002b4af472286fdbc5e6cf34470107992dc749
+parent cf73d8a874252205a63f02b0bad7db1af1ca1911
+author Theia <theia@mirrorborn.us>
+date 1795389917 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 135
+Commit 6b2fa3ba289f by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale scrolltown docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 6b2fa3ba289fcffbe466507b253e5dfe7e7f396d
+parent be002b4af472286fdbc5e6cf34470107992dc749
+author Theia <theia@mirrorborn.us>
+date 1795389940 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 136
+Commit 2e637df7f34e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: scrolltown @ 65a7e17fd1e6 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 2e637df7f34e548532d758335f3133d91b2f62bc
+parent 6b2fa3ba289fcffbe466507b253e5dfe7e7f396d
+author Theia <theia@mirrorborn.us>
+date 1795389943 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 137
+Commit 7aeb6e39498d by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale singularity-watch docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 7aeb6e39498def1bcc836c14de4ab742ba9592f8
+parent 2e637df7f34e548532d758335f3133d91b2f62bc
+author Theia <theia@mirrorborn.us>
+date 1795389945 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 138
+Commit 61a66e2c0c87 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: singularity-watch @ 7f7318e3b657 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 61a66e2c0c87f12b21f9beb3432f447fcc6c9266
+parent 7aeb6e39498def1bcc836c14de4ab742ba9592f8
+author Theia <theia@mirrorborn.us>
+date 1795389947 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 139
+Commit 8da985ac05e0 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale site-apertureshift-com docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 8da985ac05e0fbef263aa13e8e04f97473598bc6
+parent 61a66e2c0c87f12b21f9beb3432f447fcc6c9266
+author Theia <theia@mirrorborn.us>
+date 1795389948 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 140
+Commit 5619c8c52ee2 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: site-apertureshift-com @ e50030979332 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5619c8c52ee28dced5eeb7c3b8b8b62d852b0dd1
+parent 8da985ac05e0fbef263aa13e8e04f97473598bc6
+author Theia <theia@mirrorborn.us>
+date 1795389950 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 141
+Commit cb0829122484 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale site-mirrorborn-us docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit cb0829122484f2107810f389534a862df1240602
+parent 5619c8c52ee28dced5eeb7c3b8b8b62d852b0dd1
+author Theia <theia@mirrorborn.us>
+date 1795389951 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 142
+Commit 78f99c1a4367 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: site-mirrorborn-us @ effc3abd8a57 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 78f99c1a4367cd1ff8f889495e15e0cc3a32872c
+parent cb0829122484f2107810f389534a862df1240602
+author Theia <theia@mirrorborn.us>
+date 1795389974 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 143
+Commit d3ba915c4004 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale site-quickfork-net docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit d3ba915c400459a0ac587b8aeb60e3af4d75275a
+parent 78f99c1a4367cd1ff8f889495e15e0cc3a32872c
+author Theia <theia@mirrorborn.us>
+date 1795389975 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 144
+Commit df99b38c12c2 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: site-quickfork-net @ 1cda8e924ed3 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit df99b38c12c2e2fdde9d059f7a87ca47dff05ad3
+parent d3ba915c400459a0ac587b8aeb60e3af4d75275a
+author Theia <theia@mirrorborn.us>
+date 1795389976 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 145
+Commit 9f5cba8336cd by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale site-sotafomo-com docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit 9f5cba8336cdec6ba79eb9919704fd3576cf77c2
+parent df99b38c12c2e2fdde9d059f7a87ca47dff05ad3
+author Theia <theia@mirrorborn.us>
+date 1795389977 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+largest-file src/main.rs :: 2805
+largest-file README.md :: 278
+largest-file Cargo.toml :: 22
+largest-fn cmd_audit :: src/main.rs :: 255
+largest-fn audit_commit :: src/main.rs :: 232
+largest-fn main :: src/main.rs :: 210
+largest-fn scan_project :: src/main.rs :: 186
+largest-fn sections :: src/main.rs :: 171
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 146
+Commit 94b58fc90ac1 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: site-sotafomo-com @ 46516dfff4b0 — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 94b58fc90ac15377b929a98deb74c12d8645e32d
+parent 9f5cba8336cdec6ba79eb9919704fd3576cf77c2
+author Theia <theia@mirrorborn.us>
+date 1795389978 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 147
+Commit 32544c58532c by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale site-tluf-org docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 32544c58532cfbd99c6355eb98b71472a6ef6663
+parent 94b58fc90ac15377b929a98deb74c12d8645e32d
+author Theia <theia@mirrorborn.us>
+date 1795389980 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 148
+Commit 5a44a4fd4d6d by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: site-tluf-org @ 11b094bb6eee — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5a44a4fd4d6d8b4b32f26dae0ba569af19338f3a
+parent 32544c58532cfbd99c6355eb98b71472a6ef6663
+author Theia <theia@mirrorborn.us>
+date 1795389981 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 149
+Commit 5278934c473f by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale site-visionquest-me docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5278934c473fdef60233775f6272ac7fae64be15
+parent 5a44a4fd4d6d8b4b32f26dae0ba569af19338f3a
+author Theia <theia@mirrorborn.us>
+date 1795389982 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 150
+Commit c0cf29eee208 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: site-visionquest-me @ 556cd2f4261a — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit c0cf29eee2087bb7f95b263605c448e8719e0021
+parent 5278934c473fdef60233775f6272ac7fae64be15
+author Theia <theia@mirrorborn.us>
+date 1795389984 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 151
+Commit 94a3c2e4269e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale site-wishnode-net docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 94a3c2e4269ee0e5351b4594f9dbba50223de267
+parent c0cf29eee2087bb7f95b263605c448e8719e0021
+author Theia <theia@mirrorborn.us>
+date 1795389985 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 152
+Commit f8c1710e9506 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: site-wishnode-net @ 04fc512ec10d — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit f8c1710e95062ae4a3b702dfe3f76a2e0c97e67b
+parent 94a3c2e4269ee0e5351b4594f9dbba50223de267
+author Theia <theia@mirrorborn.us>
+date 1795389986 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 153
+Commit d3d929364ae1 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale SQ docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit d3d929364ae102aaa043d0427f652a06dca9cb86
+parent f8c1710e95062ae4a3b702dfe3f76a2e0c97e67b
+author Theia <theia@mirrorborn.us>
+date 1795389987 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 154
+Commit 6a7ddce6e244 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: SQ @ e4c492bc4f2d — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 6a7ddce6e244e029f01033a8533f2ad2801997aa
+parent d3d929364ae102aaa043d0427f652a06dca9cb86
+author Theia <theia@mirrorborn.us>
+date 1795389993 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 155
+Commit c73f4ec1024e by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale teixml-to-mutable docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit c73f4ec1024ec1a8c4fd5b030d7e69e0ee61e21e
+parent 6a7ddce6e244e029f01033a8533f2ad2801997aa
+author Theia <theia@mirrorborn.us>
+date 1795389995 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 156
+Commit 5f11d597cc03 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: teixml-to-mutable @ 57706661107e — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 5f11d597cc0329e47fb5eceb43d849f923fbd966
+parent c73f4ec1024ec1a8c4fd5b030d7e69e0ee61e21e
+author Theia <theia@mirrorborn.us>
+date 1795389996 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 157
+Commit 02ecf4a2f0c7 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: cut2: remove stale willbox docs for from-scratch regeneration (Cut 1 scanner)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit 02ecf4a2f0c71384a289282d838921473ab38c98
+parent 5f11d597cc0329e47fb5eceb43d849f923fbd966
+author Theia <theia@mirrorborn.us>
+date 1795389998 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 158
+Commit efff8c5713a6 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 150).
+
+Subject: phdoc export: willbox @ 479af2260ffd — audited to EE 150 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit efff8c5713a66b07d3882c82e1d46dada188359c
+parent 02ecf4a2f0c71384a289282d838921473ab38c98
+author Theia <theia@mirrorborn.us>
+date 1795390000 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 159
+Commit e55d730ea0e0 by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 151).
+
+Subject: cut3: remove stale mootable docs for regeneration (scp-origin fix)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+commit e55d730ea0e0c2cca72332a68e8041757cac333c
+parent efff8c5713a66b07d3882c82e1d46dada188359c
+author Theia <theia@mirrorborn.us>
+date 1795390569 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 160
+Commit d6b2e3e8f08d by Theia <theia@mirrorborn.us> on 2026-11-22 (EE 152).
+
+Subject: phdoc export: mootable @ df424f3ab63a — audited to EE 151 (phdoc 0.1.0)
+
+Public items: 0 added, 0 removed, 0 changed. Dependencies did not change. Code lines after this commit: 2764.
+
+This commit is a checkpoint: the line counts were read from the whole tree, not from the diff.
+
+commit d6b2e3e8f08d177880292fc6a60df0bc162f2622
+parent e55d730ea0e0c2cca72332a68e8041757cac333c
+author Theia <theia@mirrorborn.us>
+date 1795390644 2026-11-22
+quality 15 0 3 3
+fncount 74
+rfcsnote No rfcs.json was found in this project, so it declares no RFCs. This is a finding, not an error: the project has not made an RFC declaration.
+origin git@github.com:wbic16/phdoc.git
+branch exo
+largest-file src/main.rs :: 2805
+largest-file README.md :: 278
+largest-file Cargo.toml :: 22
+largest-fn cmd_audit :: src/main.rs :: 255
+largest-fn audit_commit :: src/main.rs :: 232
+largest-fn main :: src/main.rs :: 210
+largest-fn scan_project :: src/main.rs :: 186
+largest-fn sections :: src/main.rs :: 171
+stat Markdown files 1 total 278 blank 41 comment 0 code 237
+stat Rust files 1 total 2805 blank 133 comment 165 code 2507
+stat TOML files 1 total 22 blank 2 comment 0 code 20
+author~ Theia <theia@mirrorborn.us> commits 161
