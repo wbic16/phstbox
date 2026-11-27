@@ -1,0 +1,11 @@
+/target
+Cargo.lock
+phext_link
+phext_work
+*.history
+.vscode/*
+.sq/*
+*.phext
+*.txt
+tesseract.std*FOUNDING-TOKENS.md
+router-config-founding.json
