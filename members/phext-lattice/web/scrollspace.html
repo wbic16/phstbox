@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Scrollspace — Exocortical Vision</title>
+<script>try{var p=localStorage.getItem("ss-theme")||"auto";var d=p==="dark"||(p==="auto"&&!(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches));document.documentElement.setAttribute("data-theme",d?"dark":"light");document.documentElement.setAttribute("data-theme-pref",p);}catch(e){}</script>
+<style>
+  @font-face{font-family:'Emise';src:url("/emise.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'Willbot Mono';src:url("/willbot-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  /* Scrollspace chrome — one system (task 21.7.10/8.7.10/7.6.9).
+     Phext design language: flat panels, Metallic Golden Phext as
+     the rule/mark metal (edit.phext.io coordinate 61.5.8/10.5.8/
+     9.8.9 -> hue shift +2deg, header rule 2px, underlined tags,
+     blue/yellow leads), serif display, monospace stamps, sans
+     small-caps labels only. No gradients, no shadows, no blur.
+     The scene (canvas) and the plane room keep their own light;
+     the chrome themes around them. */
+  :root{
+    --gold:hsl(45,95%,55%); --gold-line:hsl(45,55%,30%);
+    --panel:#070708; --input:#050506;
+    --ink:#ece7db; --ink-dim:#a79f8d; --link:#ffd479;
+    --shelf-b:128px;
+    --serif:Georgia,'Iowan Old Style','Times New Roman',serif;
+    --mono:'Emise','Willbot Mono',ui-monospace,Menlo,Consolas,monospace;
+    --label:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  html[data-theme="light"]{
+    --gold:hsl(45,89%,38%); --gold-line:hsl(45,60%,42%);
+    --panel:#fffdf6; --input:#ffffff;
+    --ink:#211e17; --ink-dim:#6f6a5c; --link:#1e40af;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden;font-family:var(--mono);color:var(--ink)}
+  #view{position:absolute;inset:0;display:block;cursor:crosshair;touch-action:none}
+  ::selection{background:var(--gold);color:#000}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+  /* shared instrument treatment: every button and input on the page */
+  #nav button,#readbtn,#rebindbtn,#trailctl button,#tourctl button,#tourtools button,
+  #tourssaverow button,#tourslist button,#planefoot a,#read .row button,#read .row a,
+  #readclose,.auth-btn{
+    background:var(--panel);border:1px solid var(--gold-line);border-radius:2px;color:var(--ink);
+    font-family:var(--label);text-transform:uppercase;letter-spacing:.08em;font-size:11px;
+    padding:8px 12px;cursor:pointer;text-decoration:none}
+  #nav button:hover,#readbtn:hover,#rebindbtn:hover,#trailctl button:hover,#tourctl button:hover,
+  #tourtools button:hover,#tourssaverow button:hover,#tourslist button:hover,#planefoot a:hover,
+  #read .row button:hover,#read .row a:hover,#readclose:hover,.auth-btn:hover{border-color:var(--gold);color:var(--gold)}
+  #jump,#tourname{background:var(--input);border:1px solid var(--gold-line);border-radius:2px;color:var(--ink);font-family:var(--mono);outline:none}
+  #jump:focus,#tourname:focus{border-color:var(--gold)}
+  /* HUD: one flat panel, top-left — location, coordinate stamp, one hint line */
+  #hud{position:absolute;top:10px;left:12px;font-size:13px;line-height:1.5;pointer-events:none;max-width:calc(50vw - 260px);
+    background:var(--panel);border:1px solid var(--gold-line);border-top:2px solid var(--gold);border-radius:2px;padding:7px 12px 8px}
+  #hud .crumb{color:var(--ink);font-size:12.5px;letter-spacing:.03em}
+  #hud .coord{color:var(--gold);font-size:14px}
+  #hud .hint{color:var(--ink-dim);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* target readout: one flat panel, top-right */
+  #target{position:absolute;top:10px;right:12px;max-width:calc(50vw - 260px);text-align:right;font-size:13px;line-height:1.5;pointer-events:none;
+    background:var(--panel);border:1px solid var(--gold-line);border-top:2px solid var(--gold);border-radius:2px;padding:7px 12px 8px}
+  #target .t{color:var(--gold)}
+  #target .s{color:var(--ink-dim);font-size:12px}
+  #target .p{color:var(--ink);font-family:var(--serif);font-size:12.5px;font-style:italic}
+  #nav{position:absolute;top:52px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5}
+  #nav input{width:min(430px,52vw);font-size:14px;padding:8px 10px}
+  #readbtn{position:absolute;top:112px;right:12px;z-index:5;display:none}
+  /* Progress (cast) bar (task 32.9.13/7.5.8/6.4.8): 520x22, wrap at
+     bottom:196px, above the button stack. Flat gold fill now — the
+     old blue gradient fill is gone with the rest of the gradients. */
+  #castwrap{position:absolute;left:50%;bottom:196px;transform:translateX(-50%);width:min(520px,88vw);display:none;z-index:6}
+  #castlabel{text-align:center;font-size:14px;color:var(--gold);margin-bottom:6px;letter-spacing:.04em}
+  #castbar{height:22px;border:1px solid var(--gold-line);border-radius:2px;background:var(--panel);overflow:hidden}
+  #castfill{height:100%;width:0%;background:var(--gold)}
+  #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .45s}
+  /* the shelf: two action rows, bottom-center. Slots are 52x52 —
+     the desktop geometry the mobile build pinned. Key caps now
+     print the key that actually fires the action (BINDS). */
+  #bars{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:5}
+  .bar{display:flex;gap:5px}
+  .slot{width:52px;height:52px;border:1px solid var(--gold-line);border-radius:2px;background:var(--panel);color:var(--ink);font-family:inherit;cursor:pointer;padding:4px 5px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+  .slot:hover{border-color:var(--gold)}
+  .slot .k{font-size:11px;color:var(--gold);text-align:left;font-family:var(--mono)}
+  .slot .a{font-family:var(--label);font-size:8px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;line-height:1.2;color:var(--ink-dim);text-align:center}
+  .slot.rebind{border-color:var(--gold);outline:1px solid var(--gold)}
+  #rebindbtn{position:absolute;left:12px;bottom:10px;z-index:5}
+  #rebindbtn.on{border-color:var(--gold);color:var(--gold)}
+  /* trail cluster, bottom-right */
+  #trailctl{position:absolute;right:12px;bottom:10px;z-index:5;display:flex;gap:6px;align-items:center}
+  #trailn{font-size:12px;color:var(--gold)}
+  /* tools row: one cluster under the HUD — tours, theme, keys */
+  #tourtools{position:fixed;left:12px;top:104px;z-index:9;display:flex;gap:6px}
+  #tourctl{position:absolute;left:12px;top:142px;z-index:5;display:none;gap:6px;align-items:center}
+  #tourlabel{font-size:12px;color:var(--gold);background:var(--panel);border:1px solid var(--gold-line);border-radius:2px;padding:7px 10px}
+  /* modal panels: tours + sign-in share one treatment */
+  #tourspanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,92vw);max-height:86vh;overflow:auto;background:var(--panel);border:1px solid var(--gold-line);border-top:2px solid var(--gold);border-radius:2px;z-index:21;display:none;flex-direction:column;gap:12px;padding:22px 24px}
+  #tourspanel h2{font-family:var(--serif);font-weight:normal;font-size:18px;color:var(--ink);margin:0;line-height:1.4}
+  #tourspanel p{font-size:13px;line-height:1.6;color:var(--ink);margin:0}
+  #tourspanel .note{font-size:12px;color:var(--ink-dim)}
+  #tourspanel .auth-btn{display:block;width:100%;text-align:center;font-size:12px;padding:10px 12px;margin:0}
+  #tourssaverow{display:flex;gap:8px}
+  #tourname{flex:1;min-width:0;font-size:13px;padding:8px 10px}
+  .tourrow{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--gold-line)}
+  .tournm{flex:1;color:var(--ink);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #authpanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,92vw);background:var(--panel);border:1px solid var(--gold-line);border-top:2px solid var(--gold);border-radius:2px;z-index:20;display:none;flex-direction:column;gap:12px;padding:22px 24px}
+  #authpanel h2{font-family:var(--serif);font-weight:normal;font-size:18px;color:var(--ink);margin:0;line-height:1.4}
+  #authpanel p{font-size:13px;line-height:1.6;color:var(--ink);margin:0}
+  #authpanel .auth-btn{display:block;width:100%;text-align:center;font-size:12px;padding:10px 12px;margin:0 0 8px}
+  #authpanel .note{font-size:12px;color:var(--ink-dim)}
+  /* transient message: a stamp, not a shout */
+  #msg{position:absolute;left:50%;top:104px;transform:translateX(-50%);font-size:13px;color:var(--gold);background:var(--panel);border:1px solid var(--gold-line);border-radius:2px;padding:5px 12px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:6;text-align:center;max-width:90vw}
+  /* help panel: the full key chart, behind the ? keys button */
+  #help{position:absolute;left:12px;bottom:var(--shelf-b);width:min(560px,92vw);max-height:62vh;overflow:auto;background:var(--panel);border:1px solid var(--gold-line);border-top:2px solid var(--gold);border-radius:2px;z-index:15;display:none;padding:16px 18px}
+  #help.open{display:block}
+  #help h2{font-family:var(--serif);font-weight:normal;font-size:17px;color:var(--ink);margin:0 0 8px}
+  #help h3{font-family:var(--label);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px}
+  #help p{font-size:12.5px;line-height:1.6;color:var(--ink);margin:0 0 6px}
+  #help .stamp{font-size:11px;color:var(--ink-dim);margin-top:12px}
+  #helpclose{position:absolute;top:10px;right:10px}
+  /* touch pad (shown <=760px) */
+  #pad{position:absolute;right:10px;bottom:196px;display:none;z-index:5;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:5px}
+  #pad button{background:var(--panel);border:1px solid var(--gold-line);border-radius:2px;color:var(--ink);font-family:inherit;font-size:17px;cursor:pointer}
+  #pad button:active{border-color:var(--gold);color:var(--gold)}
+  /* Read panel: a paper sheet in both themes (Will, 2026-11-19:
+     scroll text is read as crisp black on white, like the plane) */
+  #read{position:absolute;top:0;right:0;height:100%;width:min(560px,94vw);background:#fffdf6;border-left:2px solid var(--gold);z-index:9;display:none;flex-direction:column;padding:18px 20px;overflow:auto}
+  #read h2{font-family:var(--serif);font-weight:normal;font-size:18px;color:#17150f;margin:0 0 4px;line-height:1.4;user-select:text}
+  #read .meta{font-size:12px;color:#6f6a5c;margin-bottom:12px;user-select:text}
+  #read .body{font-family:'Emise','Willbot Mono',ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.65;color:#14120e;white-space:pre-wrap;user-select:text;word-break:break-word}
+  #read .row{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+  #read .row button,#read .row a,#readclose{background:transparent;border-color:hsl(45,60%,42%);color:#211e17}
+  #read .row button:hover,#read .row a:hover,#readclose:hover{border-color:hsl(45,89%,38%);color:hsl(45,89%,30%)}
+  #readclose{align-self:flex-end}
+  /* Plane footer (task 26.9.10/11.7.14/7.7.8): the tagline is chrome,
+     never scroll text. Shown only on a plane; body.onplane lifts the
+     bottom chrome by the footer's measured height (--planefoot-h).
+     Now carries the site stamp: edit.phext.io + its coordinate. */
+  #planefoot{position:absolute;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:space-between;gap:14px;padding:8px 14px;background:var(--panel);border-top:2px solid var(--gold);z-index:5;font-size:13.5px;line-height:1.45;color:var(--ink)}
+  #planefoot .pftag{min-width:0;font-family:var(--serif);font-size:14px}
+  #planefoot .pfstamp{flex:none;font-size:11.5px;color:var(--ink-dim)}
+  body.onplane #bars{bottom:calc(10px + var(--planefoot-h,52px))}
+  body.onplane #help{bottom:calc(var(--shelf-b) + var(--planefoot-h,52px))}
+  body.onplane #castwrap{bottom:calc(196px + var(--planefoot-h,52px))}
+  body.onplane #rebindbtn{bottom:calc(10px + var(--planefoot-h,52px))}
+  body.onplane #pad{bottom:calc(196px + var(--planefoot-h,52px))}
+  body.onplane #trailctl{bottom:calc(10px + var(--planefoot-h,52px))}
+  @media (max-width:760px){
+    .slot{width:44px;height:44px;padding:3px 2px}
+    .slot .a{font-size:8px}
+    #target{max-width:44%}
+    #hud{font-size:12px;max-width:46vw}
+    #rebindbtn{bottom:auto;top:104px}
+    body.onplane #rebindbtn{bottom:auto}
+    #tourtools{top:140px}
+    #tourctl{top:178px}
+    #pad{display:grid}
+    #castwrap{bottom:170px}
+    #help{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:80vh}
+    body.onplane #help{bottom:auto}
+  }
+  /* Phone layout (task 21.10.14/8.8.16/16.5.7): below 480px the hint
+     is hidden, the jump row drops into its own band, the bars wrap
+     inside the viewport, the trail/D-pad/REBIND controls shelf
+     above the bars, the cast bar rides above the pad, and the
+     plane footer stacks. Geometry per walk17; treatment per the
+     system above. */
+  @media (max-width:480px){
+    #hud{max-width:50vw;padding:5px 9px 6px}
+    #hud .crumb{font-size:11.5px}
+    #hud .coord{font-size:13px}
+    #hud .hint{display:none}
+    #target{max-width:42vw;font-size:12px;line-height:1.45;max-height:88px;overflow:hidden}
+    #target .s{font-size:11px;max-height:32px;overflow:hidden}
+    #target .p{font-size:11px;max-height:32px;overflow:hidden}
+    #nav{top:106px;left:12px;right:84px;transform:none}
+    #nav input{flex:1;width:auto;min-width:0;padding:6px 9px;font-size:13px}
+    #nav button{padding:6px 12px}
+    #readbtn{top:106px;padding:6px 12px}
+    #msg{top:140px}
+    #bars{left:0;right:0;width:100vw;transform:none;padding:0 4px}
+    .bar{flex-wrap:wrap;justify-content:center;row-gap:5px;max-width:100vw}
+    #trailctl{right:auto;left:12px;bottom:211px}
+    #tourtools{top:148px}
+    #tourtools button{padding:6px 8px;font-size:10.5px}
+    #tourctl{top:184px}
+    #rebindbtn{top:auto;bottom:251px}
+    #pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);bottom:251px}
+    #castwrap{bottom:401px}
+    #planefoot{flex-direction:column;align-items:stretch;gap:8px}
+    #planefoot a{text-align:center}
+    #planefoot .pfstamp{text-align:center}
+    body.onplane #trailctl{bottom:calc(211px + var(--planefoot-h,52px))}
+    body.onplane #rebindbtn{bottom:calc(251px + var(--planefoot-h,52px))}
+    body.onplane #pad{bottom:calc(251px + var(--planefoot-h,52px))}
+    body.onplane #castwrap{bottom:calc(401px + var(--planefoot-h,52px))}
+  }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="fade"></div>
+<div id="hud">
+  <div class="crumb" id="crumb">SCROLLSPACE</div>
+  <div class="coord" id="coord">—</div>
+  <div class="hint" id="hint">click the view to lock the mouse — F forward · wheel throttle · Enter zooms · c steps back along your trail · ? keys opens the full chart</div>
+</div>
+<div id="target"><div class="t" id="tname">no target</div><div class="s" id="tsub">tab or fly close to acquire</div><div class="p" id="tprev" style="display:none"></div></div>
+<div id="nav">
+  <input id="jump" type="text" spellcheck="false" placeholder="jump: coordinate 1.1.1/1.1.1/1.1.1 · a phext name · a triple 30.7.10">
+  <button id="jumpgo">Go</button>
+</div>
+<button id="readbtn">Read</button>
+<div id="trailctl"><button id="trailback" title="step back along your crumb trail">⟲ back</button><button id="trailclear" title="clear the crumb trail">clear</button><span id="trailn">trail · 0 crumbs</span></div>
+<div id="tourctl"><span id="tourlabel"></span><button id="tourstop" title="stop the tour and take the controls">■ stop tour</button></div>
+<div id="tourtools"><button id="tourlink" type="button" title="copy a shareable ?q= link to the trail you flew">⧉ copy link</button><button id="toursbtn" type="button" title="save the trail you flew to your account; replay saved tours">▤ tours</button><button id="themebtn" type="button" title="theme: auto follows your system; dark and light are explicit — the choice is kept">theme: auto</button><button id="helpbtn" type="button" title="the full key chart and help">? keys</button></div>
+<div id="tourspanel" role="dialog" aria-modal="true" aria-labelledby="tourstitle">
+  <h2 id="tourstitle">Your tours</h2>
+  <p id="toursq" class="note"></p>
+  <div id="tourssaverow"><input id="tourname" type="text" maxlength="120" placeholder="name this traversal"><button id="toursave" type="button">save trail</button></div>
+  <p id="toursmsg" class="note"></p>
+  <div id="tourslist"></div>
+  <button id="toursclose" class="auth-btn" type="button">close</button>
+</div>
+<div id="msg"></div>
+<div id="authpanel" role="dialog" aria-modal="true" aria-labelledby="authtitle">
+  <h2 id="authtitle">Sign in to enter Scrollspace</h2>
+  <p>The hosted phexts sit behind the editor's sign-in. Sign in here and you'll be returned to this exact page — address and query string intact, so a shared traversal link survives the trip.</p>
+  <div id="authproviders"></div>
+  <p class="note" id="authnote">checking sign-in options…</p>
+</div>
+<div id="castwrap"><div id="castlabel">Casting…</div><div id="castbar"><div id="castfill"></div></div></div>
+<button id="rebindbtn">REBIND: off</button>
+<div id="pad">
+  <button data-k="q">↓</button><button data-k="f">▲</button><button data-k="r">↑</button>
+  <button data-k="w">◀</button><button data-k="Enter">◎</button><button data-k="e">▶</button>
+  <button data-k="s">↩</button><button data-k="a">▼</button><button data-k="d">↪</button>
+</div>
+<div id="help">
+  <button id="helpclose" type="button">close</button>
+  <h2>Keys &amp; help</h2>
+  <h3>Casting</h3>
+  <p>click a bar slot to cast · REBIND on, then click a slot and press a key, to rebind</p>
+  <h3>Flight</h3>
+  <p>Descent layout: F forward · A back · W/E strafe · S/D turn · Q down · R up · mouse1 fires the zoom · wheel sets throttle (forward/backward velocity) · shift boosts · z/x roll</p>
+  <h3>On a plane</h3>
+  <p>on a plane: F/A/W/E (or arrows) walk the glyphs · Read opens clean text<br>
+  crumbs: c or ⟲ back steps back along your trail · click a gold crumb on a plane to return to it</p>
+  <h3>Tour links</h3>
+  <p>tour links: ?q=waypoint;waypoint flies the list on load — a waypoint is phext@1.1.1/1.1.1/1.1.1 (fewer parts stop shallower; a bare phext enters its galaxy; a bare full coordinate finds its phext)<br>
+  after a waypoint, + zooms one level deeper toward its address and − pulls one level back out · any key, press or wheel stops the tour and hands you the controls<br>
+  record: your breadcrumb trail IS the recording — ⧉ copy link (top left) turns it into a shareable ?q= link, no account needed · ▤ tours saves it to your account when you are signed in, and replays or deletes your saved tours</p>
+  <p class="stamp">scrollspace · edit.phext.io · 61.5.8/10.5.8/9.8.9</p>
+</div>
+<div id="bars"></div>
+<footer id="planefoot">
+  <span class="pftag">you are standing on a plane of existence: a scroll, walked like a zelda room. every glyph a floor tile.</span>
+  <span class="pfstamp">edit.phext.io · 61.5.8/10.5.8/9.8.9</span>
+  <a id="planeedit" href="/" target="_blank" rel="noopener">✎ edit this scroll in edit.phext.io</a>
+</footer>
+<aside id="read">
+  <button id="readclose">✕ close</button>
+  <h2 id="readtitle"></h2>
+  <div class="meta" id="readmeta"></div>
+  <div class="row" id="readlinks"></div>
+  <div class="row">
+    <button id="readwalk">Walk the plane</button>
+    <a id="readedit" href="https://edit.phext.io/" target="_blank" rel="noopener">Open in edit.phext.io</a>
+    <button id="readcopy">Copy coordinate</button>
+  </div>
+  <div class="body" id="readbody"></div>
+</aside>
+<script>
+"use strict";
+/* Scrollspace — progressive client.
+   Structure and scrolls are fetched on demand from the lattice endpoints
+   (same-origin): GET /api/phexts, GET /api/toc (children/summary/scrolls/
+   matches), GET /api/scroll. Nothing streams a whole phext on connect:
+   the initial payload is this page plus the hosted-phext list.
+   Rendering, flight, and input are the monolith's reference implementation
+   (address-true triple placement, Descent movement layout, MATH block
+   lifted intact); only the data layer changed. */
+function parseCoord(s){ const p=String(s).replace(/\//g,".").split(".").map(Number); return p.length===9&&p.every(n=>Number.isFinite(n))?p:null; }
+function fmt(c){return c.slice(0,3).join(".")+"/"+c.slice(3,6).join(".")+"/"+c.slice(6,9).join(".");}
+function suffixOf(coord){ const c=parseCoord(coord); return c?c.slice(6,9).join("."):""; }
+function macroOf(coord){ const c=parseCoord(coord); return c?c.slice(0,3).join("."):""; }
+function mesoOf(coord){ const c=parseCoord(coord); return c?c.slice(3,6).join("."):""; }
+function titleOf(text){ const line=(String(text||"").split("\n").map(s=>s.trim()).find(s=>s.length>0)||""); return line.replace(/^#+\s*/,"").slice(0,90); }
+
+/* ---------- API ---------- */
+let AUTH_DEAD=false;
+async function apiJson(url){
+  const r=await fetch(url,{headers:{Accept:"application/json"}});
+  if(r.status===401){ authBlocked(); throw new Error("sign-in required"); }
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+function authBlocked(){ if(AUTH_DEAD) return; AUTH_DEAD=true; showAuthPanel(); }
+/* The sign-in panel. The structure endpoints sit behind the editor's
+   sign-in, so a bare "go sign in elsewhere" message is a dead end.
+   The panel runs the same /api/auth/<provider>?next= flow the editor
+   shell uses, with next = this page exactly as loaded (path + query
+   + hash): after the provider round-trip the callback redirects back
+   here, so a shared traversal link survives sign-in. The server
+   re-clamps next with safe_next when it seals the pending cookie.
+   Providers come from /api/session (the configured set, in the
+   shell's order); if that read fails, fall back to the shell's
+   static three and let the server answer for each. */
+async function showAuthPanel(){
+  const panel=document.getElementById("authpanel");
+  const box=document.getElementById("authproviders");
+  const note=document.getElementById("authnote");
+  if(!panel||!box||!note) return;
+  panel.style.display="flex";
+  const label={github:"Sign in with GitHub",google:"Sign in with Google",x:"Sign in with X"};
+  const next=encodeURIComponent(location.pathname+location.search+location.hash);
+  const paint=list=>{ box.innerHTML="";
+    for(const p of list){ const a=document.createElement("a");
+      a.className="auth-btn"; a.href="/api/auth/"+p+"?next="+next;
+      a.textContent=label[p]||("Sign in with "+p); box.appendChild(a); } };
+  try{
+    const r=await fetch("/api/session",{headers:{Accept:"application/json"}});
+    const s=await r.json();
+    if(s.signed_in){
+      note.textContent=s.editor
+        ? "You're signed in — reload to continue."
+        : "You're signed in as "+(s.name||s.handle||s.who)+", but this account is not on the editor list.";
+      if(s.editor){ const b=document.createElement("button");
+        b.className="auth-btn"; b.textContent="Reload Scrollspace";
+        b.addEventListener("click",()=>location.reload()); box.appendChild(b); }
+    }else if(Array.isArray(s.providers)&&s.providers.length){
+      paint(s.providers);
+      note.textContent="After sign-in you land back on this page.";
+    }else{
+      note.textContent="Sign-in is not configured on this server.";
+    }
+  }catch(e){
+    paint(["github","google","x"]);
+    note.textContent="After sign-in you land back on this page.";
+  }
+}
+const stemOf=name=>name.replace(/\.phext$/,"");
+const tocUrl=(name,params)=>"/api/toc?name="+encodeURIComponent(stemOf(name))+"&"+params;
+async function fetchSummary(g){ const j=await apiJson(tocUrl(g.name,"mode=summary")); g.count=j.scrolls; g.bytes=j.bytes; }
+async function fetchMacros(g){ const j=await apiJson(tocUrl(g.name,"mode=children&step=3"));
+  g.macros=new Map(j.children.map(c=>[c.value.join("."),{scrolls:c.scrolls,bytes:c.bytes}])); buildCloud(g); }
+async function fetchMesos(g,macro){ const j=await apiJson(tocUrl(g.name,"mode=children&step=3&at="+encodeURIComponent(macro)));
+  g.mesos.set(macro,new Map(j.children.map(c=>[c.value.join("."),{scrolls:c.scrolls,bytes:c.bytes}]))); }
+async function fetchMicros(g,macro,meso){ const j=await apiJson(tocUrl(g.name,"mode=scrolls&at="+encodeURIComponent(macro+"/"+meso)));
+  g.micros.set(macro+"/"+meso, j.scrolls.map(e=>({coord:e.coord,bytes:e.bytes,suffix:suffixOf(e.coord)}))); }
+async function fetchScrollList(g){ const j=await apiJson(tocUrl(g.name,"mode=scrolls"));
+  g.scrollsAll=j.scrolls; indexPhext(g); }
+const bodyCache=new Map();
+async function fetchBody(name,coord){
+  const key=name+"|"+coord;
+  if(bodyCache.has(key)) return bodyCache.get(key);
+  const j=await apiJson("/api/scroll?name="+encodeURIComponent(stemOf(name))+"&coord="+encodeURIComponent(coord));
+  if(!j.ok) throw new Error(j.message||"no such scroll");
+  const rec={text:j.text,title:titleOf(j.text)};
+  bodyCache.set(key,rec); return rec;
+}
+async function fetchMatches(at,scale){
+  return apiJson("/api/toc?mode=matches&scope=all&scale="+scale+"&at="+encodeURIComponent(at));
+}
+/* ---------- hover labels (task 30.8.9/11.10.17/15.6.8) ----------
+   Will, 2026-11-19: "the nodes that are displayed should show the
+   first few words or a holographic summary word" / "load the label
+   on hover, including how many pages are found there".
+   Hover in this UI is the crosshair: S.target is the node under
+   the crosshair (TAB-lock included) — pointer lock hides the
+   cursor in flight, so there is no mouse-position hover to serve.
+   The label is a third line in the target readout (#tprev): the
+   first 7 words of the node's representative scroll, plus the
+   page count at the node (the summary total for a galaxy, the
+   children-map scrolls under a macro/meso, 1 page here for a
+   micro — the node is that one scroll in this phext, and its kin
+   at the same address elsewhere already ride in sub via matches).
+   Lazy by construction: a node must stay targeted ~250 ms before
+   anything is fetched (fly-bys spray nothing), the fetch is one
+   /api/scroll in the common case (the subspace home), and
+   hoverCache + the existing bodyCache make re-hover free.
+   The holographic summary word is NOT shipped: the real Singular
+   computation needs Will's authored-word atlas (46,720 words)
+   for the nearest-word lookup, and at L0-L2 the merge runs over
+   the node's whole text — fetching a galaxy's scrolls to
+   summarise it would break the lazy rule outright. First words
+   are Will's stated alternative; the summary word's honest route
+   is a server endpoint, not a client-side fake. */
+const hoverCache=new Map(); let hoverWanted=null, hoverTimer=null;
+function hoverKeyOf(n){
+  if(!n) return null;
+  if(n.kind==="gal") return "gal|"+n.ref.name;
+  if(n.kind==="macro") return "macro|"+(S.gal?S.gal.name:"")+"|"+n.ref;
+  if(n.kind==="meso") return "meso|"+(S.gal?S.gal.name:"")+"|"+(S.macro||"")+"|"+n.ref;
+  if(n.kind==="micro") return "micro|"+(S.gal?S.gal.name:"")+"|"+n.ref.coord;
+  return null;
+}
+function hoverPages(n){
+  if(n.kind==="gal") return n.ref.count;
+  if(n.kind==="macro"){ const m=S.gal&&S.gal.macros?S.gal.macros.get(n.ref):null; return m?m.scrolls:null; }
+  if(n.kind==="meso"){ const mm=S.gal?S.gal.mesos.get(S.macro):null, m=mm?mm.get(n.ref):null; return m?m.scrolls:null; }
+  if(n.kind==="micro") return 1;
+  return null;
+}
+function firstWords(text){
+  const w=String(text||"").split(/\s+/).map(x=>x.replace(/^#+/,"")).filter(Boolean);
+  return {words:w.slice(0,7).join(" "), more:w.length>7};
+}
+async function hoverResolve(n,gal,macro){
+  const first=async(name,coord)=>{ const rec=await fetchBody(name,coord); const f=firstWords(rec.text); return f.words?f:null; };
+  try{
+    if(n.kind==="gal"){ const g=n.ref;
+      if(g.count==null) fetchSummary(g).catch(()=>{});
+      try{ const f=await first(g.name,"1.1.1/1.1.1/1.1.1"); if(f) return f; }catch(e){}
+      if(g.scrollsAll&&g.scrollsAll.length){ try{ return await first(g.name,g.scrollsAll[0].coord); }catch(e){} }
+      return null;
+    }
+    if(!gal) return null;
+    if(n.kind==="macro"){
+      try{ const f=await first(gal.name,n.ref+"/1.1.1/1.1.1"); if(f) return f; }catch(e){}
+      try{ const j=await apiJson(tocUrl(gal.name,"mode=scrolls&at="+encodeURIComponent(n.ref)));
+        if(j.scrolls&&j.scrolls.length) return await first(gal.name,j.scrolls[0].coord); }catch(e){}
+      return null;
+    }
+    if(n.kind==="meso"){ const at=(macro||"")+"/"+n.ref;
+      try{ const f=await first(gal.name,at+"/1.1.1"); if(f) return f; }catch(e){}
+      try{ await fetchMicros(gal,macro,n.ref); const arr=gal.micros.get(at);
+        if(arr&&arr.length) return await first(gal.name,arr[0].coord); }catch(e){}
+      return null;
+    }
+    if(n.kind==="micro"){ return await first(gal.name,n.ref.coord); }
+  }catch(e){}
+  return null;
+}
+function syncHover(){
+  const tp=document.getElementById("tprev"); if(!tp) return;
+  const n=S.level<4?S.target:null, key=hoverKeyOf(n);
+  if(!key){ tp.style.display="none"; tp.textContent=""; hoverWanted=null; return; }
+  if(hoverWanted!==key){ hoverWanted=key;
+    if(!hoverCache.has(key)){ if(hoverTimer) clearTimeout(hoverTimer);
+      const snap=n, gal=S.gal, macro=S.macro;
+      hoverTimer=setTimeout(()=>{ if(hoverWanted!==key||hoverCache.has(key)) return;
+        hoverCache.set(key,{state:"loading"});
+        hoverResolve(snap,gal,macro).then(f=>hoverCache.set(key,f?{state:"done",words:f.words,more:f.more}:{state:"none"}))
+          .catch(()=>hoverCache.set(key,{state:"none"})); },250);
+    }
+  }
+  const c=hoverCache.get(key);
+  if(c&&c.state==="done"){ const p=hoverPages(n);
+    tp.textContent="\u201C"+c.words+(c.more?"\u2026":"")+"\u201D"+(p==null?"":(n.kind==="micro"?" \u00B7 1 page here":" \u00B7 "+p+" pages"));
+    tp.style.display="block";
+  } else tp.style.display="none";
+}
+
+/* ---------- galaxies + relationship indexes (built progressively) ---------- */
+let GAL=[];
+const coordFiles=new Map(), prefix6Files=new Map(), prefix3Files=new Map(), suffix3Scrolls=new Map();
+const pairCount=new Map(); let galAdj=new Map(), LINKS_DRAW=[];
+function indexPhext(g){
+  const seen=new Set();
+  for(const e of g.scrollsAll){ const coord=e.coord, seg=coord.split("/");
+    let a=coordFiles.get(coord); if(!a){a=new Set();coordFiles.set(coord,a);} a.add(g.fi);
+    const k6=seg[0]+"/"+seg[1]; let b=prefix6Files.get(k6); if(!b){b=new Set();prefix6Files.set(k6,b);} b.add(g.fi);
+    let c=prefix3Files.get(seg[0]); if(!c){c=new Set();prefix3Files.set(seg[0],c);} c.add(g.fi);
+    let d=suffix3Scrolls.get(seg[2]); if(!d){d=[];suffix3Scrolls.set(seg[2],d);} d.push({fi:g.fi,coord});
+    seen.add(coord);
+  }
+  for(const coord of seen){ const st=coordFiles.get(coord); if(st.size<2) continue;
+    const others=[...st].filter(fi=>fi!==g.fi);
+    for(const o of others){ const k=Math.min(g.fi,o)+"_"+Math.max(g.fi,o); pairCount.set(k,(pairCount.get(k)||0)+1); } }
+  rebuildLinks();
+}
+function rebuildLinks(){
+  galAdj=new Map();
+  for(const [k,v] of pairCount){ if(v<2) continue; const [a,b]=k.split("_").map(Number);
+    if(!galAdj.has(a)) galAdj.set(a,[]); if(!galAdj.has(b)) galAdj.set(b,[]);
+    galAdj.get(a).push({fi:b,n:v}); galAdj.get(b).push({fi:a,n:v}); }
+  for(const v of galAdj.values()) v.sort((x,y)=>y.n-x.n);
+  for(const g of GAL) g.linkN=(galAdj.get(g.fi)||[]).length;
+  LINKS_DRAW=[...pairCount.entries()].filter(([,v])=>v>=3).map(([k,v])=>{ const [a,b]=k.split("_").map(Number); return {a,b,n:v}; })
+    .sort((x,y)=>y.n-x.n).slice(0,220);
+  if(S.level===0) buildNodes();
+}
+/* min/max per axis without spread — Math.min(...vs) blows the call stack on
+   phexts with tens of thousands of children in one space (ultra.phext). */
+function axisMidExt(ts){
+  const mid=[0,0,0]; let ext=1;
+  for(let a=0;a<3;a++){ let mn=1e18,mx=-1e18; for(const t of ts){ if(t[a]<mn)mn=t[a]; if(t[a]>mx)mx=t[a]; } mid[a]=(mn+mx)/2; if(mx-mn>ext)ext=mx-mn; }
+  return {mid,ext};
+}
+/* true 3D placement: the address segment IS the position (x,y,z), centered and scaled per level */
+function triplePositions(keys){
+  const ts=keys.map(k=>k.split(".").map(Number));
+  const {mid,ext}=axisMidExt(ts);
+  const scale=1450/ext;
+  const out=new Map();
+  keys.forEach((k,i)=>{ const t=ts[i]; out.set(k,[(t[0]-mid[0])*scale,(t[1]-mid[1])*scale,(t[2]-mid[2])*scale]); });
+  return out;
+}
+/* each galaxy renders as its internal structure: a cloud of its macro addresses, flowing outward */
+function buildCloud(g){
+  if(!g.macros) { g.cloud=[]; g.form=g.form||{kind:"globular",flat:1,axes:[0,1],nrm:2}; return; }
+  const keys=[...g.macros.keys()], ts=keys.map(k=>k.split(".").map(Number));
+  const {mid,ext}=axisMidExt(ts);
+  const sc=250/ext;
+  const offs=ts.map(t=>[(t[0]-mid[0])*sc,(t[1]-mid[1])*sc,(t[2]-mid[2])*sc]);
+  let maxR=1e-9; for(const o of offs){ const r=Math.hypot(o[0],o[1],o[2]); if(r>maxR)maxR=r; }
+  g.form=galaxyForm(g,ts);
+  const ax=g.form.axes;
+  g.cloud=keys.map((k,i)=>{ const o=offs[i];
+    return {o, n:g.macros.get(k).scrolls, ph:(i*0.618)%1,
+            rad:Math.hypot(o[0],o[1],o[2])/maxR, ang:Math.atan2(o[ax[1]],o[ax[0]])}; });
+}
+
+/* ---------- astronomical forms (task 19.5.11/6.5.13/5.4.12) ---------- */
+/* Ian's request (via Will, 2026-11-19): "make the graph look like real
+   globular clusters / galaxies". Each phext's FORM is derived from its
+   own macro-address distribution by a fixed rule — never assigned by
+   hand, never random, and computed from data buildCloud already holds
+   (mass M = the sum of the macros' scroll counts, so the answer cannot
+   depend on load order): flatness F = min/max per-axis extent of the
+   macro triples, n = the macro count.
+     n < 2             -> globular (one unresolved core)
+     F <= 0.30, n >= 4 -> disc (the address space is genuinely flat;
+                          the disc plane is the two widest axes)
+     M >= 50000        -> elliptical (a massive spheroid)
+     otherwise         -> globular (a compact spheroid system)
+   On the hosted corpus this makes ultra.phext (F = 1.00, M = 320,958)
+   the giant elliptical at the centre of the multiverse, the flat
+   phexts (the glyph sheet, artifacts, vtpu, ...) discs, and the rest
+   globular clusters. The form drives RENDERING only — glow profiles,
+   stellar colours, cloud photometry: positions stay address-derived
+   and move only through the anchor + relaxLayout machinery. */
+function galaxyForm(g,ts){
+  const n=ts.length, ext=[0,0,0]; let mass=0;
+  for(const v of g.macros.values()) mass+=v.scrolls;
+  for(let a=0;a<3;a++){ let mn=1e18,mx=-1e18; for(const t of ts){ if(t[a]<mn)mn=t[a]; if(t[a]>mx)mx=t[a]; } ext[a]=mx-mn; }
+  const order=[0,1,2].sort((a,b)=>ext[b]-ext[a]); /* widest axis first */
+  const flat=ext[order[2]]/Math.max(1,ext[order[0]]);
+  let kind="globular";
+  if(n>=4&&flat<=0.30) kind="disc";
+  else if(mass>=50000) kind="elliptical";
+  return {kind, flat, axes:[order[0],order[1]], nrm:order[2]};
+}
+/* stellar populations as [hue, saturation], by radius fraction rho
+   inside the parent form: globulars burn warm at the core and pale
+   toward the halo, ellipticals stay warm throughout, discs run warm
+   in the bulge and blue in the young outskirts. */
+function starTint(kind,rho){
+  /* disc tint fades warm -> pale -> blue through near-white, never
+     through green: a straight hue sweep 42 -> 215 crosses 120. */
+  if(kind==="disc"){ if(rho<0.25) return [42,85];
+    const t=Math.min(1,(rho-0.25)/0.6);
+    return t<0.5? [42+6*(t*2), 85-60*(t*2)] : [215, 25+55*((t-0.5)*2)]; }
+  if(kind==="elliptical") return [40-6*rho, 84-14*rho];
+  return [43, 90-45*Math.min(1,rho)];
+}
+/* glow profiles per form: [offset, alpha, lightness] stops over the
+   SAME outer radius the renderer has always used (2.1 * sc, the disc
+   the repulsion census models), redistributed into a stellar shape —
+   a concentrated King-like core for globulars, a broader r^1/4 body
+   for ellipticals, a tight bulge for discs, a steep star for the
+   nodes inside a space. */
+const GLOW_STOPS={
+  globular:  [[0,1,72],[0.10,0.92,68],[0.28,0.36,60],[0.60,0.09,54],[1,0,50]],
+  elliptical:[[0,1,72],[0.16,0.78,66],[0.42,0.30,58],[0.75,0.07,52],[1,0,50]],
+  disc:      [[0,1,73],[0.08,0.95,68],[0.22,0.34,60],[0.55,0.08,54],[1,0,50]],
+  star:      [[0,1,74],[0.10,0.90,68],[0.30,0.32,60],[0.62,0.08,54],[1,0,50]]
+};
+
+/* ---------- the multiverse layout (level 0) ---------- */
+/* Will, 2026-11-19: ultra.phext sits at the centre of the multiverse, and
+   everything else moves further away so it doesn't dwarf the other phexts.
+   A galaxy's glob radius in the renderer's own units is globSize() — the
+   very value buildNodes() draws as the node's disc, so layout and render
+   can never drift apart. ultra's radius comes from its real scroll count
+   (boot fetches ultra's summary before laying out). Every other galaxy
+   keeps the direction of its Fibonacci-sphere slot — its address in the
+   old layout — but moves out to a shell of SHELL_MULT x ultra's glob
+   radius: ultra's disc then clears every neighbour, and the 9D link web
+   radiates from the centre. If ultra (or its count) is absent, the plain
+   Fibonacci layout stands, exactly as before. */
+const SHELL_MULT=2.5;
+function globSize(count,bytes){ return 24+Math.sqrt(count||bytes/40)*2.2; }
+function layoutMultiverse(){
+  GAL.forEach((g,i)=>{ const y=1-(i/Math.max(1,GAL.length-1))*2, r=Math.sqrt(Math.max(0,1-y*y)), th=i*2.39996;
+    g.pos=[Math.cos(th)*r*1500, y*1050, Math.sin(th)*r*1500]; });
+  const u=GAL.find(g=>g.name.replace(/\.phext$/,"")==="ultra");
+  if(!u||u.count==null){ for(const g of GAL) g.anchorPos=g.pos.slice(); return; }
+  const shell=SHELL_MULT*globSize(u.count,u.bytes);
+  for(const g of GAL){ if(g===u) continue;
+    const d=Math.hypot(g.pos[0],g.pos[1],g.pos[2]);
+    if(d<1e-9){ g.pos=[shell,0,0]; continue; }
+    g.pos=[g.pos[0]/d*shell, g.pos[1]/d*shell, g.pos[2]/d*shell]; }
+  u.pos=[0,0,0];
+  for(const g of GAL) g.anchorPos=g.pos.slice();
+}
+
+/* ---------- node repulsion (task 21.5.7/6.5.9/6.5.8) ---------- */
+/* Will: nodes clustered near each other are hard to read/navigate —
+   give them "repulsive gravity" that keeps them from overlapping, but
+   not from getting away from view. Every node keeps its address-true
+   position as an anchor; this bounded relaxation pushes overlapping
+   neighbours apart around their anchors, a restoring spring pulls
+   each node home, and a hard cap bounds any displacement to a
+   fraction of the space's extent. frameFor() frames the DISPLACED
+   positions, so a relaxed space is always framed whole — nothing is
+   pushed out of view. The pass is deterministic: fixed iteration
+   budget, fixed pair order, no randomness, no clocks — the same
+   corpus relaxes to the same layout on every load, for every viewer.
+   Separation model: a node's keep-out radius is
+     max(rendered disc radius, label half-width) + RELAX_GAP/2,
+   the disc radius being the renderer's own gradient extent
+   (size * 330 * 2.1 / 810 = size * RELAX_DISC_K at the reference
+   frame height) and the label half-width the label's rendered width
+   at the depth labels appear (len * 6.31 * 950 / 810 / 2). A pair is
+   separated when its centres are at least the sum of the two radii
+   apart. Where a space is too dense for full separation inside the
+   cap (ultra.phext's largest meso), the relaxation does its bounded
+   best: local declumping, anchors still legible. As a final guard,
+   spaces whose scoring grid stays efficient (up to 20,000 nodes, no
+   giant-radius degeneracy) are scored before and after with the
+   census's own overlap metrics (disc pairs + label-box pairs); if a
+   relaxation ever scored worse than the anchors, the anchors stand —
+   repulsion never makes a space worse. */
+const RELAX_DISC_K=0.8556;
+const RELAX_GAP=4;
+const RELAX_SPRING=0.05;
+const RELAX_CAP_FRAC=0.45;
+const RELAX_DAMP=0.7;
+function relaxLayout(nodes){
+  const n=nodes.length;
+  for(const nd of nodes){ if(!nd.anchor) nd.anchor=nd.pos; nd.pos=nd.anchor.slice(); }
+  if(n<2) return;
+  const R=new Float64Array(n);
+  for(let i=0;i<n;i++){ const nd=nodes[i];
+    R[i]=Math.max(nd.size*RELAX_DISC_K, nd.label.length*6.31*950/1620)+RELAX_GAP/2; }
+  const mn=[1e18,1e18,1e18], mx=[-1e18,-1e18,-1e18];
+  for(const nd of nodes) for(let a=0;a<3;a++){ const v=nd.anchor[a]; if(v<mn[a])mn[a]=v; if(v>mx[a])mx[a]=v; }
+  let ext=1; for(let a=0;a<3;a++){ const s=mx[a]-mn[a]; if(s>ext)ext=s; }
+  const cap=RELAX_CAP_FRAC*ext;
+  /* radii above the grid scale are few by construction (top ~2%):
+     check those against everything; the grid handles the rest */
+  const sortedR=Array.from(R).sort((a,b)=>b-a);
+  const rGrid=sortedR[Math.min(n-1,Math.floor(n*0.02))];
+  const cell=Math.max(1,2*rGrid);
+  const bigSet=new Set(), big=[];
+  for(let i=0;i<n;i++) if(R[i]>rGrid){ bigSet.add(i); big.push(i); }
+  const X=new Float64Array(n), Y=new Float64Array(n), Z=new Float64Array(n);
+  const accX=new Float64Array(n), accY=new Float64Array(n), accZ=new Float64Array(n);
+  for(let i=0;i<n;i++){ X[i]=nodes[i].anchor[0]; Y[i]=nodes[i].anchor[1]; Z[i]=nodes[i].anchor[2]; }
+  const iters= n<=1500?140 : n<=20000?36 : 4;
+  const offs=[];
+  for(let a=-1;a<=1;a++) for(let b=-1;b<=1;b++) for(let c=-1;c<=1;c++) offs.push([a,b,c]);
+  let stall=0;
+  for(let it=0; it<iters; it++){
+    accX.fill(0); accY.fill(0); accZ.fill(0);
+    let maxPush=0;
+    const push=(i,j)=>{
+      const dx=X[i]-X[j], dy=Y[i]-Y[j], dz=Z[i]-Z[j];
+      const T=R[i]+R[j], d2=dx*dx+dy*dy+dz*dz;
+      if(d2>=T*T) return;
+      let d=Math.sqrt(d2), ux, uy, uz;
+      if(d<1e-6){ const h=((i+1)*73856093)^((j+1)*19349663);
+        const th=(h%6283)/1000, ph=((h>>8)%6283)/1000;
+        ux=Math.cos(th)*Math.cos(ph); uy=Math.sin(ph); uz=Math.sin(th)*Math.cos(ph); d=0; }
+      else { ux=dx/d; uy=dy/d; uz=dz/d; }
+      const p=(T-d)/2*RELAX_DAMP;
+      accX[i]+=ux*p; accY[i]+=uy*p; accZ[i]+=uz*p;
+      accX[j]-=ux*p; accY[j]-=uy*p; accZ[j]-=uz*p;
+      if(p>maxPush) maxPush=p;
+    };
+    for(const bi of big) for(let j=0;j<n;j++){ if(j===bi) continue; if(bigSet.has(j)&&j<bi) continue; push(bi,j); }
+    const grid=new Map();
+    for(let i=0;i<n;i++){ if(bigSet.has(i)) continue;
+      const k=Math.floor(X[i]/cell)+","+Math.floor(Y[i]/cell)+","+Math.floor(Z[i]/cell);
+      let arr=grid.get(k); if(!arr){ arr=[]; grid.set(k,arr); } arr.push(i); }
+    for(let i=0;i<n;i++){ if(bigSet.has(i)) continue;
+      const cx=Math.floor(X[i]/cell), cy=Math.floor(Y[i]/cell), cz=Math.floor(Z[i]/cell);
+      for(let o=0;o<27;o++){ const arr=grid.get((cx+offs[o][0])+","+(cy+offs[o][1])+","+(cz+offs[o][2])); if(!arr) continue;
+        for(const j of arr){ if(j<=i) continue; push(i,j); } } }
+    for(let i=0;i<n;i++){ const nd=nodes[i];
+      let dx=(X[i]-nd.anchor[0])+accX[i], dy=(Y[i]-nd.anchor[1])+accY[i], dz=(Z[i]-nd.anchor[2])+accZ[i];
+      dx*=(1-RELAX_SPRING); dy*=(1-RELAX_SPRING); dz*=(1-RELAX_SPRING);
+      const len=Math.hypot(dx,dy,dz);
+      if(len>cap){ const s=cap/len; dx*=s; dy*=s; dz*=s; }
+      X[i]=nd.anchor[0]+dx; Y[i]=nd.anchor[1]+dy; Z[i]=nd.anchor[2]+dz; }
+    if(maxPush<0.02){ if(++stall>=3) break; } else stall=0;
+  }
+  for(let i=0;i<n;i++) nodes[i].pos=[X[i],Y[i],Z[i]];
+  let maxR2=0; const R2=nodes.map(nd=>Math.max(nd.size*RELAX_DISC_K, nd.label.length*6.31*950/1620)+4);
+  for(const r of R2) if(r>maxR2)maxR2=r;
+  if(n<=20000&&2*maxR2<=ext){
+    /* guard: score with the census's metrics; revert if worse. The
+       2*maxR2<=ext condition keeps the scoring grid efficient — in
+       the giant-radius foam regime (ultra's macro field) relaxation
+       is monotone in practice and the scoring pass would degenerate
+       to an all-pairs count. */
+    const score=(getPos)=>{
+      const cell2=Math.max(1,2*maxR2), grid2=new Map();
+      nodes.forEach((nd,i)=>{ const p=getPos(nd,i);
+        const k=Math.floor(p[0]/cell2)+","+Math.floor(p[1]/cell2)+","+Math.floor(p[2]/cell2);
+        let arr=grid2.get(k); if(!arr){ arr=[]; grid2.set(k,arr); } arr.push(i); });
+      let s=0; const LH=10.5*950/810;
+      nodes.forEach((nd,i)=>{ const p=getPos(nd,i);
+        const cx=Math.floor(p[0]/cell2), cy=Math.floor(p[1]/cell2), cz=Math.floor(p[2]/cell2);
+        for(let a=-1;a<=1;a++) for(let b=-1;b<=1;b++) for(let c=-1;c<=1;c++){
+          const arr=grid2.get((cx+a)+","+(cy+b)+","+(cz+c)); if(!arr) continue;
+          for(const j of arr){ if(j<=i) continue; const q=getPos(nodes[j],j);
+            const dx=p[0]-q[0], dy=p[1]-q[1], dz=p[2]-q[2];
+            if(Math.hypot(dx,dy,dz)<nd.size*RELAX_DISC_K+nodes[j].size*RELAX_DISC_K) s++;
+            const lw=(nd.label.length+nodes[j].label.length)*6.31*950/1620;
+            const cyi=p[1]+nd.size*RELAX_DISC_K+LH/2, cyj=q[1]+nodes[j].size*RELAX_DISC_K+LH/2;
+            if(Math.abs(dx)<lw&&Math.abs(cyi-cyj)<LH&&Math.abs(dz)<30) s++;
+          } } });
+      return s;
+    };
+    if(score(nd=>nd.pos)>score(nd=>nd.anchor)) for(const nd of nodes) nd.pos=nd.anchor.slice();
+  }
+}
+
+/* ---------- lazy loading machinery ---------- */
+const inflight=new Map();
+function loadOnce(key,fn){ if(inflight.has(key)) return inflight.get(key);
+  const p=Promise.resolve().then(fn).catch(e=>{ if(!AUTH_DEAD) showMsg("load failed: "+e.message); }).finally(()=>inflight.delete(key));
+  inflight.set(key,p); return p; }
+function ensureMacros(g){ if(g.macros) return Promise.resolve();
+  return loadOnce("macros:"+g.fi,async()=>{ await fetchMacros(g); if(S.level===1&&S.gal===g) buildNodes(); prefetchMesos(g); }); }
+function ensureMesos(g,macro){ if(g.mesos.has(macro)) return Promise.resolve();
+  return loadOnce("mesos:"+g.fi+":"+macro,async()=>{ await fetchMesos(g,macro); if(S.level===2&&S.gal===g&&S.macro===macro) buildNodes(); prefetchMicros(g,macro); }); }
+function ensureMicros(g,macro,meso){ if(g.micros.has(macro+"/"+meso)) return Promise.resolve();
+  return loadOnce("micros:"+g.fi+":"+macro+":"+meso,async()=>{ await fetchMicros(g,macro,meso); if(S.level===3&&S.gal===g&&S.macro===macro&&S.meso===meso) buildNodes(); }); }
+/* Prefetch runs through a 2-wide queue so background warming can never
+   starve a user-driven fetch: ensure* calls loadOnce directly (immediate),
+   and a queued prefetch whose data already landed is skipped. */
+const pfQueue=[]; let pfActive=0;
+function prefetch(key,fn,has){ if(inflight.has(key)||pfQueue.some(q=>q.key===key)) return;
+  pfQueue.push({key,fn,has}); pfPump(); }
+function pfPump(){ while(pfActive<2&&pfQueue.length){ const q=pfQueue.shift();
+    if(inflight.has(q.key)||(q.has&&q.has())) continue;
+    pfActive++; loadOnce(q.key,q.fn).finally(()=>{ pfActive--; pfPump(); }); } }
+function prefetchMesos(g){ if(!g.macros) return;
+  for(const macro of g.macros.keys()) prefetch("mesos:"+g.fi+":"+macro,async()=>{ await fetchMesos(g,macro); },()=>g.mesos.has(macro)); }
+function prefetchMicros(g,macro){ const m=g.mesos.get(macro); if(!m) return;
+  for(const meso of m.keys()) prefetch("micros:"+g.fi+":"+macro+":"+meso,async()=>{ await fetchMicros(g,macro,meso); },()=>g.micros.has(macro+"/"+meso)); }
+/* background indexing: summaries, clouds, then full coordinate lists so the
+   relationship web (9D links, halos) fills in without blocking first paint */
+async function backgroundIndex(){
+  for(const g of GAL){ if(AUTH_DEAD) return;
+    if(g.count==null){ try{ await fetchSummary(g); }catch(e){} if(S.level===0) buildNodes(); }
+    await new Promise(r=>setTimeout(r,20)); }
+  for(const g of GAL){ if(AUTH_DEAD) return;
+    if(!g.macros){ try{ await fetchMacros(g); }catch(e){} if(S.level===0) buildNodes(); }
+    await new Promise(r=>setTimeout(r,20)); }
+  for(const g of GAL){ if(AUTH_DEAD) return;
+    if(!g.scrollsAll && g.count!=null && g.count<=25000){ try{ await fetchScrollList(g); }catch(e){} }
+    await new Promise(r=>setTimeout(r,20)); }
+}
+
+/* ---------- state ---------- */
+const S={pageTop:0, level:0, gal:null, macro:null, meso:null, planet:null, cam:[0,0,2700], yaw:0, pitch:0, roll:0,
+         target:null, hot:null, tabTarget:null, tabIdx:-1, casting:null, trans:null, frameOnLoad:null, plane:null, px:2, py:2, msgT:0};
+S.vel=[0,0,0]; S.throttle=0; S.wheelAcc=0;
+S.trail=[]; S.trailStep=120; S.trailMute=false; S.trailPending=false;
+S.tour=null; S.tourPath=null;
+let nodes=[];
+function buildNodes(){
+  nodes=[];
+  if(S.level===0) for(const g of GAL) nodes.push({pos:(g.anchorPos||g.pos).slice(),anchor:g.anchorPos||g.pos,label:g.name,sub:(g.count==null?"…":g.count)+" scrolls · "+(g.macros?g.macros.size:"…")+" macro addresses · ⇄ "+g.linkN+" linked galaxies (9D)",hue:g.hue,size:globSize(g.count,g.bytes),ref:g,kind:"gal"});
+  if(S.level===1){ const g=S.gal; if(!g.macros){ ensureMacros(g); return; }
+    const keys=[...g.macros.keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    const P=triplePositions(keys);
+    for(const k of keys){ const n=g.macros.get(k).scrolls, elsewhere=(prefix3Files.get(k)||new Set()).size-1;
+      nodes.push({pos:P.get(k),anchor:P.get(k),label:"Macro "+k,sub:n+" scrolls under (LB.SR.SF) "+k+(elsewhere>0?" · also in "+elsewhere+" other phexts":""),hue:(g.hue+30)%360,size:20+Math.sqrt(n)*3,ref:k,kind:"macro",matches:elsewhere}); } }
+  if(S.level===2){ const g=S.gal, m=g.mesos.get(S.macro); if(!m){ ensureMesos(g,S.macro); return; }
+    const keys=[...m.keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    const P=triplePositions(keys);
+    for(const k of keys){ const n=m.get(k).scrolls, elsewhere=(prefix6Files.get(S.macro+"/"+k)||new Set()).size-1;
+      nodes.push({pos:P.get(k),anchor:P.get(k),label:"Meso "+k,sub:n+" scrolls under (CN.VM.BK) "+k+(elsewhere>0?" · ⇄ 6D match in "+elsewhere+" other phexts":""),hue:(g.hue+60)%360,size:18+Math.sqrt(n)*3,ref:k,kind:"meso",matches:elsewhere}); } }
+  if(S.level===3){ const g=S.gal, arr=g.micros.get(S.macro+"/"+S.meso); if(!arr){ ensureMicros(g,S.macro,S.meso); return; }
+    const P=triplePositions([...new Set(arr.map(e=>e.suffix))]);
+    for(const e of arr){ const elsewhere=(suffix3Scrolls.get(e.suffix)||[]).filter(x=>!(x.fi===g.fi&&x.coord===e.coord)).length;
+      nodes.push({pos:P.get(e.suffix),anchor:P.get(e.suffix),label:e.suffix,sub:g.name+" · "+e.coord+" · "+e.bytes+" bytes"+(elsewhere>0?" · ⇄ 3D match × "+elsewhere:""),hue:(g.hue+90)%360,size:11,ref:e,kind:"micro",matches:elsewhere}); } }
+  /* astronomical forms (task 19.5.11/6.5.13/5.4.12): every node gets
+     a stellar tint. At L0 the tint follows the galaxy's own form;
+     inside a space it follows the node's radius fraction from the
+     space's centre (the anchors are extent-centred, so the centre
+     is the origin) read through the parent galaxy's form. Colours
+     only — positions are untouched here. */
+  if(S.level===0) for(const nd of nodes){ const f=(nd.ref.form||{}).kind||"globular"; nd.form=f;
+    nd.tint=f==="elliptical"?[39,84]:f==="disc"?[42,85]:[43,88]; }
+  else { const kind=(S.gal.form||{}).kind||"globular";
+    let mx=1e-9; for(const nd of nodes){ const r=Math.hypot(nd.anchor[0],nd.anchor[1],nd.anchor[2]); if(r>mx)mx=r; }
+    for(const nd of nodes){ const rho=Math.hypot(nd.anchor[0],nd.anchor[1],nd.anchor[2])/mx; nd.rho=rho; nd.tint=starTint(kind,rho); } }
+  /* repulsive gravity (task 21.5.7/6.5.9/6.5.8): separate the
+     overlapping globs around their address-true anchors, then —
+     at L0 — write the displaced positions back so the link web
+     and the galaxy clouds follow their globs. frameFor() frames
+     the displaced positions, so nothing is pushed out of view. */
+  relaxLayout(nodes);
+  if(S.level===0) for(const nd of nodes){ const g=nd.ref; g.pos[0]=nd.pos[0]; g.pos[1]=nd.pos[1]; g.pos[2]=nd.pos[2]; }
+}
+/* ---------- traversal breadcrumbs (task 25.7.9/10.7.11/8.7.9) ----------
+   Will, 2026-11-19: "traversal bread crumbs - have the viewer show a
+   trail of dots as you fly around phext space - make it easy to return
+   to a path". S.trail is an ordered list of crumbs — the in-session
+   ancestor of traversal mode's shareable waypoint list (task
+   40.7.8/10.7.12/7.7.11): each crumb's core is the waypoint triple
+   {phext, coord, level} (coord = the fullest address at that level:
+   the full 9-part coordinate on a plane, macro/meso at L3, macro at
+   L2, null at L1/L0 where the galaxy itself is the address), and it
+   also carries the return payload: the camera position + orientation
+   in that level's space, the gal/macro/meso/planet context needed to
+   rebuild the level, and the plane cell at L4. Crumbs are never
+   nodes: frameFor/frameNodes/relaxLayout only ever read `nodes`, so
+   the trail cannot enter the framing set — continuity is safe by
+   construction. Sampling: an entry crumb on every level/context
+   entry (enterLevel at the framed landing, enterPlane at the entry
+   cell), distance crumbs in flight (step = clamp(0.06 * the space's
+   bounding radius, 30, 500)), and a crumb every 4 cells on a plane.
+   Lifetime: this session only, capped at TRAIL_MAX with the oldest
+   dropped first; the trail cluster's clear button restarts it from
+   where you stand. Returning truncates the trail to the crumb you
+   returned to — rewind semantics; flying onward appends afresh. */
+const TRAIL_MAX=400, TRAIL_PLANE_STEP=4;
+let lastCrumbs=[]; /* [pseudoNode, projected, radius, crumb] — touch + ring picking */
+function trailCtxKey(){ return S.level+"|"+(S.gal?S.gal.name:"")+"|"+(S.macro||"")+"|"+(S.meso||"")+"|"+(S.level===4&&S.planet?S.planet.coord:""); }
+function trailCoord(){ if(S.level===4&&S.planet) return S.planet.coord;
+  if(S.level===3) return S.macro+"/"+S.meso; if(S.level===2) return S.macro; return null; }
+function trailN(){ const el=document.getElementById("trailn"); if(el) el.textContent="trail · "+S.trail.length+(S.trail.length===1?" crumb":" crumbs"); }
+function dropCrumb(force,atPos){
+  const key=trailCtxKey(), last=S.trail[S.trail.length-1];
+  if(last&&last.key===key&&!force){
+    if(S.level===4){ if(Math.abs(S.px-last.px)+Math.abs(S.py-last.py)<2) return; }
+    else { const p=atPos||S.cam; if(Math.hypot(p[0]-last.pos[0],p[1]-last.pos[1],p[2]-last.pos[2])<S.trailStep/2) return; }
+  }
+  S.trail.push({ phext:S.gal?S.gal.name:null, coord:trailCoord(), level:S.level,
+    pos:S.level<4?(atPos?atPos.slice():S.cam.slice()):null, yaw:S.yaw, pitch:S.pitch, roll:S.roll,
+    gal:S.gal||null, macro:S.macro||null, meso:S.meso||null,
+    planet:S.level===4&&S.planet?S.planet.coord:null, px:S.px, py:S.py,
+    key, t:performance.now() });
+  while(S.trail.length>TRAIL_MAX) S.trail.shift();
+  trailN();
+}
+/* in-flight sampler (3D levels): an entry crumb if the context moved
+   under us without one, else a distance crumb every trailStep.
+   Muted while a crumb return is in flight: the trail's tail is then
+   already the target crumb in the TARGET context, and the context
+   mismatch against the space still on screen is the rewind itself,
+   not a fresh entry — dropping here would plant phantom crumbs in
+   both spaces (caught by walk12, 2026-11-19). */
+function trailSample(){
+  if(S.trailMute) return;
+  const last=S.trail[S.trail.length-1];
+  if(!last||last.key!==trailCtxKey()){ dropCrumb(true); return; }
+  if(Math.hypot(S.cam[0]-last.pos[0],S.cam[1]-last.pos[1],S.cam[2]-last.pos[2])>=S.trailStep) dropCrumb(false);
+}
+function trailPlaneSample(){
+  if(S.trailMute) return;
+  const last=S.trail[S.trail.length-1];
+  if(!last||last.key!==trailCtxKey()){ dropCrumb(true); return; }
+  if(Math.abs(S.px-last.px)+Math.abs(S.py-last.py)>=TRAIL_PLANE_STEP) dropCrumb(false);
+}
+/* Fly back to crumb idx along the existing cast/flyTo machinery — no
+   teleport cuts. Cross-level returns rebuild the crumb's context in
+   the transition's mid, exactly as doZoomIn/doZoomOut/travelTo do,
+   and land on the crumb's recorded camera position + orientation
+   (enterLevel's framed landing is deliberately NOT settleTrans()ed
+   to). trailMute suppresses the entry crumb enterLevel/enterPlane
+   would drop: the crumb returned to stays the trail's end. */
+function returnToCrumb(idx){
+  if(S.casting||S.trans) return;
+  const c=S.trail[idx]; if(!c) return;
+  const sameCtx=c.key===trailCtxKey();
+  if(sameCtx&&c.level<4&&Math.hypot(S.cam[0]-c.pos[0],S.cam[1]-c.pos[1],S.cam[2]-c.pos[2])<1){
+    S.trail.length=idx+1; trailN(); showMsg("already standing on this crumb"); return; }
+  if(sameCtx&&c.level===4){
+    S.trail.length=idx+1; trailN();
+    if(S.px===c.px&&S.py===c.py){ showMsg("already standing on this crumb"); return; }
+    S.px=c.px; S.py=c.py; showMsg("back along the trail · "+c.coord); return; }
+  closeRead();
+  S.trail.length=idx+1; trailN();
+  S.trailMute=true;
+  const done=()=>{ S.trailMute=false; };
+  if(c.level===4){
+    cast("Returning along your trail…",450,()=>{ S.gal=c.gal; S.macro=c.macro; S.meso=c.meso;
+      S.planet={coord:c.planet,suffix:suffixOf(c.planet),title:""};
+      S.level=4; enterPlane(); S.px=c.px; S.py=c.py; done(); });
+    return;
+  }
+  if(sameCtx){
+    cast("Returning along your trail…",350,()=>flyTo(c.pos,()=>{ S.yaw=c.yaw; S.pitch=c.pitch; S.roll=c.roll; done(); },true));
+    return;
+  }
+  if(S.level===4){
+    /* stepping off a plane back into 3D mirrors doZoomOut's plane exit */
+    cast("Returning along your trail…",450,()=>{ S.level=c.level; S.gal=c.gal; S.macro=c.macro; S.meso=c.meso; S.planet=null;
+      S.trans={t0:performance.now(),dur:700,from:S.cam.slice(),to:c.pos.slice(),mid:()=>{ enterLevel(1500); S.trans.to=c.pos.slice(); S.yaw=c.yaw; S.pitch=c.pitch; S.roll=c.roll; done(); },midDone:false,fade:"in"}; });
+    return;
+  }
+  cast("Returning along your trail…",500,()=>flyTo(c.pos,()=>{ S.gal=c.gal; S.macro=c.macro; S.meso=c.meso; S.level=c.level; S.planet=null; enterLevel(1500); S.yaw=c.yaw; S.pitch=c.pitch; S.roll=c.roll; done(); },true));
+}
+/* Back-step: fly to the previous distinct crumb, skipping the cluster
+   at your feet (same-context crumbs within reach of where you stand). */
+function trailBack(){
+  if(S.casting||S.trans) return;
+  if(!S.trail.length){ showMsg("no trail yet — fly somewhere first"); return; }
+  const key=trailCtxKey();
+  for(let i=S.trail.length-1;i>=0;i--){ const c=S.trail[i];
+    if(c.key===key){
+      if(c.level===4){ if(Math.abs(S.px-c.px)+Math.abs(S.py-c.py)<=2) continue; }
+      else if(Math.hypot(S.cam[0]-c.pos[0],S.cam[1]-c.pos[1],S.cam[2]-c.pos[2])<=S.trailStep*0.75) continue;
+    }
+    returnToCrumb(i); return;
+  }
+  showMsg("start of the trail — nowhere further back");
+}
+function crumb(){
+  if(S.level===0) return "SCROLLSPACE · GALAXIES (phexts)";
+  if(S.level===1) return S.gal.name+" · MACRO (LB.SR.SF)";
+  if(S.level===2) return S.gal.name+" · "+S.macro+" · MESO (CN.VM.BK)";
+  if(S.level===3) return S.gal.name+" · "+S.macro+" / "+S.meso+" · MICRO (CH.SN.SC)";
+  return S.gal.name+" · PLANE OF EXISTENCE";
+}
+/* ---------- actions & keybinds ---------- */
+const ACTIONS={ tab:{name:"Next Target",def:"Tab"}, zoomIn:{name:"Zoom In",def:"Enter"}, zoomOut:{name:"Zoom Out",def:"Backspace"},
+  trailback:{name:"Trail Back",def:"c"},
+  inspect:{name:"Inspect",def:"i"}, tag:{name:"Tag WAU",def:"t"}, record:{name:"Record",def:"n"},
+  grade:{name:"Grade",def:"g"}, handoff:{name:"Handoff",def:"h"}, sync:{name:"Sync",def:"b"}, view:{name:"View",def:"v"},
+  queue:{name:"Queue",def:"q2"}, delegate:{name:"Delegate",def:"u"},
+  mvDown:{name:"Down",def:""}, mvTurnL:{name:"Turn Left",def:""}, mvTurnR:{name:"Turn Right",def:""}, mvUp:{name:"Up",def:""} };
+const BINDS={}; for(const k in ACTIONS) BINDS[k]=ACTIONS[k].def;
+let rebindMode=false, rebindSlot=null;
+function showMsg(t){const m=document.getElementById("msg");m.textContent=t;m.style.opacity=1;S.msgT=performance.now();}
+function cast(label,ms,done){ S.casting={label,until:performance.now()+ms,t0:performance.now(),done};
+  document.getElementById("castwrap").style.display="block"; document.getElementById("castlabel").textContent=label; }
+function flyTo(targetPos,mid,raw){
+  S.trans={t0:performance.now(),dur:950,from:S.cam.slice(),to:raw?targetPos.slice():[targetPos[0],targetPos[1],targetPos[2]+300],mid,midDone:false,fade:"in"};
+}
+/* ---------- camera bounding box ---------- */
+/* Continuity rule: when you arrive in a space, the places you can navigate
+   to are visible. frameFor() takes the world positions of the navigable
+   globs, finds their bounding sphere (AABB centre + max radius), and puts
+   the camera on the +Z axis of that centre, far enough back that the whole
+   sphere fits the frustum project() actually uses (f = height*0.9, so the
+   vertical half-angle is atan(1/1.8) and the horizontal follows aspect).
+   Same constants as project() — the fit cannot drift from the render. */
+function frameFor(positions){
+  if(!positions||!positions.length) return null;
+  const mn=[1e18,1e18,1e18], mx=[-1e18,-1e18,-1e18];
+  for(const p of positions) for(let i=0;i<3;i++){ if(p[i]<mn[i])mn[i]=p[i]; if(p[i]>mx[i])mx[i]=p[i]; }
+  const center=[0,1,2].map(i=>(mn[i]+mx[i])/2);
+  let R=0; for(const p of positions){ const d=Math.hypot(p[0]-center[0],p[1]-center[1],p[2]-center[2]); if(d>R)R=d; }
+  const halfV=Math.atan(1/1.8), halfH=Math.atan((cv.width/Math.max(1,cv.height))/1.8);
+  const th=Math.min(halfV,halfH);
+  /* the 11500 cap only binds on fields wider than ~3000 units — today
+     that is just the L0 shell around ultra (see layoutMultiverse: shell
+     ~3176, worst-case portrait framing distance ~10200); the meso and
+     micro fields span <=1450 units and never reach it */
+  const dist=Math.min(11500, Math.max(R/Math.sin(th)*1.06, R+170, 480));
+  return {center, R, dist, cam:[center[0], center[1], center[2]+dist]};
+}
+function frameNodes(){ return frameFor(nodes.map(n=>n.pos)); }
+/* After a level switch inside a running transition, land where enterLevel()
+   framed the camera — not at the stale parent-space destination. */
+function settleTrans(){ if(S.trans) S.trans.to=S.cam.slice(); }
+function fireTarget(){
+  if(S.target) return S.target;
+  return null;
+}
+function doZoomIn(){
+  if(S.casting||S.trans) return;
+  const tn=S.target;
+  if(tn&&tn.kind==="crumb"){ returnToCrumb(tn.crumbIdx); return; }
+  const n=fireTarget();
+  if(!n){ showMsg("no target under the crosshair — aim at a node, or TAB to lock one"); return; }
+  if(S.level===0) cast("Entering "+n.ref.name+"…",650,()=>flyTo(n.pos,()=>{S.gal=n.ref;S.level=1;enterLevel(1500);settleTrans();}));
+  if(S.level===1) cast("Entering Macro "+n.ref+"…",650,()=>flyTo(n.pos,()=>{S.macro=n.ref;S.level=2;enterLevel(1500);settleTrans();}));
+  if(S.level===2) cast("Entering Meso "+n.ref+"…",650,()=>flyTo(n.pos,()=>{S.meso=n.ref;S.level=3;enterLevel(1500);settleTrans();}));
+  if(S.level===3) cast("Stepping onto the plane…",800,()=>flyTo(n.pos,()=>{S.planet=n.ref;S.level=4;enterPlane();}));
+}
+function doZoomOut(){
+  if(S.casting||S.trans) return;
+  closeRead();
+  S.frameOnLoad=null;
+  if(S.level===0) return;
+  if(S.level===4){ cast("Stepping back…",450,()=>{ S.level=3;
+    S.trans={t0:performance.now(),dur:700,from:S.cam.slice(),to:S.cam.slice(),mid:()=>{ enterLevel(1500); settleTrans(); },midDone:false,fade:"in"}; }); return; }
+  /* Zooming out animates exactly like zooming in: a cast, then a flight —
+     here a pull-back above the current field — and at the fade's peak the
+     parent space switches in, framed on its own bounding box. */
+  const F=frameNodes(), c=F?F.center:[0,0,0];
+  const back=[c[0], c[1], c[2]+(F?F.dist*2.1:3400)];
+  const up=(label,apply)=>cast(label,500,()=>flyTo(back,()=>{ apply(); settleTrans(); },true));
+  if(S.level===3) up("Back to Meso…",()=>{S.level=2;S.meso=null;enterLevel(1500);});
+  else if(S.level===2) up("Back to Macro…",()=>{S.level=1;S.macro=null;enterLevel(1500);});
+  else if(S.level===1) up("Back to Galaxies…",()=>{S.level=0;S.gal=null;enterLevel(2700);});
+}
+function enterLevel(dist){ S.vel=[0,0,0]; S.throttle=0; S.wheelAcc=0; S.yaw=0;S.pitch=0;S.roll=0; S.target=null;S.hot=null;S.tabTarget=null;S.tabIdx=-1;
+  buildNodes();
+  const F=frameNodes();
+  if(F){ S.cam=F.cam; S.frameOnLoad=null; }
+  else { S.cam=[0,0,dist]; S.frameOnLoad={level:S.level,gal:S.gal,macro:S.macro,meso:S.meso,at:S.cam.slice()}; }
+  /* breadcrumbs: entering a space drops its entry crumb at the framed
+     landing (and sizes the in-flight sampling step to the space). If
+     framing is still pending on data, frame()'s settle drops it at
+     the settle target instead. Muted during a crumb return, whose
+     target crumb is itself the entry record. The plane's entry crumb
+     is enterPlane's job, so L4 skips this. */
+  if(S.level<4&&!S.trailMute){
+    if(F){ S.trailStep=Math.max(30,Math.min(500,F.R*0.06)); dropCrumb(true); }
+    else S.trailPending=true;
+  } }
+/* Opening a scroll frees the mouse (Will, 2026-11-19): stepping onto
+   a plane or opening the Read panel drops pointer lock, so the plane
+   footer's editor link, the panel's controls and plane cell clicks
+   are reachable with a real cursor. Re-capture is unchanged — the
+   existing gesture: click the canvas at a flight level. */
+function releaseCapture(){ if(document.pointerLockElement&&document.exitPointerLock) document.exitPointerLock(); }
+async function enterPlane(){
+  releaseCapture();
+  const ref=S.planet, g=S.gal;
+  S.plane=["fetching the scroll from "+g.name+" …"]; S.px=2; S.py=2; S.pageTop=0;
+  if(!S.trailMute) dropCrumb(true); /* the plane's entry crumb, at the entry cell */
+  document.getElementById("readbtn").style.display="block";
+  try{
+    const rec=await fetchBody(g.name, ref.coord);
+    if(S.level!==4||S.planet!==ref) return;
+    ref.title=rec.title;
+    const lines=[]; lines.push(rec.title||""); lines.push("");
+    lines.push("scroll "+ref.coord+" in "+g.name); lines.push("");
+    for(const para of String(rec.text).split("\n")) for(const w of wrap(para,58)) lines.push(w);
+    if(lines.length>600){ lines.length=600; lines.push("… plane view caps at 600 lines — Read carries the full text"); }
+    /* The plane tagline is NOT pushed here (task 26.9.10/11.7.14/7.7.8):
+       S.plane carries the scroll's own text only — the tagline renders
+       in the #planefoot footer, where it cannot be mistaken for it. */
+    S.plane=lines;
+  }catch(e){ if(S.level===4) S.plane=["could not fetch "+ref.coord+": "+e.message]; }
+}
+function wrap(t,n){const out=[];let cur="";for(const w of String(t).split(/\s+/)){if((cur+" "+w).trim().length>n){out.push(cur.trim());cur=w;}else cur+=" "+w;}if(cur.trim())out.push(cur.trim());return out.length?out:[""];}
+function travelTo(fi,coord){
+  const c=parseCoord(coord); if(!c) return;
+  S.gal=GAL[fi]; S.macro=c.slice(0,3).join("."); S.meso=c.slice(3,6).join(".");
+  S.planet={coord,suffix:suffixOf(coord),title:""}; S.level=4; enterLevel(1500); S.level=4; enterPlane();
+}
+function doAction(k){
+  if(k==="tab"){ if(!nodes.length)return; S.tabIdx=(S.tabIdx+1)%nodes.length; S.tabTarget=nodes[S.tabIdx]; showMsg("target locked: "+S.tabTarget.label); }
+  else if(k==="trailback") trailBack();
+  else if(k==="zoomIn") doZoomIn();
+  else if(k==="zoomOut") doZoomOut();
+  else if(k==="inspect"){ const t=S.target; if(!t){ showMsg("nothing targeted"); return; }
+    if(S.level===3){ openRead(t.ref); return; }
+    if(S.level===0){ const partners=(galAdj.get(t.ref.fi)||[]).slice(0,12);
+      openPanel(t.ref.name+" — 9D relationships", partners.length+" galaxies share full 9D coordinates with this phext",
+        partners.length?("Strongest link: "+GAL[partners[0].fi].name+" — "+partners[0].n+" shared coordinates. Follow a link to fly to that galaxy. (The web fills in as phexts are indexed in the background.)"):"No shared coordinates found yet — the relationship index is still filling in.",
+        partners.map(p=>({label:GAL[p.fi].name+" · "+p.n+" shared", go:()=>{ S.gal=GAL[p.fi]; S.level=1; S.macro=null; S.meso=null; enterLevel(1500); ensureMacros(S.gal); }}))); return; }
+    if(S.level===1){ const others=[...(prefix3Files.get(t.ref)||[])].filter(fi=>fi!==S.gal.fi).slice(0,12);
+      openPanel("Macro "+t.ref+" — where else this address lives", others.length+" other phexts hold macro address "+t.ref,
+        "The same (LB.SR.SF) at the root of another galaxy. Follow one to enter that galaxy at this address. (From the background index — phexts not yet indexed are not counted.)",
+        others.map(fi=>({label:GAL[fi].name, go:()=>{ const m=t.ref; S.gal=GAL[fi]; S.macro=m; S.level=2; enterLevel(1500); }}))); return; }
+    if(S.level===2){ const at=S.macro+"/"+t.ref, here=S.gal.fi;
+      openPanel("Meso "+t.ref+" — 6D relationships", "asking every hosted phext…", "The same 6D system (LB.SR.SF/CN.VM.BK) in another galaxy. Follow one to enter its micro space.", []);
+      fetchMatches(at,6).then(j=>{ const others=[...new Set(j.matches.map(m=>m.phext))].map(n=>GAL.findIndex(g=>g.name===n)).filter(fi=>fi>=0&&fi!==here).slice(0,12);
+        openPanel("Meso "+t.ref+" — 6D relationships", others.length+" other phexts hold "+at,
+          "The same 6D system (LB.SR.SF/CN.VM.BK) in another galaxy. Follow one to enter its micro space.",
+          others.map(fi=>({label:GAL[fi].name, go:()=>{ const m=S.macro, s2=t.ref; S.gal=GAL[fi]; S.macro=m; S.meso=s2; S.level=3; enterLevel(1500); }}))); })
+      .catch(e=>showMsg("matches query failed: "+e.message)); return; }
+    showMsg("inspecting "+t.label+" — "+t.sub); }
+  else if(k==="tag"){ showMsg(S.target?("tagged WAU candidate: "+S.target.label):"tag needs a target"); }
+  else if(k==="record"){ showMsg("recorded at "+(S.target?S.target.sub:"current view")); }
+  else if(k==="grade"){ showMsg("grading the night… the watch keeps the ledger"); }
+  else if(k==="handoff"){ showMsg("handoff prepared — memory handed over, nothing dropped"); }
+  else if(k==="sync"){ showMsg("sync requested — registers reconcile by hash"); }
+  else if(k==="view"){ showMsg(S.target?S.target.label+" · "+S.target.sub:"view: "+crumb()); }
+  else if(k==="queue"){ showMsg("queued at the back — in-progress work is never de-prioritized"); }
+  else if(k==="delegate"){ showMsg("delegated to the background — the ranch takes it from here"); }
+  else if(k==="mvUp"){ S.vel[1]+=140; }
+  else if(k==="mvDown"){ S.vel[1]-=140; }
+  else if(k==="mvTurnL"){ S.yaw+=0.35; }
+  else if(k==="mvTurnR"){ S.yaw-=0.35; }
+}
+/* ---------- read mode: clean selectable text ---------- */
+const readEl=document.getElementById("read");
+function openPanel(title, meta, body, links){
+  document.getElementById("readtitle").textContent=title;
+  document.getElementById("readmeta").textContent=meta;
+  document.getElementById("readbody").textContent=body;
+  const box=document.getElementById("readlinks"); box.innerHTML="";
+  (links||[]).forEach(L=>{ const b=document.createElement("button"); b.textContent=L.label;
+    b.onclick=()=>{ closeRead(); L.go(); }; box.appendChild(b); });
+  readEl.style.display="flex";
+}
+async function openRead(ref){
+  releaseCapture();
+  const g=S.gal;
+  document.getElementById("readtitle").textContent=ref.title||ref.coord;
+  document.getElementById("readmeta").textContent=g.name+" · "+ref.coord;
+  document.getElementById("readbody").textContent="fetching the scroll…";
+  const box=document.getElementById("readlinks"); box.innerHTML="";
+  readEl.style.display="flex";
+  try{
+    const rec=await fetchBody(g.name, ref.coord);
+    ref.title=rec.title;
+    document.getElementById("readtitle").textContent=rec.title||"(untitled scroll)";
+    document.getElementById("readbody").textContent=rec.text;
+  }catch(e){ document.getElementById("readbody").textContent="could not fetch this scroll: "+e.message; }
+  /* kinship: same micro address (CH.SN.SC) anywhere — local index merged
+     with the authoritative cross-phext suffix query */
+  const seen=new Set([g.fi+"|"+ref.coord]);
+  const addLink=(fi,coord)=>{ if(seen.has(fi+"|"+coord)) return; seen.add(fi+"|"+coord);
+    const b=document.createElement("button"); b.textContent=GAL[fi].name+" · "+coord;
+    b.onclick=()=>{ travelTo(fi,coord); openRead(S.planet); }; box.appendChild(b); };
+  const local=(suffix3Scrolls.get(ref.suffix)||[]);
+  if(local.length){ const h=document.createElement("span"); h.style.cssText="width:100%;font-size:12px;color:#7a6414"; h.textContent="⇄ same micro address (CH.SN.SC "+ref.suffix+") elsewhere:"; box.appendChild(h); }
+  local.slice(0,16).forEach(o=>addLink(o.fi,o.coord));
+  fetchMatches(ref.suffix,3).then(j=>{ for(const m of j.matches){ const fi=GAL.findIndex(x=>x.name===m.phext); if(fi>=0) addLink(fi,m.coord); } }).catch(()=>{});
+  document.getElementById("readwalk").onclick=()=>{ closeRead(); if(S.level!==4||!S.planet||S.planet.coord!==ref.coord){ S.planet=ref; S.level=4; enterPlane(); } };
+  document.getElementById("readcopy").onclick=()=>{ if(navigator.clipboard) navigator.clipboard.writeText(ref.coord); showMsg("coordinate copied: "+ref.coord); };
+}
+function closeRead(){ readEl.style.display="none"; if(S.level!==4) document.getElementById("readbtn").style.display="none"; }
+document.getElementById("readclose").onclick=closeRead;
+document.getElementById("readbtn").onclick=()=>{ if(S.planet) openRead(S.planet); };
+/* ---------- quick navigation ---------- */
+async function jump(q){
+  q=q.trim(); if(!q) return;
+  const fl=GAL.findIndex(f=>f.name.toLowerCase()===q.toLowerCase()||f.name.toLowerCase()===q.toLowerCase()+".phext");
+  if(fl>=0){ S.gal=GAL[fl]; S.level=1; S.macro=null; S.meso=null; enterLevel(1500); ensureMacros(S.gal); showMsg("jumped to galaxy "+GAL[fl].name); return; }
+  const nums=q.replace(/\//g,".").split(".").map(Number);
+  if(nums.length===9&&nums.every(Number.isFinite)){
+    const cs=fmt(nums);
+    showMsg("resolving "+cs+" across every hosted phext…");
+    try{ const j=await fetchMatches(cs,9);
+      if(!j.matches.length){ showMsg("no scroll at "+cs+" in any hosted phext"); return; }
+      const m=j.matches[0], fi=GAL.findIndex(g=>g.name===m.phext);
+      travelTo(fi,m.coord); openRead(S.planet);
+      showMsg("jumped to "+cs+" in "+m.phext+(j.matches.length>1?" (+"+(j.matches.length-1)+" more hold it — Inspect lists them)":"")); return;
+    }catch(e){ showMsg("coordinate lookup failed: "+e.message); return; }
+  }
+  if(nums.length===3&&nums.every(Number.isFinite)){
+    const k=nums.join(".");
+    for(let fi=0;fi<GAL.length;fi++) if(prefix3Files.has(k)&&(prefix3Files.get(k)||new Set()).has(fi)){ S.gal=GAL[fi]; S.macro=k; S.level=2; enterLevel(1500); showMsg("jumped to macro "+k+" in "+GAL[fi].name); return; }
+    for(const g of GAL){ await ensureMacros(g); if(g.macros&&g.macros.has(k)){ S.gal=g; S.macro=k; S.level=2; enterLevel(1500); showMsg("jumped to macro "+k+" in "+g.name); return; } }
+    showMsg("no macro address "+k+" in any phext"); return;
+  }
+  /* title search is degraded in the progressive client: titles live in
+     scroll bodies, which are fetched on demand — search covers galaxy
+     names and the structure indexed so far */
+  const hit=GAL.findIndex(f=>f.name.toLowerCase().includes(q.toLowerCase()));
+  if(hit>=0){ S.gal=GAL[hit]; S.level=1; S.macro=null; S.meso=null; enterLevel(1500); ensureMacros(S.gal); showMsg("found galaxy "+GAL[hit].name); return; }
+  showMsg("nothing matches “"+q+"” in the loaded structure (title search covers fetched scrolls only)");
+}
+document.getElementById("jumpgo").onclick=e=>{ jump(document.getElementById("jump").value); e.currentTarget.blur(); };
+document.getElementById("jump").addEventListener("keydown",e=>{ if(e.key==="Enter") jump(e.target.value); e.stopPropagation(); });
+
+/* ---------- action bars (bar2 = zxcvqsdrgbth cluster, bar1 = 1-6) ----------
+   Cleanup (task 21.7.10/8.7.10/7.6.9): the duplicated shift row is
+   gone — its six slots cast the very same actions as the plain row
+   (shift+key is a keyboard path, not a separate slot). 18 slots,
+   two rows. And the key caps now print the key that actually fires
+   the action: they render from BINDS (capFor) and refresh after a
+   rebind, so cap, key, and cast can never disagree again — the old
+   positional caps had drifted (the slot capped "c" cast Tag WAU
+   while the c key ran Trail Back). */
+const BAR1=["tab","inspect","zoomIn","zoomOut","tag","handoff"];
+const BAR2=["zoomIn","inspect","tag","view","mvDown","mvTurnL","mvTurnR","mvUp","grade","sync","handoff","tab"];
+const barsEl=document.getElementById("bars");
+function capFor(a){
+  if(a==="mvDown") return "↓"; if(a==="mvTurnL") return "←";
+  if(a==="mvTurnR") return "→"; if(a==="mvUp") return "↑";
+  const b=BINDS[a]; if(!b) return "";
+  return b==="Backspace"?"⌫":b;
+}
+function slotEl(action){
+  const b=document.createElement("button"); b.className="slot"; b.dataset.action=action;
+  b.innerHTML='<span class="k"></span><span class="a">'+ACTIONS[action].name+'</span>';
+  b.onclick=()=>{ if(rebindMode){ document.querySelectorAll(".slot").forEach(e=>e.classList.remove("rebind")); b.classList.add("rebind"); rebindSlot={action,el:b}; showMsg("press a key to bind "+ACTIONS[action].name+" (esc cancels)"); } else doAction(action); };
+  return b;
+}
+function refreshCaps(){ document.querySelectorAll(".slot").forEach(s=>{ const k=s.querySelector(".k"); if(k) k.textContent=capFor(s.dataset.action); }); }
+(function buildBars(){
+  const r2=document.createElement("div"); r2.className="bar";
+  BAR2.forEach(a=>r2.appendChild(slotEl(a)));
+  const r1=document.createElement("div"); r1.className="bar";
+  BAR1.forEach(a=>r1.appendChild(slotEl(a)));
+  barsEl.appendChild(r2); barsEl.appendChild(r1); refreshCaps();
+})();
+const rbBtn=document.getElementById("rebindbtn");
+rbBtn.onclick=()=>{ rebindMode=!rebindMode; rbBtn.textContent="REBIND: "+(rebindMode?"on":"off"); rbBtn.classList.toggle("on",rebindMode); if(!rebindMode){rebindSlot=null;document.querySelectorAll(".slot").forEach(e=>e.classList.remove("rebind"));} rbBtn.blur(); };
+/* ---------- input ---------- */
+const keys={};
+addEventListener("keydown",e=>{
+  if(e.target&&e.target.id==="jump") return;
+  if(rebindSlot){ e.preventDefault();
+    if(e.key!=="Escape"){ BINDS[rebindSlot.action]=e.key; showMsg(ACTIONS[rebindSlot.action].name+" bound to "+e.key); refreshCaps(); }
+    rebindSlot.el.classList.remove("rebind"); rebindSlot=null; return; }
+  const k=e.key.length===1?e.key.toLowerCase():e.key;
+  keys[k]=true;
+  if(e.key==="Tab"){e.preventDefault();doAction("tab");}
+  else if(e.key==="Enter") doZoomIn();
+  else if(e.key==="Backspace"){e.preventDefault();doZoomOut();}
+  else if(e.key==="Escape") closeRead();
+  else for(const a in BINDS) if(BINDS[a]===e.key||BINDS[a]===k){ if(a!=="tab"&&a!=="zoomIn"&&a!=="zoomOut") doAction(a); }
+  if(S.level===4 && ["a","w","e","f","ArrowLeft","ArrowUp","ArrowRight","ArrowDown"].includes(k)) e.preventDefault();
+});
+addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;});
+const cv=document.getElementById("view"), ctx=cv.getContext("2d");
+let dragging=false,lx=0,ly=0,moved=0;
+function ptrDown(x,y){dragging=true;lx=x;ly=y;moved=0;}
+function ptrMove(x,y){ if(!dragging||S.level===4)return;
+  S.yaw-=(x-lx)*0.004; S.pitch-=(y-ly)*0.004; S.pitch=Math.max(-1.45,Math.min(1.45,S.pitch)); moved+=Math.abs(x-lx)+Math.abs(y-ly); lx=x;ly=y; }
+cv.addEventListener("mousedown",e=>{ if(document.pointerLockElement===cv){ if(S.level<4) doZoomIn(); return; } ptrDown(e.clientX,e.clientY); });
+cv.addEventListener("click",e=>{ if(S.level<4&&document.pointerLockElement!==cv&&cv.requestPointerLock) cv.requestPointerLock(); });
+addEventListener("mouseup",()=>{ dragging=false; });
+addEventListener("mousemove",e=>{ if(document.pointerLockElement===cv){ if(S.level<4){ S.yaw-=e.movementX*0.0023; S.pitch-=e.movementY*0.0023; S.pitch=Math.max(-1.45,Math.min(1.45,S.pitch)); } return; } ptrMove(e.clientX,e.clientY); });
+/* the wheel is a throttle on forward/backward velocity (Will,
+   2026-11-19): S.throttle is a signed velocity along the camera's
+   forward axis, in units/sec. deltaY is normalised (line mode
+   x33, page mode x333) and accumulated; each full 100 units is
+   one notch — a standard mouse notch is exactly one step of
+   40 u/s, clamped to [-640, +640]. The throttle holds until the
+   wheel changes it or a level change resets it (enterLevel);
+   moveCam applies it. It never triggers a zoom — zooming stays
+   on the cast path. At the plane (level 4) the wheel is a no-op,
+   as before. */
+addEventListener("wheel",e=>{ if(S.level>=4) return;
+  S.wheelAcc+=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?333:1);
+  let stepped=false;
+  while(S.wheelAcc<=-100){ S.wheelAcc+=100; S.throttle=Math.min(640,S.throttle+40); stepped=true; }
+  while(S.wheelAcc>=100){ S.wheelAcc-=100; S.throttle=Math.max(-640,S.throttle-40); stepped=true; }
+  if(stepped) showMsg(S.throttle===0?"throttle 0":"throttle "+(S.throttle>0?"+":"")+S.throttle);
+},{passive:true});
+cv.addEventListener("touchstart",e=>{const t=e.touches[0];ptrDown(t.clientX,t.clientY);},{passive:true});
+cv.addEventListener("touchmove",e=>{const t=e.touches[0];ptrMove(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+cv.addEventListener("touchend",()=>{ const wasDrag=moved>8; dragging=false;
+  if(!wasDrag&&S.level<4){ const nd=nodeAt(lx,ly); if(nd){ if(nd.kind==="crumb") returnToCrumb(nd.crumbIdx); else { S.tabTarget=nd; doZoomIn(); } } } });
+/* on a plane, clicking a crumb's position on the page returns to
+   it (the plane has no crosshair targeting; positions are addressed
+   with planeGeom's sheet geometry — the same helper drawPlane
+   renders from, so the click map and the page can never disagree) */
+cv.addEventListener("mousedown",e=>{ if(S.level!==4||document.pointerLockElement===cv) return;
+  const G=planeGeom();
+  if(e.clientX<G.x||e.clientX>G.x+G.w||e.clientY<G.y||e.clientY>G.y+G.h) return;
+  const v=Math.floor((e.clientY-(G.y+G.padTop-17))/G.lineH);
+  if(v<0||v>=G.rows) return;
+  const row=(S.pageTop||0)+v, line=S.plane[row]||"";
+  ctx.font=planeFontFor(row);
+  const lx=G.x+(G.w-ctx.measureText(line).width)/2;
+  let col=line.length, acc=0;
+  for(let ci=0;ci<line.length;ci++){ const cw2=ctx.measureText(line[ci]).width; if(e.clientX<lx+acc+cw2){ col=ci; break; } acc+=cw2; }
+  const key=trailCtxKey();
+  for(let i=S.trail.length-1;i>=0;i--){ const c=S.trail[i]; if(c.key===key&&c.px===col&&c.py===row){ returnToCrumb(i); return; } }
+});
+document.getElementById("trailback").onclick=e=>{ trailBack(); e.currentTarget.blur(); };
+document.getElementById("trailclear").onclick=e=>{ S.trail=[]; dropCrumb(true); showMsg("trail cleared — a fresh crumb marks where you stand"); e.currentTarget.blur(); };
+document.querySelectorAll("#pad button").forEach(b=>{
+  const k=b.dataset.k;
+  const on=e=>{e.preventDefault(); if(k==="Enter")doZoomIn(); else if(k==="Backspace")doZoomOut(); else keys[k]=true;};
+  const off=e=>{e.preventDefault(); keys[k]=false;};
+  b.addEventListener("touchstart",on,{passive:false}); b.addEventListener("touchend",off,{passive:false});
+  b.addEventListener("mousedown",on); b.addEventListener("mouseup",off);
+});
+function resize(){cv.width=innerWidth;cv.height=innerHeight;} addEventListener("resize",resize); resize();
+/* ---------- render ---------- */
+const stars=[]; for(let i=0;i<420;i++) stars.push([Math.random(),Math.random(),Math.random()*1.6+0.4]);
+let lastDrawn=[];
+/* MATH-BEGIN */
+function basis(){
+  const cy=Math.cos(S.yaw), sy=Math.sin(S.yaw), cp=Math.cos(S.pitch), sp=Math.sin(S.pitch);
+  const F=[-sy*cp, sp, -cy*cp];
+  const R=[cy, 0, -sy];
+  let U=[R[1]*F[2]-R[2]*F[1], R[2]*F[0]-R[0]*F[2], R[0]*F[1]-R[1]*F[0]];
+  if(S.roll){ const cr=Math.cos(S.roll), sr=Math.sin(S.roll);
+    const R2=[R[0]*cr+U[0]*sr, R[1]*cr+U[1]*sr, R[2]*cr+U[2]*sr];
+    const U2=[U[0]*cr-R[0]*sr, U[1]*cr-R[1]*sr, U[2]*cr-R[2]*sr];
+    return {F, R:R2, U:U2};
+  }
+  return {F, R, U};
+}
+let _B=null;
+function project(p){
+  const {F,R,U}=_B||basis();
+  const rel=[p[0]-S.cam[0], p[1]-S.cam[1], p[2]-S.cam[2]];
+  const vx=rel[0]*R[0]+rel[1]*R[1]+rel[2]*R[2];
+  const vy=rel[0]*U[0]+rel[1]*U[1]+rel[2]*U[2];
+  const depth=rel[0]*F[0]+rel[1]*F[1]+rel[2]*F[2];
+  if(depth<40) return null;
+  const f=cv.height*0.9;
+  return [cv.width/2 + vx*f/depth, cv.height/2 - vy*f/depth, depth];
+}
+function moveCam(dt){
+  const {F,R}=basis();
+  const boost=keys["Shift"]?4:1, maxSp=640*boost, accel=2800*boost;
+  const up=[0,1,0], wish=[0,0,0];
+  const addW=(v,m)=>{wish[0]+=v[0]*m;wish[1]+=v[1]*m;wish[2]+=v[2]*m;};
+  if(keys["f"]||keys["ArrowUp"])addW(F,1); if(keys["a"]||keys["ArrowDown"])addW(F,-1);
+  if(keys["w"]||keys["ArrowLeft"])addW(R,-1); if(keys["e"]||keys["ArrowRight"])addW(R,1);
+  if(keys["r"])addW(up,1); if(keys["q"])addW(up,-1);
+  if(keys["s"])S.yaw+=dt*1.9; if(keys["d"])S.yaw-=dt*1.9;
+  let taper=1;
+  const tgt=S.tabTarget||S.hot;
+  if(tgt){ const d=Math.hypot(tgt.pos[0]-S.cam[0],tgt.pos[1]-S.cam[1],tgt.pos[2]-S.cam[2]); taper=Math.max(0.1,Math.min(1,d/430)); }
+  const wl=Math.hypot(wish[0],wish[1],wish[2]);
+  if(wl>0){ const s=accel*dt; S.vel=[0,1,2].map(i=>S.vel[i]+wish[i]/wl*s); }
+  else { const fr=Math.pow(0.002,dt); S.vel=S.vel.map(v=>v*fr); }
+  const sp=Math.hypot(S.vel[0],S.vel[1],S.vel[2]), cap=Math.max(24,maxSp*taper);
+  if(sp>cap) S.vel=S.vel.map(v=>v*cap/sp);
+  S.cam=[0,1,2].map(i=>S.cam[i]+S.vel[i]*dt);
+  /* wheel throttle: a persistent signed velocity along the nose,
+     applied as its own term — exempt from the key-velocity
+     friction and cap above (it is the throttle, not stick input),
+     but scaled by the same approach taper so a targeted approach
+     slows the throttle exactly as key flight does. moveCam does not
+     run during a zoom transition, so the throttle never fights
+     the cast. */
+  if(S.throttle){ const th=S.throttle*taper*dt; S.cam=[0,1,2].map(i=>S.cam[i]+F[i]*th); }
+  if(keys["z"])S.roll-=dt*1.6; if(keys["x"])S.roll+=dt*1.6;
+}
+/* MATH-END */
+function nodeAt(mx,my){ let best=null,bd=1e9;
+  for(const [n,pr,sc] of lastDrawn){ const d=Math.hypot(pr[0]-mx,pr[1]-my); if(d<Math.max(26,sc)&&d<bd){bd=d;best=n;} }
+  for(const [pn,pr,r] of lastCrumbs){ const d=Math.hypot(pr[0]-mx,pr[1]-my); if(d<Math.max(26,r*2.4)&&d<bd){bd=d;best=pn;} }
+  return best; }
+/* a disc galaxy's disc glow: the galaxy's two widest address axes
+   span its disc plane; project that plane's basis vectors to the
+   screen and draw the glow as the ellipse they define, so the disc
+   inclines and foreshortens exactly as the point cloud inside it
+   does. Faint and blue — the young disc around the warm bulge. */
+function drawDiscGlow(g,form,pc){
+  const Ru=globSize(g.count,g.bytes)*1.02, c=g.pos;
+  const A=[0,0,0], B=[0,0,0]; A[form.axes[0]]=1; B[form.axes[1]]=1;
+  const pa=project([c[0]+A[0]*Ru,c[1]+A[1]*Ru,c[2]+A[2]*Ru]);
+  const pb=project([c[0]+B[0]*Ru,c[1]+B[1]*Ru,c[2]+B[2]*Ru]);
+  if(!pa||!pb) return;
+  const ux=pa[0]-pc[0], uy=pa[1]-pc[1], vx=pb[0]-pc[0], vy=pb[1]-pc[1];
+  if(Math.hypot(ux,uy)<2&&Math.hypot(vx,vy)<2) return;
+  ctx.save();
+  ctx.transform(ux/Ru,uy/Ru,vx/Ru,vy/Ru,pc[0],pc[1]);
+  const gr=ctx.createRadialGradient(0,0,0,0,0,Ru);
+  gr.addColorStop(0,"hsla(215,80%,72%,.20)"); gr.addColorStop(0.55,"hsla(215,80%,66%,.10)"); gr.addColorStop(1,"hsla(215,80%,60%,0)");
+  ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(0,0,Ru,0,7); ctx.fill();
+  ctx.restore();
+}
+function draw3D(now){
+  _B=basis();
+  ctx.fillStyle="#04060e"; ctx.fillRect(0,0,cv.width,cv.height);
+  for(const st of stars){ ctx.fillStyle="rgba(160,190,255,"+(0.25+st[2]*0.3)+")"; ctx.fillRect(st[0]*cv.width,st[1]*cv.height,st[2],st[2]); }
+  if(S.level===0){
+    for(const L of LINKS_DRAW){ const a=GAL[L.a], b=GAL[L.b], pa=project(a.pos), pb=project(b.pos); if(!pa||!pb) continue;
+      const hot=S.target&&(S.target.ref===a||S.target.ref===b);
+      ctx.strokeStyle=hot?"rgba(255,212,121,.9)":"rgba(110,160,255,"+(0.05+Math.min(0.30,L.n/300)).toFixed(3)+")";
+      ctx.lineWidth=hot?1.6:1; ctx.beginPath(); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]); ctx.stroke(); }
+    /* cloud cull must exceed the L0 boot framing distance at the shell
+       radius (~10200 worst case, portrait) plus the shell's own depth,
+       or galaxy clouds vanish from the boot frame */
+    for(const g of GAL){ const pc=project(g.pos); if(!pc||pc[2]>15000) continue;
+      const form=g.form||{kind:"globular",axes:[0,1]};
+      if(form.kind==="disc") drawDiscGlow(g,form,pc);
+      for(const cp of g.cloud){ const fr=((now/11000)+cp.ph)%1, r=0.35+0.85*fr;
+        const pp=project([g.pos[0]+cp.o[0]*r, g.pos[1]+cp.o[1]*r, g.pos[2]+cp.o[2]*r]); if(!pp) continue;
+        /* cloud photometry (task 19.5.11/6.5.13/5.4.12): each point
+           is a star whose brightness, size and colour follow its
+           instantaneous radius fraction rr under the galaxy's form —
+           a King-profile falloff for globulars (with a few blue
+           stragglers, fixed by the point's own phase hash), a
+           de Vaucouleurs-style falloff for ellipticals, and for
+           discs a warm bulge inside rr 0.22 and a two-arm log-spiral
+           brightness modulation outside it. */
+        const rr=Math.min(1.15,cp.rad*r);
+        let b,h,s,l;
+        if(form.kind==="disc"){
+          if(rr<0.22){ b=1/(1+9*rr*rr); h=43; s=88; l=74; }
+          else { const arm=0.5+0.5*Math.cos(2*(cp.ang-2.3*Math.log(rr+0.1)));
+            b=(0.30+0.70*arm)*Math.exp(-1.05*rr);
+            if(arm>0.55){ h=214; s=85; l=78; } else { h=200; s=45; l=62; } }
+        } else if(form.kind==="elliptical"){
+          b=Math.max(0.05,Math.exp(-2.6*(Math.pow(rr,0.25)-0.18))); h=40-6*rr; s=84; l=72;
+        } else {
+          b=1/(1+9*rr*rr); h=43; s=90-45*Math.min(1,rr); l=74;
+          if(((cp.ph*997)|0)%100<6){ h=218; s=80; l=80; b*=1.2; }
+        }
+        const a=Math.min(1,(0.75*(1-fr)+0.1)*(0.2+0.8*b));
+        ctx.fillStyle="hsla("+h+","+s+"%,"+l+"%,"+a.toFixed(3)+")";
+        const sz=(cp.n>40?2.4:1.6)*(0.75+0.6*b); ctx.fillRect(pp[0],pp[1],sz,sz); } }
+  }
+  /* traversal breadcrumbs: this space's crumbs as gold dots on a thin
+     path line, oldest faintest. Only the current context's crumbs are
+     drawn — the rest belong to other spaces. They are picked like
+     nodes (lastCrumbs) but are never nodes themselves. */
+  lastCrumbs=[];
+  { const key=trailCtxKey(), here=S.trail.filter(c=>c.key===key);
+    ctx.lineWidth=1;
+    for(let i=0;i<here.length;i++){ const c=here[i], pr=project(c.pos); if(!pr) continue;
+      const idx=S.trail.indexOf(c), back=S.trail.length-1-idx;
+      const age=here.length<=1?0.95:0.30+0.65*(i/(here.length-1));
+      const r=Math.max(1.5,Math.min(7,1980/pr[2]));
+      lastCrumbs.push([{kind:"crumb",pos:c.pos,crumbIdx:idx,
+        label:"crumb · "+(back===0?"here":back+" back"),
+        sub:(c.phext?c.phext+" · ":"")+"dropped on your way here · enter or mouse1 flies back along the trail"},pr,r,c]);
+      if(i>0){ const p0=project(here[i-1].pos); if(p0){ ctx.strokeStyle="rgba(255,212,121,"+(age*0.35).toFixed(3)+")"; ctx.beginPath(); ctx.moveTo(p0[0],p0[1]); ctx.lineTo(pr[0],pr[1]); ctx.stroke(); } }
+      ctx.fillStyle="rgba(255,212,121,"+age.toFixed(3)+")"; ctx.beginPath(); ctx.arc(pr[0],pr[1],r,0,7); ctx.fill();
+      ctx.fillStyle="rgba(255,244,214,"+age.toFixed(3)+")"; ctx.beginPath(); ctx.arc(pr[0],pr[1],Math.max(0.8,r*0.45),0,7); ctx.fill();
+    } }
+  let hot=null,hotD=1e9; lastDrawn=[];
+  for(const n of nodes){
+    const pr=project(n.pos); if(!pr) continue;
+    const sc=Math.max(2.2, n.size*330/pr[2]);
+    lastDrawn.push([n,pr,sc]);
+    const d=Math.hypot(pr[0]-cv.width/2,pr[1]-cv.height/2);
+    if(d<Math.max(34,sc*0.95)&&d<hotD){hotD=d;hot=n;}
+  }
+  let crumbHot=null,crumbD=1e9;
+  for(const [pn,pr,r] of lastCrumbs){ const d=Math.hypot(pr[0]-cv.width/2,pr[1]-cv.height/2);
+    if(d<Math.max(20,r*2.4)&&d<crumbD){crumbD=d;crumbHot=pn;} }
+  S.hot=hot;
+  S.target=(S.tabTarget&&nodes.includes(S.tabTarget))?S.tabTarget:(crumbHot&&crumbD<hotD?crumbHot:hot);
+  for(const [n,pr,sc] of lastDrawn){
+    const isT=n===S.target, tint=n.tint||[n.hue,85];
+    const prof=GLOW_STOPS[n.kind==="gal"?(n.form||"globular"):"star"];
+    const dim=n.kind==="gal"?1:1-0.25*(n.rho||0), tb=isT?6:0;
+    const gr=ctx.createRadialGradient(pr[0],pr[1],0,pr[0],pr[1],sc*2.1);
+    for(const [off,al,li] of prof) gr.addColorStop(off,"hsla("+tint[0]+","+tint[1]+"%,"+(li+tb)+"%,"+(al*dim).toFixed(3)+")");
+    ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(pr[0],pr[1],sc*2.1,0,7); ctx.fill();
+    ctx.fillStyle="hsl("+tint[0]+","+Math.min(60,tint[1])+"%,93%)"; ctx.beginPath(); ctx.arc(pr[0],pr[1],Math.max(1.4,sc*0.22),0,7); ctx.fill();
+    if(n.matches>0){ ctx.strokeStyle="rgba(120,240,255,.75)"; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(pr[0],pr[1],sc*0.75+13,0,7); ctx.stroke(); }
+    if(isT){ ctx.strokeStyle="#ffd479"; ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(pr[0],pr[1],sc*0.75+7+Math.sin(now/240)*2,0,7); ctx.stroke();
+      ctx.fillStyle="#ffe9a8"; ctx.font="13px ui-monospace,monospace"; ctx.textAlign="center"; ctx.fillText(n.label,pr[0],pr[1]-sc*0.75-16); }
+    else if(pr[2]<950){ ctx.fillStyle="rgba(180,205,255,.55)"; ctx.font="10.5px ui-monospace,monospace"; ctx.textAlign="center"; ctx.fillText(n.label,pr[0],pr[1]-sc*0.6-8); }
+  }
+  if(S.target&&S.target.kind==="crumb"){ const e=lastCrumbs.find(x=>x[0]===S.target);
+    if(e){ const pr=e[1], r=e[2];
+      ctx.strokeStyle="#ffd479"; ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(pr[0],pr[1],r+6+Math.sin(now/240)*2,0,7); ctx.stroke();
+      ctx.fillStyle="#ffe9a8"; ctx.font="13px ui-monospace,monospace"; ctx.textAlign="center"; ctx.fillText(S.target.label,pr[0],pr[1]-r-14); } }
+  ctx.strokeStyle="rgba(255,212,121,.8)"; ctx.lineWidth=1; const cx=cv.width/2,cy2=cv.height/2;
+  ctx.beginPath(); ctx.moveTo(cx-11,cy2); ctx.lineTo(cx-4,cy2); ctx.moveTo(cx+4,cy2); ctx.lineTo(cx+11,cy2);
+  ctx.moveTo(cx,cy2-11); ctx.lineTo(cx,cy2-4); ctx.moveTo(cx,cy2+4); ctx.lineTo(cx,cy2+11); ctx.stroke();
+}
+const GLYPH_FONTS="'Emise',ui-monospace,'Cascadia Mono','DejaVu Sans Mono',Menlo,Consolas,'Noto Sans Mono','Segoe UI Symbol','Segoe UI Historic','Noto Sans Symbols 2','Noto Sans Symbols','Noto Sans Cuneiform','Noto Sans Egyptian Hieroglyphs','Apple Symbols','Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',monospace";
+/* Plane panel top (task 21.10.14/8.8.16/16.5.7): oy is 120
+   everywhere except phone width (<=480px), where the stacked
+   header band (hud, jump row, target readout) needs the room and
+   the panel drops to 168 so no chrome can lie across the
+   scroll's words. drawPlane and the plane crumb-click geometry
+   share this one helper so they can never disagree. */
+function planeOY(){ return innerWidth<=480?168:120; }
+/* The reading page (Will, 2026-11-19 22:07 CST): "the text should
+   be centered, and presented as crisp, black text on a white
+   background" — the plane is a paper sheet, not a glyph floor.
+   planeGeom() is the ONE geometry source for the sheet: drawPlane,
+   the plane crumb-click handler, and the walks all take the sheet
+   from here so they can never disagree (the planeOY pattern,
+   extended). The sheet is centered; its top clears the top chrome
+   bands (more room while the tour cluster is up); its height
+   follows the content up to a band limit clear of the bottom
+   shelf, and longer scrolls page: S.pageTop follows the caret, so
+   walking the plane becomes paging the page. */
+function planeFontFor(i){
+  return i===0 ? "20px Georgia,'Times New Roman',serif"
+       : i===2 ? "11.5px "+GLYPH_FONTS
+       : "15px "+GLYPH_FONTS;
+}
+function planeGeom(){
+  const W=cv.width, H=cv.height, phone=W<=480;
+  const tourOn=!!(S.tour&&S.tour.active);
+  const top=planeOY()+(phone?(tourOn?54:12):24);
+  const foot=document.body.classList.contains("onplane")?(planeFootH||0):0;
+  const bandBot=H-foot-(phone?150:136);
+  const lineH=24, padTop=26, padBot=18;
+  const cap=Math.max(1,Math.floor((bandBot-top-padTop-padBot)/lineH));
+  const total=(S.plane||[]).length;
+  const rows=Math.min(cap,total);
+  const w=Math.min(760,W-16), x=Math.round((W-w)/2);
+  return {x:x, y:top, w:w, h:padTop+rows*lineH+padBot,
+          lineH:lineH, padTop:padTop, rows:rows, cap:cap};
+}
+function drawPlane(){
+  const light=document.documentElement.getAttribute("data-theme")==="light";
+  ctx.fillStyle=light?"#ded7c6":"#05070d"; ctx.fillRect(0,0,cv.width,cv.height);
+  /* the flight renderer leaves textAlign="center" on the shared
+     context for its node labels; the page draws left-aligned text
+     at measured positions, so pin both alignment axes here */
+  ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+  const lines=S.plane||[], G=planeGeom();
+  /* keep the caret's line on the page */
+  if(S.pageTop===undefined) S.pageTop=0;
+  if(S.py<S.pageTop) S.pageTop=S.py;
+  if(S.py>=S.pageTop+G.rows) S.pageTop=S.py-G.rows+1;
+  const maxTop=Math.max(0,lines.length-G.rows);
+  if(S.pageTop>maxTop) S.pageTop=maxTop;
+  if(S.pageTop<0) S.pageTop=0;
+  /* the sheet: white paper, a gold rule across the top, a hairline
+     gold-dim edge. One uniform field behind every word — the PR #76
+     uniform-panel fix carried to its conclusion: paper. */
+  ctx.fillStyle="#fffdf6"; ctx.fillRect(G.x,G.y,G.w,G.h);
+  ctx.fillStyle="#b8860b"; ctx.fillRect(G.x,G.y,G.w,2);
+  ctx.strokeStyle="rgba(138,109,31,.55)"; ctx.lineWidth=1;
+  ctx.strokeRect(G.x+.5,G.y+.5,G.w-1,G.h-1);
+  const startX=(i,line)=>{ ctx.font=planeFontFor(i);
+    return G.x+(G.w-ctx.measureText(line).width)/2; };
+  for(let v=0;v<G.rows;v++){
+    const i=S.pageTop+v, line=lines[i]||"";
+    if(!line) continue;
+    const base=G.y+G.padTop+v*G.lineH, lx=startX(i,line);
+    if(i===S.py){
+      const pre=ctx.measureText(line.slice(0,S.px)).width;
+      const gw=Math.max(4,ctx.measureText(line[S.px]||" ").width);
+      ctx.fillStyle="rgba(250,195,31,.45)"; ctx.fillRect(lx+pre-1,base-17,gw+2,21);
+      ctx.fillStyle="#8a6d1f"; ctx.fillRect(lx+pre-1,base+4,gw+2,2);
+    }
+    ctx.fillStyle=i===2?"#6f6a5c":"#14120e";
+    ctx.fillText(line,lx,base);
+  }
+  /* this plane's crumbs (task 25.7.9): small dark-gold dots under
+     the positions you have stood on, oldest faintest; the caret's
+     own cell keeps its wash */
+  { const pkey=trailCtxKey();
+    S.trail.forEach((c,i)=>{ if(c.key!==pkey) return;
+      const v=c.py-S.pageTop; if(v<0||v>=G.rows) return;
+      if(c.px===S.px&&c.py===S.py) return;
+      const line=lines[c.py]||"";
+      const cx=startX(c.py,line)+ctx.measureText(line.slice(0,Math.min(c.px,line.length))).width+2;
+      const a=S.trail.length<=1?0.9:0.3+0.6*(i/(S.trail.length-1));
+      ctx.fillStyle="rgba(138,109,31,"+a.toFixed(3)+")";
+      ctx.beginPath(); ctx.arc(cx, G.y+G.padTop+v*G.lineH+8, 2.2, 0, 7); ctx.fill(); }); }
+  /* paged: a quiet stamp inside the sheet's bottom edge */
+  if(lines.length>G.cap){
+    ctx.font="11px "+GLYPH_FONTS; ctx.fillStyle="#6f6a5c";
+    const s="lines "+(S.pageTop+1)+"–"+Math.min(lines.length,S.pageTop+G.rows)+" of "+lines.length;
+    ctx.fillText(s, G.x+G.w-ctx.measureText(s).width-14, G.y+G.h-6);
+  }
+}
+/* Plane footer sync (task 26.9.10/11.7.14/7.7.8): the footer exists
+   only on a plane. Its Edit button deep-links the editor shell at the
+   scroll being stood on, in the shell's own canonical share form —
+   /<stem>/#<coord> (phextNameFromLocation + readFragment in the
+   shell's INDEX_HTML; publishCoord builds exactly this). The footer
+   height is mirrored into --planefoot-h so the bottom chrome lifts
+   clear of it; the footer's own height never depends on that var, so
+   reading offsetHeight here cannot oscillate. */
+const planefootEl=document.getElementById("planefoot");
+const planeeditEl=document.getElementById("planeedit");
+let planeFootKey="", planeFootH=0;
+function syncPlaneFoot(){
+  if(S.level===4&&S.gal&&S.planet){
+    const key=S.gal.name+"|"+S.planet.coord;
+    if(key!==planeFootKey){ planeFootKey=key;
+      planeeditEl.href="/"+stemOf(S.gal.name)+"/#"+S.planet.coord; }
+    if(planefootEl.style.display!=="flex"){ planefootEl.style.display="flex"; document.body.classList.add("onplane"); }
+    const h=planefootEl.offsetHeight;
+    if(h&&h!==planeFootH){ planeFootH=h; document.documentElement.style.setProperty("--planefoot-h",h+"px"); }
+  }else if(planeFootKey){ planeFootKey=""; planefootEl.style.display="none"; document.body.classList.remove("onplane"); }
+}
+let lastT=performance.now();
+function frame(now){
+  const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
+  if(S.casting){ const p=Math.min(1,(now-S.casting.t0)/(S.casting.until-S.casting.t0));
+    document.getElementById("castfill").style.width=(p*100)+"%";
+    if(p>=1){ const d=S.casting.done; S.casting=null; document.getElementById("castwrap").style.display="none"; d(); } }
+  if(S.frameOnLoad&&!S.trans&&!S.casting){ const f=S.frameOnLoad;
+    if(f.level===S.level&&f.gal===S.gal&&f.macro===S.macro&&f.meso===S.meso){
+      if(nodes.length){ const F=frameNodes(); S.frameOnLoad=null;
+        if(F&&S.trailPending){ S.trailPending=false; S.trailStep=Math.max(30,Math.min(500,F.R*0.06)); }
+        if(F&&Math.hypot(S.cam[0]-f.at[0],S.cam[1]-f.at[1],S.cam[2]-f.at[2])<1){
+          S.trans={t0:now,dur:650,from:S.cam.slice(),to:F.cam,mid:null,midDone:true,fade:"none"};
+          if(!S.trailMute) dropCrumb(true,F.cam); } }
+    } else S.frameOnLoad=null; }
+  if(S.trans){ const tr=S.trans, p=Math.min(1,(now-tr.t0)/tr.dur), e=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    S.cam=[0,1,2].map(i=>tr.from[i]+(tr.to[i]-tr.from[i])*e);
+    const fo=document.getElementById("fade");
+    if(tr.fade==="in") fo.style.opacity=String(p<0.6?Math.min(1,Math.max(0,(p-0.35)/0.25)):Math.max(0,1-(p-0.72)/0.28));
+    if(p>=0.58&&!tr.midDone){ tr.midDone=true; if(tr.mid) tr.mid(); }
+    if(p>=1){ S.trans=null; fo.style.opacity=0; } }
+  if(S.level<4){ if(!S.trans){ moveCam(dt); trailSample(); } draw3D(now); }
+  else {
+    if(keys["w"]||keys["ArrowLeft"]){S.px=Math.max(0,S.px-1);keys["w"]=keys["ArrowLeft"]=false;}
+    if(keys["e"]||keys["ArrowRight"]){S.px=S.px+1;keys["e"]=keys["ArrowRight"]=false;}
+    if(keys["f"]||keys["ArrowUp"]){S.py=Math.max(0,S.py-1);keys["f"]=keys["ArrowUp"]=false;}
+    if(keys["a"]||keys["ArrowDown"]){S.py=Math.min(S.plane.length-1,S.py+1);keys["a"]=keys["ArrowDown"]=false;}
+    S.px=Math.min(S.px, Math.max(0,(S.plane[S.py]||"").length-1));
+    trailPlaneSample();
+    drawPlane();
+  }
+  syncPlaneFoot();
+  document.getElementById("crumb").textContent=crumb();
+  const known=GAL.reduce((a,g)=>a+(g.count||0),0);
+  document.getElementById("coord").textContent= S.level===4? S.planet.coord+" · plane" :
+    S.level===3? "meso "+S.meso+" · "+nodes.length+" micro addresses" :
+    S.level===2? "macro "+S.macro+" · "+nodes.length+" meso addresses" :
+    S.level===1? S.gal.name+" · "+nodes.length+" macro addresses" :
+    GAL.length+" galaxies · "+(known?known+" scrolls":"counting scrolls…");
+  const tn=document.getElementById("tname"), ts=document.getElementById("tsub");
+  if(S.level===4){ tn.textContent=(S.planet.title||S.planet.coord); ts.textContent="plane of existence · Read for clean text · bksp steps back out"; }
+  else if(S.target){ tn.textContent=S.target.label; ts.textContent=S.target.sub+" · enter or mouse1 to zoom"; }
+  else { tn.textContent="no target"; ts.textContent="put the crosshair on a node, or TAB to lock one"; }
+  syncHover();
+  if(S.msgT&&now-S.msgT>3400){document.getElementById("msg").style.opacity=0;S.msgT=0;}
+  requestAnimationFrame(frame);
+}
+/* ---------- traversal mode (task 40.7.8/10.7.12/7.7.11) ----------
+   Will, 2026-11-19: "add a mode to scrollspace.html where we can
+   share a traversal list via the query string? On load, the page
+   navigates through a set of waypoints specified by the q
+   variable" — with his refinements: zoom in or out after
+   orienting on a node, unbounded traversals ("share how you
+   linked two ideas"), and record/replay/account storage (the
+   record half is the crumb trail; account storage is stage B).
+   Grammar (also documented in #help):
+     q        = step (";" step)*
+     step     = waypoint | zooms
+     waypoint = [phext "@"] coord | phext
+     coord    = triple ["/" triple ["/" triple]]   (3, 6 or 9
+                numbers, slashes or dots)
+     zooms    = ("+" | "-")+     one char = one level
+   A waypoint's depth follows its parts: phext alone -> L1,
+   +macro -> L2, +meso -> L3, full 9-part -> L4 (the plane); a
+   full address implies the whole zoom path macro->meso->micro->
+   plane. "+" descends one level toward the tour's address path
+   (the parts the last waypoint named, else the home part 1.1.1,
+   else the first child in the level's sorted order); "-" ascends
+   one level. No cap on the number of steps — URL length is a
+   transport fact, not a format limit. Resolution follows jump():
+   a named phext is matched with or without ".phext"; a bare full
+   coordinate resolves through /api/toc matches (first holder);
+   a bare macro/meso resolves in the current galaxy first, then
+   by matches. The tour rides cast/flyTo only — never travelTo's
+   instant state-set — and lays the trail's entry crumbs as it
+   flies, so a played tour is itself a recorded trail. Takeover:
+   any key, press, wheel notch or touch ends the tour at the
+   next step boundary (an in-flight cast/flight lands first);
+   the input is never swallowed — it does its normal job too. */
+let tourSeq=0;
+function tourQueryRaw(){
+  const parts=(location.search||"").replace(/^\?/,"").split("&");
+  for(const p of parts){ if(p.indexOf("q=")===0){ const v=p.slice(2);
+    try{ return decodeURIComponent(v); }catch(e){ return v; } } }
+  return null;
+}
+function parseWaypoint(t){
+  let name=null, coordStr=t;
+  const at=t.indexOf("@");
+  if(at>=0){ name=t.slice(0,at).trim()||null; coordStr=t.slice(at+1).trim(); }
+  else {
+    /* no "@": a token shaped like a coordinate is a coordinate;
+       anything else must be a phext name (a bare galaxy step) */
+    const probe=t.replace(/\//g,".").split(".").map(Number);
+    const isCoord=[3,6,9].indexOf(probe.length)>=0&&probe.every(Number.isFinite);
+    if(!isCoord){
+      if(/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(t)&&/[A-Za-z]/.test(t)) return {name:t,parts:[]};
+      return null;
+    }
+  }
+  if(!coordStr) return name?{name:name,parts:[]}:null;
+  const nums=coordStr.replace(/\//g,".").split(".").map(Number);
+  if([3,6,9].indexOf(nums.length)<0||!nums.every(Number.isFinite)) return null;
+  const parts=[]; for(let i=0;i<nums.length;i+=3) parts.push(nums.slice(i,i+3).join("."));
+  return {name:name,parts:parts};
+}
+function parseTourSteps(q){
+  const steps=[];
+  for(const raw of String(q).split(";")){
+    const t=raw.trim(); if(!t) continue;
+    if(/^[+-]+$/.test(t)){ for(const ch of t) steps.push({zoom:ch==="+"?1:-1,src:t}); continue; }
+    const wp=parseWaypoint(t);
+    if(!wp) steps.push({bad:t,src:t}); else steps.push({wp:wp,src:t});
+  }
+  return steps;
+}
+function tourLive(id){ return !!(S.tour&&S.tour.id===id&&S.tour.active&&!S.tour.cancelled); }
+function tourUi(){
+  const el=document.getElementById("tourctl"); if(!el) return;
+  if(S.tour&&S.tour.active){ el.style.display="flex";
+    const st=S.tour.steps[S.tour.idx];
+    document.getElementById("tourlabel").textContent=
+      "tour · step "+(S.tour.idx+1)+"/"+S.tour.steps.length+(st?" · "+st.src:"");
+  } else el.style.display="none";
+}
+function tourFail(id,why){
+  if(S.tour&&S.tour.id===id){ S.tour.failed=why; S.tour.active=false; }
+  showMsg("tour stopped — "+why); tourUi();
+}
+function tourTakeover(){
+  if(S.tour&&S.tour.active){ S.tour.cancelled=true; S.tour.active=false;
+    showMsg("tour stopped — the view is yours"); tourUi(); }
+}
+addEventListener("keydown",tourTakeover,true);
+addEventListener("pointerdown",tourTakeover,true);
+addEventListener("wheel",tourTakeover,{capture:true,passive:true});
+addEventListener("touchstart",tourTakeover,{capture:true,passive:true});
+document.getElementById("tourstop").onclick=e=>{ tourTakeover(); e.currentTarget.blur(); };
+function tourSleep(ms,id){ return new Promise(res=>{ const t0=performance.now();
+  const tick=()=>{ if(!tourLive(id)) return res(false);
+    if(performance.now()-t0>=ms) return res(true); setTimeout(tick,90); }; tick(); }); }
+function tourLevelReady(){
+  if(S.level===4) return !!(S.plane&&S.plane.length&&!/^fetching the scroll/.test(S.plane[0]||""));
+  return nodes.length>0;
+}
+function tourWaitIdle(id){ return new Promise(res=>{ const t0=performance.now();
+  const tick=()=>{ if(!tourLive(id)) return res("cancelled");
+    if(!S.casting&&!S.trans&&!S.frameOnLoad&&tourLevelReady()) return res("idle");
+    if(performance.now()-t0>60000) return res("timeout");
+    setTimeout(tick,120); }; tick(); }); }
+function tourFindGalaxy(name){
+  const n=String(name||"").toLowerCase().replace(/\.phext$/,"");
+  return GAL.findIndex(g=>g.name.toLowerCase().replace(/\.phext$/,"")===n);
+}
+async function tourResolve(wp){
+  let fi=-1, macro=null, meso=null, coord=null;
+  if(wp.parts.length){ macro=wp.parts[0];
+    if(wp.parts[1]) meso=wp.parts[1];
+    if(wp.parts[2]) coord=wp.parts.join("/"); }
+  if(wp.name){ fi=tourFindGalaxy(wp.name);
+    if(fi<0) return {err:"no phext named “"+wp.name+"” is hosted here"}; }
+  else if(wp.parts.length===3){
+    const j=await fetchMatches(coord,9);
+    if(!j.matches.length) return {err:"no scroll at "+coord+" in any hosted phext"};
+    fi=GAL.findIndex(g=>g.name===j.matches[0].phext);
+    if(fi<0) return {err:"the phext holding "+coord+" is not in the galaxy list"};
+  }
+  else if(wp.parts.length===2){
+    const j=await fetchMatches(wp.parts.join("/"),6);
+    if(!j.matches.length) return {err:"no phext holds "+wp.parts.join("/")};
+    fi=GAL.findIndex(g=>g.name===j.matches[0].phext);
+    if(fi<0) return {err:"the phext holding "+wp.parts.join("/")+" is not in the galaxy list"};
+  }
+  else if(wp.parts.length===1){
+    if(S.gal){ await ensureMacros(S.gal); if(S.gal.macros&&S.gal.macros.has(macro)) fi=S.gal.fi; }
+    if(fi<0) for(const g of GAL){ await ensureMacros(g); if(g.macros&&g.macros.has(macro)){ fi=g.fi; break; } }
+    if(fi<0) return {err:"no macro address "+macro+" in any phext"};
+  }
+  if(fi<0) return {err:"that waypoint names no phext"};
+  return {fi:fi,macro:macro,meso:meso,coord:coord,depth:1+wp.parts.length};
+}
+function tourCtx(){
+  const c=[];
+  if(S.level>=1&&S.gal) c.push(S.gal.name);
+  if(S.level>=2&&S.macro) c.push(S.macro);
+  if(S.level>=3&&S.meso) c.push(S.meso);
+  if(S.level===4&&S.planet) c.push(S.planet.coord);
+  return c;
+}
+function tourTargetCtx(t){
+  const c=[GAL[t.fi].name];
+  if(t.depth>=2) c.push(t.macro);
+  if(t.depth>=3) c.push(t.meso);
+  if(t.depth>=4) c.push(t.coord);
+  return c;
+}
+function tourIsPrefix(a,b){ return a.length<=b.length&&a.every((x,i)=>x===b[i]); }
+function tourChildNode(t){
+  if(S.level===0) return nodes.find(n=>n.kind==="gal"&&n.ref===GAL[t.fi])||null;
+  if(S.level===1) return nodes.find(n=>n.kind==="macro"&&n.ref===t.macro)||null;
+  if(S.level===2) return nodes.find(n=>n.kind==="meso"&&n.ref===t.meso)||null;
+  if(S.level===3) return nodes.find(n=>n.kind==="micro"&&n.ref&&n.ref.coord===t.coord)||null;
+  return null;
+}
+async function tourDescendOne(id,t){
+  let w=await tourWaitIdle(id);
+  if(w!=="idle"){ if(tourLive(id)) tourFail(id,"the flight timed out"); return false; }
+  const n=tourChildNode(t);
+  if(!n){ tourFail(id,"no way down from here toward "+tourTargetCtx(t).join(" · ")); return false; }
+  S.tabTarget=n; S.target=n; doZoomIn();
+  w=await tourWaitIdle(id);
+  if(w!=="idle"){ if(tourLive(id)) tourFail(id,"the flight timed out"); return false; }
+  return true;
+}
+async function tourAscendOne(id){
+  let w=await tourWaitIdle(id);
+  if(w!=="idle"){ if(tourLive(id)) tourFail(id,"the flight timed out"); return false; }
+  doZoomOut();
+  w=await tourWaitIdle(id);
+  if(w!=="idle"){ if(tourLive(id)) tourFail(id,"the flight timed out"); return false; }
+  return true;
+}
+async function tourGoto(wp,id){
+  const t=await tourResolve(wp);
+  if(t.err){ tourFail(id,t.err); return false; }
+  if(!tourLive(id)) return false;
+  const tc=tourTargetCtx(t);
+  let guard=0;
+  while(!tourIsPrefix(tourCtx(),tc)){
+    if(++guard>6){ tourFail(id,"could not back out toward "+tc.join(" · ")); return false; }
+    if(!await tourAscendOne(id)) return false;
+    if(!tourLive(id)) return false;
+  }
+  guard=0;
+  while(S.level<t.depth){
+    if(++guard>6){ tourFail(id,"could not descend toward "+tc.join(" · ")); return false; }
+    if(!await tourDescendOne(id,t)) return false;
+    if(!tourLive(id)) return false;
+  }
+  S.tourPath={fi:t.fi,macro:t.macro,meso:t.meso,coord:t.coord};
+  return true;
+}
+async function tourZoomStep(dir,id){
+  if(dir<0){
+    if(S.level===0) return true; /* already at the top: a no-op */
+    return tourAscendOne(id);
+  }
+  const p=S.tourPath;
+  if(!p){ tourFail(id,"a zoom-in step needs a waypoint before it"); return false; }
+  if(S.level>=4) return true; /* on the plane: nowhere deeper */
+  const w=await tourWaitIdle(id);
+  if(w!=="idle"){ if(tourLive(id)) tourFail(id,"the flight timed out"); return false; }
+  const t={fi:p.fi,macro:p.macro,meso:p.meso,coord:p.coord,depth:S.level+1};
+  if(S.level===1&&!t.macro)
+    t.macro=nodes.some(n=>n.ref==="1.1.1")?"1.1.1":(nodes.length?nodes[0].ref:null);
+  if(S.level===2&&!t.meso)
+    t.meso=nodes.some(n=>n.ref==="1.1.1")?"1.1.1":(nodes.length?nodes[0].ref:null);
+  if(S.level===3&&!t.coord){
+    const home=S.macro+"/"+S.meso+"/1.1.1";
+    const hn=nodes.find(n=>n.ref&&n.ref.coord===home);
+    t.coord=hn?hn.ref.coord:(nodes.length?nodes[0].ref.coord:null);
+  }
+  if(!await tourDescendOne(id,t)) return false;
+  if(S.level===2) p.macro=t.macro;
+  if(S.level===3) p.meso=t.meso;
+  if(S.level===4) p.coord=t.coord;
+  return true;
+}
+function tourStandLabel(){
+  if(S.level===4&&S.planet) return {phext:S.gal.name,coord:S.planet.coord,level:4,label:S.gal.name+" · "+S.planet.coord};
+  if(S.level===3) return {phext:S.gal.name,coord:S.macro+"/"+S.meso,level:3,label:S.gal.name+" · "+S.macro+" / "+S.meso};
+  if(S.level===2) return {phext:S.gal.name,coord:S.macro,level:2,label:S.gal.name+" · "+S.macro};
+  if(S.level===1) return {phext:S.gal.name,coord:null,level:1,label:S.gal.name};
+  return {phext:null,coord:null,level:0,label:"the multiverse"};
+}
+async function runTour(steps){
+  const id=++tourSeq;
+  S.tour={active:true,id:id,steps:steps,idx:0,visited:[],done:false,cancelled:false,failed:null};
+  S.tourPath=null;
+  tourUi();
+  showMsg("tour starting — "+steps.length+" step"+(steps.length===1?"":"s")+" · any input takes the controls back");
+  if(!await tourSleep(700,id)){ if(S.tour&&S.tour.id===id) S.tour.done=true; return; }
+  for(let i=0;i<steps.length;i++){
+    if(!tourLive(id)) break;
+    S.tour.idx=i; tourUi();
+    const st=steps[i];
+    const ok=st.zoom?await tourZoomStep(st.zoom,id):await tourGoto(st.wp,id);
+    if(!tourLive(id)) break;
+    if(!ok) break; /* tourFail already spoke */
+    S.tour.visited.push(tourStandLabel());
+    tourUi();
+    if(i<steps.length-1&&!await tourSleep(1400,id)) break;
+  }
+  if(S.tour&&S.tour.id===id){
+    const cancelled=S.tour.cancelled, failed=S.tour.failed;
+    S.tour.active=false; S.tour.done=true; tourUi();
+    if(!cancelled&&!failed)
+      showMsg("tour complete — resting at "+(S.tour.visited.length?S.tour.visited[S.tour.visited.length-1].label:"the last waypoint"));
+  }
+}
+/* ---------- boot: the list, and nothing heavier ---------- */
+(async function boot(){
+  try{
+    const list=await apiJson("/api/phexts");
+    GAL=list.map((f,fi)=>({fi, name:f.name, bytes:f.bytes, count:null, hue:(fi*47)%360,
+      macros:null, mesos:new Map(), micros:new Map(), scrollsAll:null, cloud:[], linkN:0, pos:[0,0,0], anchorPos:null}));
+    /* the multiverse layout needs ultra's real scroll count (its glob
+       radius sets the shell), so fetch that one summary before laying
+       out — a single tiny structure call, the same one backgroundIndex
+       would make seconds later anyway */
+    const ug=GAL.find(g=>g.name.replace(/\.phext$/,"")==="ultra");
+    if(ug){ try{ await fetchSummary(ug); }catch(e){} }
+    layoutMultiverse();
+    buildNodes();
+    const BF=frameNodes(); if(BF) S.cam=BF.cam;
+    if(BF) S.trailStep=Math.max(30,Math.min(500,BF.R*0.06));
+    dropCrumb(true); /* the trail's origin crumb: where this session began */
+    requestAnimationFrame(frame);
+    backgroundIndex();
+    /* traversal mode: a shared ?q= link flies its waypoints on load */
+    const tq=tourQueryRaw();
+    if(tq!==null){ const tsteps=parseTourSteps(tq), tbad=tsteps.find(x=>x.bad);
+      if(tbad) showMsg("tour link has an unreadable step: “"+tbad.bad+"” — the tour did not start");
+      else if(tsteps.length) runTour(tsteps); }
+  }catch(e){
+    requestAnimationFrame(frame);
+    if(!AUTH_DEAD) showMsg("could not list the hosted phexts: "+e.message);
+  }
+})();
+
+/* ---------- traversal accounts: record, save, replay (stage B) ---------- */
+function trailToQ(){
+  const out=[]; let last="";
+  for(const c of S.trail){
+    let w=null;
+    if(c.phext&&c.level>=2&&c.coord) w=c.phext+"@"+c.coord;
+    else if(c.phext&&c.level===1) w=c.phext;
+    if(w&&w!==last){ out.push(w); last=w; }
+  }
+  return out.join(";");
+}
+/* theme (task 21.7.10/8.7.10/7.6.9): auto follows the OS, dark and
+   light are explicit choices; the choice persists in localStorage
+   (ss-theme). The head boot script applied the same rule before
+   first paint, so the chrome never flashes the wrong mode. */
+const themeBtn=document.getElementById("themebtn");
+function themePref(){ try{ return localStorage.getItem("ss-theme")||"auto"; }catch(e){ return "auto"; } }
+function applyTheme(){
+  const p=themePref();
+  const dark=p==="dark"||(p==="auto"&&!(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches));
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  document.documentElement.setAttribute("data-theme-pref",p);
+  if(themeBtn) themeBtn.textContent="theme: "+p;
+}
+if(themeBtn) themeBtn.addEventListener("click",e=>{
+  const order=["auto","dark","light"], nxt=order[(order.indexOf(themePref())+1)%3];
+  try{ localStorage.setItem("ss-theme",nxt); }catch(err){}
+  applyTheme(); e.currentTarget.blur();
+});
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").addEventListener)
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{ if(themePref()==="auto") applyTheme(); });
+applyTheme();
+/* help panel: the full key chart lives behind the ? keys door */
+const helpEl=document.getElementById("help");
+function toggleHelp(force){
+  const open=force!==undefined?force:!helpEl.classList.contains("open");
+  helpEl.classList.toggle("open",open);
+}
+document.getElementById("helpbtn").addEventListener("click",e=>{ toggleHelp(); e.currentTarget.blur(); });
+document.getElementById("helpclose").addEventListener("click",()=>toggleHelp(false));
+document.getElementById("tourlink").addEventListener("click",async()=>{
+  const q=trailToQ();
+  if(!q){ setTarget("no trail yet — fly somewhere and your path becomes the tour"); return; }
+  const url=location.origin+location.pathname+"?q="+q;
+  try{ await navigator.clipboard.writeText(url); setTarget("traversal link copied ("+q.split(";").length+" waypoints) — share it and it flies"); }
+  catch(e){ window.prompt("copy your traversal link:",url); }
+});
+let tourAcct=null;
+async function tourSession(force){
+  if(tourAcct&&!force) return tourAcct;
+  try{ const r=await fetch("/api/session"); const j=await r.json();
+    tourAcct={signedIn:!!j.signed_in,csrf:j.csrf||"",who:j.who||""};
+  }catch(e){ tourAcct={signedIn:false,csrf:"",who:""}; }
+  return tourAcct;
+}
+const toursPanel=document.getElementById("tourspanel"), toursQ=document.getElementById("toursq"),
+      toursMsg=document.getElementById("toursmsg"), toursList=document.getElementById("tourslist"),
+      toursSaveRow=document.getElementById("tourssaverow");
+function closeTours(){ toursPanel.style.display="none"; }
+async function toursPost(url,body){
+  const acct=await tourSession();
+  const opts={method:"POST",headers:{"x-csrf-token":acct.csrf}};
+  if(body){ opts.headers["content-type"]="application/json"; opts.body=JSON.stringify(body); }
+  return fetch(url,opts);
+}
+async function renderTours(msg){
+  toursMsg.textContent=msg||"";
+  let recs=[];
+  try{ const r=await fetch("/api/traversals"); if(r.ok) recs=await r.json(); }catch(e){}
+  toursList.innerHTML="";
+  if(!recs.length){ const p=document.createElement("p"); p.className="note"; p.textContent="no saved tours yet."; toursList.appendChild(p); return; }
+  for(const rec of recs){
+    const row=document.createElement("div"); row.className="tourrow";
+    const nm=document.createElement("span"); nm.className="tournm"; nm.textContent=rec.name;
+    const meta=document.createElement("span"); meta.className="note"; meta.textContent=rec.q.split(";").length+" steps";
+    const play=document.createElement("button"); play.type="button"; play.textContent="replay";
+    play.addEventListener("click",()=>{ closeTours(); const steps=parseTourSteps(rec.q); if(steps.length) runTour(steps); });
+    const del=document.createElement("button"); del.type="button"; del.textContent="delete";
+    del.addEventListener("click",async()=>{ await toursPost("/api/traversals/"+encodeURIComponent(rec.id)+"/delete",null); renderTours("deleted: "+rec.name); });
+    row.append(nm,meta,play,del); toursList.appendChild(row);
+  }
+}
+async function openTours(){
+  toursPanel.style.display="flex";
+  const q=trailToQ();
+  toursQ.textContent=q?("current trail: "+q):"current trail: (empty — fly somewhere first)";
+  const acct=await tourSession(true);
+  if(!acct.signedIn){
+    toursSaveRow.style.display="none";
+    toursList.innerHTML="";
+    toursMsg.textContent="signed out — copy link works without an account; sign in to store tours in your account.";
+    return;
+  }
+  toursSaveRow.style.display="flex";
+  renderTours("");
+}
+document.getElementById("toursbtn").addEventListener("click",openTours);
+document.getElementById("toursclose").addEventListener("click",closeTours);
+document.getElementById("toursave").addEventListener("click",async()=>{
+  const q=trailToQ(); const name=document.getElementById("tourname").value;
+  if(!q){ toursMsg.textContent="nothing to save yet — fly somewhere first."; return; }
+  if(!name.trim()){ toursMsg.textContent="give the traversal a name first."; return; }
+  const r=await toursPost("/api/traversals",{name:name,q:q});
+  if(r.ok){ document.getElementById("tourname").value=""; renderTours("saved — replay it any time."); }
+  else{ const j=await r.json().catch(()=>null); toursMsg.textContent="save failed: "+((j&&j.error)||("http "+r.status)); }
+});
+</script>
+</body>
+</html>
