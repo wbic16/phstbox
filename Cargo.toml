@@ -1,0 +1,41 @@
+# phstbox — the combined meta tool: all first-party phext Rust tools in
+# one Cargo workspace, one shared lockfile. See docs/DESIGN.md for the
+# census, the structure rationale, and the boundary questions;
+# docs/COMPLEXITY.md for the before/after ledger; PATCHES.md for the
+# integration deltas vs the member source repos (member sources are
+# imported with full history and are not rewritten — the deltas live
+# here, in the root manifest, wherever the mechanism allows).
+[workspace]
+resolver = "2"
+members = [
+    "members/libphext-rs",
+    "members/holo-phext",
+    "members/sq",
+    "members/phext-lattice",
+    "members/phext-serve",
+    "members/ashfall",
+    "members/phdoc",
+    "members/md2phext",
+    "members/phext-mcp",
+    "members/kgoat",
+]
+# libphext-rs/counter is a self-contained sub-workspace (its own
+# [workspace] root, kernel experiment) — carried in the tree with its
+# history, deliberately not a member of the combined workspace.
+exclude = ["members/libphext-rs/counter"]
+
+# Consolidation patches: every member that names libphext or
+# holo-phext — from crates.io or from a git pin — resolves to the
+# in-tree member, so Coordinate is one type across the whole box and
+# the two engines exist exactly once in the tree. Version-gated:
+# phext-mcp's libphext "0.3" requirement does not match the in-tree
+# 0.6.6, so it keeps its registry 0.3.x (recorded in the ledger as
+# the one deliberate duplicate).
+[patch.crates-io]
+libphext = { path = "members/libphext-rs" }
+
+[patch."https://github.com/wbic16/libphext-rs"]
+libphext = { path = "members/libphext-rs" }
+
+[patch."https://github.com/wbic16/holo-phext"]
+holo-phext = { path = "members/holo-phext" }
