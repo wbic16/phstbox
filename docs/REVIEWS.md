@@ -86,4 +86,5 @@ own transitive closure, host resolve graph). Verdicts:
   box's numbers — libc underlies the platform layer throughout;
   futures does not appear in the combined tree at all (tokio
   covers the members' async needs); sha2 is phext-lattice's
-  (web), uuid and bytes arrive transitively at single versions.
+  (web); bytes arrives transitively at a single version (1.12.2,
+  tokio's stack); uuid does not appear in the combined tree at all.
