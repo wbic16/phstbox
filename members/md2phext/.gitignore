@@ -1,0 +1,4 @@
+*.phext
+*.manifest.json
+node_modules/
+test-fixtures/
