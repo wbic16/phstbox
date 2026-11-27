@@ -1,0 +1,27 @@
+# Example mcphost configuration for phext-mcp
+# Copy to ~/.mcphost.yml
+
+mcpServers:
+  # Phext MCP Server - 11D document navigation
+  phext:
+    type: "local"
+    command: ["phext-mcp"]
+    environment:
+      RUST_LOG: "info"
+    
+  # Optional: Add other servers you use
+  # filesystem:
+  #   type: "builtin"
+  #   name: "fs"
+  #   options:
+  #     allowed_directories: ["/tmp", "${env://HOME}/documents"]
+
+# Model configuration
+model: "anthropic:claude-sonnet-4-20250514"
+
+# Generation parameters
+max-tokens: 4096
+temperature: 0.7
+
+# Enable streaming
+stream: true
